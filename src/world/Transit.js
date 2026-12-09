@@ -42,7 +42,7 @@ export function openStation(game, station, onPick = null) {
     title: `${station.icon} ${station.name}`,
     body: h(
       'div.menu-col',
-      h('div.muted', `${cfg.transit?.name || '대중교통'}은(는) 모든 구역을 오갑니다. 저렴하고 교통 체증도 없습니다.'),
+      h('div.muted', `${cfg.transit?.name || '대중교통'}은(는) 모든 구역을 오갑니다. 저렴하고 교통 체증도 없습니다.`),
       others.map((o) => {
         const q = transitQuote(game, station, o);
         const pass = (game.state.transitPass || 0) > game.sim.day;

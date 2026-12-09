@@ -68,7 +68,7 @@ export class CityEvents {
       let v;
       if (e.venue === 'plaza' && plazas.length) {
         const lm = plazas[li++ % plazas.length];
-        v = { kind: 'plaza', x: lm.x, z: lm.z, name: lm.name +  광장', district: lm.district };
+        v = { kind: 'plaza', x: lm.x, z: lm.z, name: lm.name + ' 광장', district: lm.district };
       } else {
         const p = parks[pi++ % parks.length];
         v = { kind: 'park', x: p.cx, z: p.cz, name: `${p.district.name} Park`, district: p.district };
