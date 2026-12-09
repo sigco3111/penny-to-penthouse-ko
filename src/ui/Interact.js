@@ -31,7 +31,7 @@ export async function runActivity(game, id, opts = {}) {
     const d = Math.round(st.needs[k] - before[k]);
     if (Math.abs(d) >= 3) parts.push(`${NEED_ICON[k]} ${d > 0 ? '+' : ''}${d}`);
   }
-  game.events.emit('toast', { icon: a.icon, title: a.label, text: `${parts.join('  ')}${res.cost ? `  ·  ${fmtMoney(-res.cost)}` : ''}  ·  ${a.minutes} min`, kind: 'info' });
+  game.events.emit('toast', { icon: a.icon, title: a.label, text: `${parts.join('  ')}${res.cost ? `  ·  ${fmtMoney(-res.cost)}` : ''}  ·  ${a.minutes}분`, kind: 'info' });
   game.audio?.play(res.cost ? 'cash' : 'click');
   game.events.emit('activityDone', { id });
   opts.then?.();
@@ -51,15 +51,15 @@ function openTickets(game) {
     title: '🎫 Ticket machine',
     body: h(
       'div.menu-col',
-      h('div.muted', has ? `Your unlimited pass is good for ${st.transitPass - sim.day} more day(s). Just tap and go.` : `A single ride is ${fmtMoney(fare)}. Ride a lot? A 7-day unlimited pass pays for itself in about 12 rides.`),
+      h('div.muted', has ? `무제한 승차권이 ${st.transitPass - sim.day}일 남았습니다. 찍고 타기만 하세요.` : `1회 이용료는 ${fmtMoney(fare)}입니다. 자주 탄다면? 7일 무제한 승차권은 약 12번만 타도 본전입니다.`),
       btn(`🎟️  7-day unlimited · ${fmtMoney(weekly)}`, () => {
-        if (!sim.finance.spend(weekly, 'transit', `${cfg.transit?.name || 'Transit'} 7-day pass`)) return;
+        if (!sim.finance.spend(weekly, 'transit', `${cfg.transit?.name || '대중교통'} 7일 승차권`)) return;
         st.transitPass = Math.max(st.transitPass || 0, sim.day) + 7;
         game.audio?.play('cash');
         game.closeOverlay(el);
-        game.events.emit('toast', { icon: '🎟️', title: 'Unlimited pass', text: 'Every ride is free for the next 7 days.', kind: 'good' });
+        game.events.emit('toast', { icon: '🎟️', title: '무제한 승차권', text: '7일 동안 모든 탑승이 무료입니다.', kind: 'good' });
       }),
-      btn('Cancel', () => game.closeOverlay(el)),
+      btn('취소', () => game.closeOverlay(el)),
     ),
   });
 }
@@ -89,7 +89,7 @@ export function useFurniture(game, point) {
   if (use === 'snack') return game.streetLife.openCart({ cart: 'newsstand' });
   if (use === 'workout') return useGym(game, q);
   if (simple[use]) {
-    if (use === 'cook' && game.state.inventory.meals < 1) return game.events.emit('toast', { icon: '🧊', title: 'Nothing to cook', text: 'Buy groceries first — look for the 🛒 on your map.', kind: 'bad' });
+    if (use === 'cook' && game.state.inventory.meals < 1) return game.events.emit('toast', { icon: '🧊', title: '요리할 재료가 없습니다', text: '먼저 장을 보세요. 지도에서 🛒를 찾으세요.', kind: 'bad' });
     return runActivity(game, simple[use], { q, atHome });
   }
 }
@@ -99,9 +99,9 @@ function useGym(game, q) {
   const day = game.sim.day;
   if (!game.inside?.home && st.flags.gymPassUntil < day) {
     const price = Math.round(BALANCE.prices.gymDay * (game.sim.city.priceIndex || 1));
-    if (!game.sim.finance.spend(price, 'health', 'Gym day pass')) return;
+    if (!game.sim.finance.spend(price, 'health', '헬스장 일일 이용권')) return;
     st.flags.gymPassUntil = day;
-    game.events.emit('toast', { icon: '🎟️', title: 'Day pass bought', text: `${fmtMoney(price)} — train as much as you like today. A membership is cheaper if you come often.`, kind: 'info' });
+    game.events.emit('toast', { icon: '🎟️', title: '일일 이용권 구매', text: `${fmtMoney(price)} — 오늘은 마음껏 운동하세요. 자주 오신다면 회원권이 더 저렴합니다.`, kind: 'info' });
   }
   return runActivity(game, 'workout', { q });
 }
@@ -120,7 +120,7 @@ export function openSleep(game, q) {
       });
       const saved = game.saveNow(true);
       const hungry = slept < hours - 0.01;
-      game.events.emit('toast', { icon: hungry ? '🍽️' : '🌅', title: `It is ${fmtClock(st.time.total)}`, text: hungry ? `Your rumbling stomach woke you after ${slept.toFixed(1)} hours. Eat something!${saved ? ' Game saved.' : ''}` : `You slept ${hours.toFixed(1)} hours.${saved ? ' Game saved.' : ''}`, kind: hungry ? 'info' : 'good' });
+      game.events.emit('toast', { icon: hungry ? '🍽️' : '🌅', title: `${fmtClock(st.time.total)}입니다`, text: hungry ? `${slept.toFixed(1)}시간 자다가 배고픔에 깼습니다. 뭔가 드세요!${saved ? ' 게임이 저장됐습니다.' : ''}` : `${hours.toFixed(1)}시간 잤습니다.${saved ? ' 게임이 저장됐습니다.' : ''}`, kind: hungry ? 'info' : 'good' });
       game.events.emit('slept', { hours: slept });
     });
   };
@@ -129,10 +129,10 @@ export function openSleep(game, q) {
     title: '🛏️ Sleep',
     body: h(
       'div.menu-col',
-      h('div.muted', `Energy ${Math.round(st.needs.energy)}/100. This bed restores about ${rate.toFixed(0)} energy per hour${q > 1.1 ? ' — a good bed makes a real difference' : ''}.`),
-      wake.map(([hr, hrs]) => opt(`Sleep until ${fmtHour(hr)}`, hrs)),
-      opt('Power nap', 1),
-      opt('Long nap', 3),
+      h('div.muted', `에너지 ${Math.round(st.needs.energy)}/100. 이 침대는 시간당 약 ${rate.toFixed(0)}의 에너지를 회복합니다${q > 1.1 ? '. 좋은 침대는 확실히 다릅니다' : ''}.`),
+      wake.map(([hr, hrs]) => opt(`${fmtHour(hr)}까지 자기`, hrs)),
+      opt('눈 붙이기', 1),
+      opt('길게 낮잠', 3),
     ),
   });
 }
@@ -143,9 +143,9 @@ function openFridge(game, q) {
     title: '🧊 Fridge',
     body: h(
       'div.menu-col',
-      h('div.muted', st.inventory.meals > 0 ? `You have ${st.inventory.meals} portion${st.inventory.meals > 1 ? 's' : ''} of food.` : 'Empty. Buy groceries (🛒 on the map) — cooking at home is far cheaper than eating out.'),
+      h('div.muted', st.inventory.meals > 0 ? `음식 ${st.inventory.meals}인분이 있습니다.` : '비어 있습니다. 장을 보세요(지도의 🛒). 집밥이 외식보다 훨씬 쌉니다.'),
       btn('🥪  Quick meal  ·  15 min', () => (game.closeOverlay(el), runActivity(game, 'eat_home', { q, atHome: game.inside?.home })), st.inventory.meals > 0 ? '' : 'disabled'),
-      h('div.muted.small', 'Use a stove to cook a proper meal: more filling and it trains Cooking.'),
+      h('div.muted.small', '레인지로 제대로 된 요리를 하세요. 더 든든하고 요리 스킬도 오릅니다.'),
     ),
   });
 }
@@ -153,10 +153,10 @@ function openFridge(game, q) {
 function openComputer(game, q) {
   const st = game.state;
   if (game.inside?.home && !hasComputer(st)) {
-    dialog(game, { title: '🖥️ Desk', body: h('div', h('p', 'A desk, but no computer.'), h('p.muted', 'Buy a laptop at the electronics store (💻 on your map) to practise coding, study online and freelance from home.')), buttons: [btn('OK', () => game.closeTop(), 'primary')] });
+    dialog(game, { title: '🖥️ 책상', body: h('div', h('p', '책상은 있지만 컴퓨터가 없습니다.'), h('p.muted', '전자제품 매장(지도의 💻)에서 노트북을 사면 코딩 연습, 온라인 강의, 재택 프리랜스를 할 수 있습니다.')), buttons: [btn('확인', () => game.closeTop(), 'primary')] });
     return;
   }
-  const act = (id) => btn(`${ACTIVITIES[id].icon}  ${ACTIVITIES[id].label}  ·  ${ACTIVITIES[id].minutes} min`, () => (game.closeOverlay(el), runActivity(game, id, { q, atHome: true })));
+  const act = (id) => btn(`${ACTIVITIES[id].icon}  ${ACTIVITIES[id].label}  ·  ${ACTIVITIES[id].minutes}분`, () => (game.closeOverlay(el), runActivity(game, id, { q, atHome: true })));
   // side hustles that need a computer
   const gig = (id) => {
     const why = game.sim.hustles.blocked(id);
@@ -183,17 +183,17 @@ export function openWardrobe(game) {
   const render = () => {
     const owned = ['starter', ...st.inventory.outfits];
     body.replaceChildren(
-      h('div.muted', 'What you wear affects interviews and how popular your posts are.'),
+      h('div.muted', '옷차림은 면접 결과와 게시물 인기에 영향을 줍니다.'),
       ...owned.map((id) => {
         const o = OUTFIT_BY_ID[id];
         const on = (st.profile.outfit || 'starter') === id;
         return h(
           'div.slot',
           h('div.lrow-icon', o.icon),
-          h('div.grow', h('div.slot-name', o.name), h('div.muted.small', `Style ${o.style} · ${o.desc}`)),
+          h('div.grow', h('div.slot-name', o.name), h('div.muted.small', `스타일 ${o.style} · ${o.desc}`)),
           on
-            ? h('span.pill.trait', 'Wearing')
-            : btn('Wear', () => {
+            ? h('span.pill.trait', '착용 중')
+            : btn('입기', () => {
                 wearOutfit(st, id);
                 game.setPlayerLook(st.profile.appearance);
                 render();
@@ -221,8 +221,8 @@ export function openShift(game, place) {
   if (!j || career.place !== place.type) {
     dialog(game, {
       title: `${place.icon} ${place.name}`,
-      body: h('div', h('p', j ? 'You do not work here.' : 'You are not on the payroll here — yet.'), h('p.muted', 'Open the Jobs app on your phone to see who is hiring.')),
-      buttons: [btn('Close', () => game.closeTop()), btn('Open Jobs app', () => (game.closeAllOverlays(), game.phone.open('jobs')), 'primary')],
+      body: h('div', h('p', j ? '여기서 일하지 않습니다.' : '아직 여기 직원이 아닙니다.'), h('p.muted', '폰의 구직 앱에서 채용 중인 곳을 확인하세요.')),
+      buttons: [btn('닫기', () => game.closeTop()), btn('구직 앱 열기', () => (game.closeAllOverlays(), game.phone.open('jobs')), 'primary')],
     });
     return;
   }
@@ -230,11 +230,11 @@ export function openShift(game, place) {
   const range = `${fmtHour(info.start)}–${fmtHour(info.end)}`;
   const can = info.status === 'ready' || info.status === 'late';
   const text = {
-    off: 'It is the weekend. Enjoy it.',
-    done: 'You already worked today. See you tomorrow.',
-    early: `Your shift is ${range}. Come back within an hour of the start.`,
-    missed: `Your shift was ${range}. It is too late to start now.`,
-    ready: `Your shift is ${range}. Ready?`,
+    off: '주말입니다. 푹 쉬세요.',
+    done: '오늘 근무는 끝났습니다. 내일 봬요.',
+    early: `근무 시간은 ${range}입니다. 시작 1시간 전부터 올 수 있습니다.`,
+    missed: `근무 시간이었습니다 (${range}). 지금은 너무 늦었습니다.`,
+    ready: `근무 시간은 ${range}입니다. 준비됐나요?`,
     late: `You are ${Math.round(info.lateBy * 60)} minutes late (shift ${range}). You will be paid less and your manager noticed.`,
   }[info.status];
   const go = async (play) => {
@@ -249,7 +249,7 @@ export function openShift(game, place) {
   const el = dialog(game, {
     title: `💼 ${sim.jobs.title()}`,
     body: h('div', h('p' + (info.status === 'late' ? '.bad' : ''), text), can ? h('p.muted', 'Play the mini-game for a better review (and bigger tips), or skip straight to the end of the shift.') : null),
-    buttons: can ? [btn('Skip to end', () => go(false)), btn('▶ Play shift', () => go(true), 'primary')] : [btn('OK', () => game.closeTop(), 'primary')],
+    buttons: can ? [btn('건너뛰기', () => go(false)), btn('▶ 근무 시작', () => go(true), 'primary')] : [btn('확인', () => game.closeTop(), 'primary')],
   });
 }
 
@@ -260,15 +260,15 @@ function shiftSummary(game, r) {
     title: r.fired ? '📦 Shift over' : r.promoted ? '🚀 Promoted!' : '✅ Shift complete',
     body: h(
       'div.col',
-      h('div.kv', h('span.muted', 'Hours worked'), h('span', r.hours.toFixed(1))),
-      h('div.kv', h('span.muted', 'Earned toward next paycheck'), h('span.good', '+' + fmtMoney(r.gross))),
+      h('div.kv', h('span.muted', '근무 시간'), h('span', r.hours.toFixed(1))),
+      h('div.kv', h('span.muted', '다음 월급에 반영'), h('span.good', '+' + fmtMoney(r.gross))),
       r.tips ? h('div.kv', h('span.muted', 'Tips (cash today)'), h('span.good', '+' + fmtMoney(r.tips))) : null,
-      h('div.kv', h('span.muted', 'Performance'), h('span.' + (r.perf >= 0 ? 'good' : 'bad'), (r.perf >= 0 ? '+' : '') + r.perf.toFixed(0))),
-      j ? h('div', h('div.muted.small', `Progress to next review — ${Math.round(perf)}/100`), h('div.bar', h('div.bar-fill', { style: { width: perf + '%', background: 'var(--accent)' } }))) : null,
-      r.late ? h('div.bad.small', 'You were late. Arrive within 20 minutes of the start to avoid the penalty.') : null,
+      h('div.kv', h('span.muted', '성과'), h('span.' + (r.perf >= 0 ? 'good' : 'bad'), (r.perf >= 0 ? '+' : '') + r.perf.toFixed(0))),
+      j ? h('div', h('div.muted.small', `다음 평가까지 — ${Math.round(perf)}/100`), h('div.bar', h('div.bar-fill', { style: { width: perf + '%', background: 'var(--accent)' } }))) : null,
+      r.late ? h('div.bad.small', '지각했습니다. 시작 후 20분 안에 도착하면 패널티가 없습니다.') : null,
       r.promoted ? h('div.good', `You are now ${r.promoted}.`) : null,
-      r.raise ? h('div.good.small', r.blocked ? `Raise granted. For a promotion you still need: ${r.blocked.join(', ')}.` : 'Raise granted.') : null,
-      r.fired ? h('div.bad', 'Your performance was too low. You have been let go.') : null,
+      r.raise ? h('div.good.small', r.blocked ? `연봉이 올랐습니다. 승진에는 아직 필요: ${r.blocked.join(', ')}.` : '연봉이 올랐습니다.') : null,
+      r.fired ? h('div.bad', '성과가 너무 낮아 해고됐습니다.') : null,
     ),
     buttons: [btn('Continue', () => game.closeTop(), 'primary')],
   });

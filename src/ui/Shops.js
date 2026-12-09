@@ -48,27 +48,27 @@ export const SERVICES = {
   cafe(game, place, body) {
     const d = disc(game, place);
     const act = (id) => item(ACTIVITIES[id].icon, ACTIVITIES[id].label, effects(id), priceOf(game.sim, ACTIVITIES[id].price, d), () => (game.closeTop(), runActivity(game, id, { discount: d })));
-    body.append(h('div.muted', 'Fresh coffee, fast.'), discNote(game, place), act('coffee'), act('pastry'), act('cafe_meal'));
+    body.append(h('div.muted', '갓 내린 커피, 빠르게.'), discNote(game, place), act('coffee'), act('pastry'), act('cafe_meal'));
   },
   restaurant(game, place, body) {
     const act = (id) => item(ACTIVITIES[id].icon, ACTIVITIES[id].label, effects(id), priceOf(game.sim, ACTIVITIES[id].price), () => (game.closeTop(), runActivity(game, id)));
-    body.append(h('div.muted', 'A table for one? Right this way.'), act('restaurant_meal'), act('fancy_dinner'));
+    body.append(h('div.muted', '한 분이세요? 이쪽으로요.'), act('restaurant_meal'), act('fancy_dinner'));
   },
   bar(game, place, body) {
     const act = (id) => item(ACTIVITIES[id].icon, ACTIVITIES[id].label, effects(id), priceOf(game.sim, ACTIVITIES[id].price), () => (game.closeTop(), runActivity(game, id)));
     const st = game.state;
     const vip = st.social.popularity >= VIP_POPULARITY;
     body.append(
-      h('div.muted', 'The night is young.'),
+      h('div.muted', '밤은 아직 이릅니다.'),
       act('drink'),
       act('mocktail'),
-      item('⭐', 'VIP table', vip ? 'fun +38 · social +30 · get noticed' : `Reserved for well-known faces (Popularity ${VIP_POPULARITY}+). Yours: ${Math.round(st.social.popularity)}`, priceOf(game.sim, 'fancyDinner'), async () => {
-        if (!game.sim.finance.spend(priceOf(game.sim, 'fancyDinner'), 'fun', 'VIP table')) return;
+      item('⭐', 'VIP 테이블', vip ? '재미 +38 · 사교 +30 · 주목받기' : `유명인 전용 (인기도 ${VIP_POPULARITY}+). 내 인기도: ${Math.round(st.social.popularity)}`, priceOf(game.sim, 'fancyDinner'), async () => {
+        if (!game.sim.finance.spend(priceOf(game.sim, 'fancyDinner'), 'fun', 'VIP 테이블')) return;
         game.closeTop();
         await game.fade(() => game.sim.advance(120, { rates: { fun: 19, social: 15, energy: -3 }, noCollapse: true }));
         const gain = Math.round(30 + st.social.followers * 0.01);
         st.social.followers += gain;
-        game.events.emit('toast', { icon: '⭐', title: 'VIP night', text: `People noticed. +${gain} followers.`, kind: 'good' });
+        game.events.emit('toast', { icon: '⭐', title: 'VIP의 밤', text: `사람들이 주목했습니다. 팔로워 +${gain}.`, kind: 'good' });
       }, { owned: vip ? null : '🔒 VIP' }),
     );
   },
@@ -78,14 +78,14 @@ export const SERVICES = {
     body.append(
       discNote(game, place),
       h('div.muted', `You have ${st.inventory.meals} portions at home. A home-cooked meal costs a fraction of eating out.`),
-      item('🥫', 'Community food-bank box', foodBankBlock(game.sim) || '6 portions, free — no questions asked', 0, () => {
+      item('🥫', '푸드뱅크 상자', foodBankBlock(game.sim) || '6인분, 무료 — 아무것도 묻지 않습니다', 0, () => {
         if (foodBank(game.sim)) {
-          game.events.emit('toast', { icon: '🥫', title: 'Food-bank box', text: 'Six portions to get you through. Tough weeks happen to everyone.', kind: 'good' });
+          game.events.emit('toast', { icon: '🥫', title: '푸드뱅크 상자', text: '버틸 수 있게 6인분을 드립니다. 힘든 주는 누구에게나 옵니다.', kind: 'good' });
           refresh();
         }
-      }, { owned: foodBankBlock(game.sim) ? '—' : null, label: 'Take one' }),
+      }, { owned: foodBankBlock(game.sim) ? '—' : null, label: '가져가기' }),
       GROCERY_PACKS.map(([id, label, n, price]) =>
-        item('🛍️', label, `${n} portions · ${fmtMoney((price * pi) / n)} per meal`, Math.round(price * pi), () => {
+        item('🛍️', label, `${n}인분 · 1끼당 ${fmtMoney((price * pi) / n)}`, Math.round(price * pi), () => {
           if (buyGroceries(game.sim, id, disc(game, place))) {
             game.audio?.play('cash');
             refresh();
@@ -99,7 +99,7 @@ export const SERVICES = {
     const pm = mod(st, 'priceMul') * (game.sim.city.priceIndex || 1) * disc(game, place);
     body.append(
       discNote(game, place),
-      h('div.muted', 'Better outfits help in interviews and make your posts more popular. Change any time at a wardrobe.'),
+      h('div.muted', '좋은 옷은 면접에 도움이 되고 게시물 인기도 올려줍니다. 옷장에서 언제든 갈아입을 수 있습니다.'),
       OUTFITS.filter((o) => o.price > 0).map((o) => {
         const owned = st.inventory.outfits.includes(o.id);
         return item(o.icon, o.name, `Style ${o.style} · ${o.desc}`, Math.round(o.price * pm), () => {
@@ -109,10 +109,10 @@ export const SERVICES = {
           wearOutfit(st, o.id);
           game.setPlayerLook(st.profile.appearance);
           game.audio?.play('cash');
-          game.events.emit('toast', { icon: o.icon, title: `${o.name} bought`, text: 'You are wearing it now.', kind: 'good' });
+          game.events.emit('toast', { icon: o.icon, title: `${o.name} 구매`, text: '지금 입고 있습니다.', kind: 'good' });
           game.events.emit('boughtOutfit', { id: o.id });
           refresh();
-        }, { owned: owned ? (st.profile.outfit === o.id ? 'Wearing' : 'Owned') : null });
+        }, { owned: owned ? (st.profile.outfit === o.id ? '착용 중' : '보유') : null });
       }),
     );
   },
@@ -121,23 +121,23 @@ export const SERVICES = {
     const pm = mod(st, 'priceMul') * disc(game, place);
     body.append(
       discNote(game, place),
-      h('div.muted', 'Tools that pay for themselves — if you use them.'),
+      h('div.muted', '쓰기만 하면 본전 뽑는 도구들.'),
       ELECTRONICS.map((e) =>
         item(e.icon, e.name, e.desc, Math.round(e.price * pm), () => {
           if (!game.sim.finance.spend(Math.round(e.price * pm), 'shopping', e.name)) return;
           st.inventory.items[e.id] = 1;
           game.audio?.play('cash');
-          game.events.emit('toast', { icon: e.icon, title: `${e.name} bought`, text: 'Delivered to your home.', kind: 'good' });
+          game.events.emit('toast', { icon: e.icon, title: `${e.name} 구매`, text: '집으로 배송됐습니다.', kind: 'good' });
           refresh();
-        }, { owned: st.inventory.items[e.id] ? 'Owned' : null }),
+        }, { owned: st.inventory.items[e.id] ? '보유' : null }),
       ),
     );
   },
   hospital(game, place, body) {
     const st = game.state;
     body.append(
-      h('div.muted', `Health ${Math.round(st.needs.health)}/100. ${st.job && st.job.level >= 2 ? 'Your employer plan covers part of the visit.' : ''}`),
-      item('🩺', 'See a doctor', 'health +45 · 45 min', priceOf(game.sim, 'doctorVisit', st.job && st.job.level >= 2 ? 0.4 : 1), () => (game.closeTop(), runActivity(game, 'doctor', { discount: st.job && st.job.level >= 2 ? 0.4 : 1 }))),
+      h('div.muted', `건강 ${Math.round(st.needs.health)}/100. ${st.job && st.job.level >= 2 ? '회사 보험이 진료비 일부를 부담합니다.' : ''}`),
+      item('🩺', '진료 받기', '건강 +45 · 45분', priceOf(game.sim, 'doctorVisit', st.job && st.job.level >= 2 ? 0.4 : 1), () => (game.closeTop(), runActivity(game, 'doctor', { discount: st.job && st.job.level >= 2 ? 0.4 : 1 }))),
     );
   },
   gym(game, place, body, refresh) {
@@ -146,21 +146,21 @@ export const SERVICES = {
     const member = st.bills.subscriptions.some((s) => s.id === 'gym');
     const day = game.sim.day;
     body.append(
-      h('div.muted', 'Use any machine to train Fitness. Showers are free for members and day-pass holders.'),
-      item('🎟️', 'Day pass', 'Unlimited training today', Math.round(BALANCE.prices.gymDay * pi), () => {
+      h('div.muted', '아무 기구나 써서 운동 스킬을 기르세요. 샤워는 회원과 일일 이용권 소지자 무료.'),
+      item('🎟️', '일일 이용권', '오늘 무제한 운동', Math.round(BALANCE.prices.gymDay * pi), () => {
         if (!game.sim.finance.spend(Math.round(BALANCE.prices.gymDay * pi), 'health', 'Gym day pass')) return;
         st.flags.gymPassUntil = day;
         refresh();
-      }, { owned: member ? 'Member' : st.flags.gymPassUntil >= day ? 'Active today' : null }),
+      }, { owned: member ? '회원' : st.flags.gymPassUntil >= day ? '오늘 이용 가능' : null }),
       member
-        ? item('💳', 'Monthly membership', 'Billed with your monthly bills', 0, () => {
+        ? item('💳', '월 회원권', '월 청구서에 포함', 0, () => {
             st.bills.subscriptions = st.bills.subscriptions.filter((s) => s.id !== 'gym');
             st.flags.gymPassUntil = day;
             refresh();
-          }, { label: 'Cancel' })
-        : item('💳', 'Monthly membership', 'Cheaper from the 4th visit each month', Math.round(BALANCE.prices.gymMonth * pi), () => {
+          }, { label: '해지' })
+        : item('💳', '월 회원권', '한 달에 4번부터는 이게 더 저렴', Math.round(BALANCE.prices.gymMonth * pi), () => {
             if (!game.sim.finance.spend(Math.round(BALANCE.prices.gymMonth * pi), 'health', 'Gym membership (first month)')) return;
-            st.bills.subscriptions.push({ id: 'gym', label: 'Gym membership', amount: Math.round(BALANCE.prices.gymMonth * pi), cat: 'health' });
+            st.bills.subscriptions.push({ id: 'gym', label: '헬스장 회원권', amount: Math.round(BALANCE.prices.gymMonth * pi), cat: 'health' });
             st.flags.gymPassUntil = 1e9;
             refresh();
           }),
@@ -174,17 +174,17 @@ export const SERVICES = {
       const block = edu.classBlock();
       body.append(
         h('div.card', h('b', `${p.icon} ${p.name}`), h('div.bar', h('div.bar-fill', { style: { width: (en.done / p.sessions) * 100 + '%', background: 'var(--accent)' } })), h('div.muted.small', `${en.done} of ${p.sessions} classes attended`)),
-        btn(`📖  Attend today's class  ·  ${p.hours} h`, async () => {
+        btn(`📖  오늘 수업 참석  ·  ${p.hours}시간`, async () => {
           game.closeTop();
           let r;
           await game.fade(() => {
             r = edu.attendClass();
           });
-          if (r && !r.finished) game.events.emit('toast', { icon: p.icon, title: 'Class attended', text: `${r.done} of ${r.total} done. See you tomorrow.`, kind: 'good' });
+          if (r && !r.finished) game.events.emit('toast', { icon: p.icon, title: '수업 참석 완료', text: `${r.total} 중 ${r.done} 완료. 내일 봬요.`, kind: 'good' });
         }, 'primary' + (block ? ' disabled' : '')),
         block ? h('div.muted.small', block) : null,
       );
-    } else body.append(h('div.muted', 'Degrees and certifications open the top of every career ladder. Choose a programme to enrol.'));
+    } else body.append(h('div.muted', '학위와 자격증은 모든 커리어의 정상을 열어줍니다. 등록할 과정을 고르세요.'));
     body.append(
       btn('🎓  Browse programmes', () => {
         game.closeAllOverlays();
@@ -203,8 +203,8 @@ export const SERVICES = {
       h('div.muted', 'Bought pieces are delivered to your storage. Place them at home in build mode (press B inside).'),
       h('div.chips', FURNITURE_CATS.map(([id, label, icon]) => h('button.chip' + (SERVICES._furnCat === id ? '.active' : ''), { onclick: () => ((SERVICES._furnCat = id), refresh()) }, `${icon} ${label}`))),
       FURNITURE.filter((f) => f.cat === SERVICES._furnCat && !f.shop).map((f) =>
-        item('📦', `${f.name}${stash[f.id] ? ` (×${stash[f.id]} in storage)` : ''}`, furnitureBlurb(f), furniturePrice(game, f, d), () => {
-          if (!game.sim.finance.spend(furniturePrice(game, f, d), 'shopping', `Furniture — ${f.name}`)) return;
+        item('📦', `${f.name}${stash[f.id] ? ` (창고에 ${stash[f.id]}개)` : ''}`, furnitureBlurb(f), furniturePrice(game, f, d), () => {
+          if (!game.sim.finance.spend(furniturePrice(game, f, d), 'shopping', `가구 — ${f.name}`)) return;
           stash[f.id] = (stash[f.id] || 0) + 1;
           game.audio?.play('cash');
           refresh();
@@ -218,21 +218,21 @@ export const SERVICES = {
     SERVICES._carColor ||= {};
     body.append(
       discNote(game, place),
-      h('div.muted', 'A car makes the whole city five minutes away and unlocks rideshare shifts. Remember the monthly insurance and fuel.'),
+      h('div.muted', '차가 있으면 도시 전체가 5분 거리이고 라이드셰어 근무도 가능합니다. 월 보험료와 연료비는 기억하세요.'),
       st.vehicles.length
         ? h(
             'div.sec',
-            h('div.sec-title', 'Your cars'),
+            h('div.sec-title', '내 차'),
             st.vehicles.map((v) =>
-              item(VEHICLE_BY_ID[v.model].icon, VEHICLE_BY_ID[v.model].name, `Worth ${fmtMoney(v.value)} · upkeep ${fmtMoney(garage.upkeep(v))}/mo`, garage.sellValue(v), () => {
+              item(VEHICLE_BY_ID[v.model].icon, VEHICLE_BY_ID[v.model].name, `가치 ${fmtMoney(v.value)} · 유지비 월 ${fmtMoney(garage.upkeep(v))}`, garage.sellValue(v), () => {
                 const got = garage.sell(v.id);
-                game.events.emit('toast', { icon: '🏷️', title: 'Car sold', text: `${fmtMoney(got)} after paying off any loan.`, kind: 'info' });
+                game.events.emit('toast', { icon: '🏷️', title: '차량 판매', text: `대출 상환 후 ${fmtMoney(got)}.`, kind: 'info' });
                 refresh();
-              }, { label: `Sell ${fmtMoney(garage.sellValue(v))}` }),
+              }, { label: `${fmtMoney(garage.sellValue(v))}에 판매` }),
             ),
           )
         : null,
-      h('div.sec-title', 'Showroom'),
+      h('div.sec-title', '전시장'),
       VEHICLES.map((d) => {
         const color = SERVICES._carColor[d.id] || d.colors[0];
         const q = garage.quote(d.id, CAR.minDown);
@@ -245,9 +245,9 @@ export const SERVICES = {
         return h(
           'div.card.job',
           h('div.row.between', h('b', `${d.icon} ${d.name}`), h('b', fmtMoney(q.price))),
-          h('div.muted.small', `${d.desc} Top speed ${Math.round(d.top * 2.237)} mph · upkeep ${fmtMoney(Math.round(d.upkeep * (game.sim.city.priceIndex || 1)))}/mo · style ${d.style}`),
-          h('div.row', h('div.swatches.grow', d.colors.map((c) => h('button.swatch' + (c === color ? '.active' : ''), { style: { background: c }, onclick: () => ((SERVICES._carColor[d.id] = c), refresh()) }))), btn(`Finance · ${fmtMoney(q.down)} down + ${fmtMoney(q.payment)}/mo`, () => buy('loan'), 'small' + (q.approved && st.money.checking >= q.down ? '' : ' disabled')), btn('Buy', () => buy('cash'), 'small primary' + (st.money.checking >= q.price ? '' : ' disabled'))),
-          q.approved ? null : h('div.bad.small', `Financing: ${q.reason}`),
+          h('div.muted.small', `${d.desc} 최고 속도 ${Math.round(d.top * 2.237)} mph · 유지비 월 ${fmtMoney(Math.round(d.upkeep * (game.sim.city.priceIndex || 1)))} · 스타일 ${d.style}`),
+          h('div.row', h('div.swatches.grow', d.colors.map((c) => h('button.swatch' + (c === color ? '.active' : ''), { style: { background: c }, onclick: () => ((SERVICES._carColor[d.id] = c), refresh()) }))), btn(`할부 · 계약금 ${fmtMoney(q.down)} + 월 ${fmtMoney(q.payment)}`, () => buy('loan'), 'small' + (q.approved && st.money.checking >= q.down ? '' : ' disabled')), btn('구매', () => buy('cash'), 'small primary' + (st.money.checking >= q.price ? '' : ' disabled'))),
+          q.approved ? null : h('div.bad.small', `할부 심사: ${q.reason}`),
         );
       }),
     );
@@ -263,7 +263,7 @@ export const SERVICES = {
   flights: flightsService,
   hotel: hotelService,
   mall(game, place, body) {
-    body.append(h('div.muted', 'Three floors of shopping. Walk up to the fashion counter, the tech counter or the food court inside.'));
+    body.append(h('div.muted', '3개 층의 쇼핑. 안쪽의 패션 매장, 테크 매장, 푸드코트로 가 보세요.'));
   },
   bank(game) {
     game.closeTop();
@@ -283,11 +283,11 @@ export function openService(game, place, svcOverride) {
     body.replaceChildren();
     const fn = SERVICES[service];
     if (fn) fn(game, place, body, refresh);
-    else body.append(h('div.muted', 'Nobody is at the counter right now. Come back later.'));
+    else body.append(h('div.muted', '지금은 카운터에 아무도 없습니다. 나중에 다시 오세요.'));
     // staff entrance for people who work here
     const j = game.state.job;
-    if (meta.career && j && CAREER_BY_ID[j.career].place === place.type) body.append(btn('💼  Start your shift', () => (game.closeOverlay(el), openShift(game, place)), 'primary'));
-    else if (meta.career) body.append(h('div.muted.small', `Hiring: see the Jobs app for ${CAREER_BY_ID[meta.career]?.name || 'open'} roles here.`));
+    if (meta.career && j && CAREER_BY_ID[j.career].place === place.type) body.append(btn('💼  근무 시작', () => (game.closeOverlay(el), openShift(game, place)), 'primary'));
+    else if (meta.career) body.append(h('div.muted.small', `채용 중: 이곳의 ${CAREER_BY_ID[meta.career]?.name || '공개'} 직무는 구직 앱을 확인하세요.`));
   };
   refresh();
   return el;
