@@ -68,10 +68,10 @@ export function npcWhere(npc, hour, day) {
 }
 
 export const PERSONALITY = {
-  outgoing: { label: 'Outgoing', chat: 1.2, joke: 1.3, compliment: 1.0, askWork: 1.0 },
-  shy: { label: 'Shy', chat: 0.9, joke: 0.8, compliment: 1.4, askWork: 1.0 },
-  ambitious: { label: 'Ambitious', chat: 1.0, joke: 0.8, compliment: 1.0, askWork: 1.5 },
-  chill: { label: 'Easy-going', chat: 1.1, joke: 1.4, compliment: 1.0, askWork: 0.8 },
-  creative: { label: 'Creative', chat: 1.1, joke: 1.1, compliment: 1.3, askWork: 0.9 },
-  serious: { label: 'Serious', chat: 1.0, joke: 0.6, compliment: 0.9, askWork: 1.4 },
+  outgoing: { label: '외향적', chat: 1.2, joke: 1.3, compliment: 1.0, askWork: 1.0 },
+  shy: { label: '수줍음', chat: 0.9, joke: 0.8, compliment: 1.4, askWork: 1.0 },
+  ambitious: { label: '야망 있음', chat: 1.0, joke: 0.8, compliment: 1.0, askWork: 1.5 },
+  chill: { label: '느긋함', chat: 1.1, joke: 1.4, compliment: 1.0, askWork: 0.8 },
+  creative: { label: '창의적', chat: 1.1, joke: 1.1, compliment: 1.3, askWork: 0.9 },
+  serious: { label: '진지함', chat: 1.0, joke: 0.6, compliment: 0.9, askWork: 1.4 },
 };
