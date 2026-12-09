@@ -28,10 +28,10 @@ export class Businesses {
     const t = BUSINESS_BY_ID[typeId];
     if (this.list.length >= B.maxOwned) return null;
     const cost = this.startCost(typeId);
-    if (!sim.finance.spend(cost, 'biz_cost', `Startup capital — ${t.name}`, { credit: false })) return null;
+    if (!sim.finance.spend(cost, 'biz_cost', `창업 자금 — ${t.name}`, { credit: false })) return null;
     const b = { id: 'B' + (st.flags.bizId = (st.flags.bizId || 0) + 1), type: typeId, name: name || t.name, level: 1, invested: cost, cash: Math.round(cost * 0.12), staff: 0, reputation: 30, avgProfit: 0, history: [], value: cost * 0.6, active: true, opened: sim.day, workedDay: -1, total: 0 };
     st.businesses.push(b);
-    sim.bus.emit('toast', { icon: t.icon, title: `${b.name} is open for business`, text: 'Work in it, hire staff and build its reputation. Check Ventures on your phone.', kind: 'good', long: true });
+    sim.bus.emit('toast', { icon: t.icon, title: `${b.name} 영업 시작`, text: '직접 일하고, 직원을 고용하고, 평판을 쌓으세요. 휴대폰의 벤처 앱에서 확인하세요.', kind: 'good', long: true });
     sim.bus.emit('bizStarted', { type: typeId });
     return b;
   }
@@ -82,8 +82,8 @@ export class Businesses {
   /** Put in a 4-hour shift yourself. */
   canWork(b) {
     const h = hourOf(this.sim.state.time.total);
-    if (b.workedDay === this.sim.day) return 'You already worked here today.';
-    if (h < 7 || h > 20) return 'Open 7 AM – 8 PM.';
+    if (b.workedDay === this.sim.day) return '오늘은 이미 여기서 일했습니다.';
+    if (h < 7 || h > 20) return '영업시간 오전 7시 ~ 오후 8시.';
     return null;
   }
   work(id) {
@@ -134,11 +134,11 @@ export class Businesses {
     if (!b || b.level >= B.maxLevel) return false;
     const cost = this.upgradeCost(b);
     const fromBiz = Math.min(Math.max(0, b.cash), cost);
-    if (cost - fromBiz > 0 && !sim.finance.spend(cost - fromBiz, 'biz_cost', `Expansion — ${b.name}`, { credit: false })) return false;
+    if (cost - fromBiz > 0 && !sim.finance.spend(cost - fromBiz, 'biz_cost', `확장 — ${b.name}`, { credit: false })) return false;
     b.cash -= fromBiz;
     b.invested += cost;
     b.level++;
-    sim.bus.emit('toast', { icon: this.type(b).icon, title: `${b.name} expanded to level ${b.level}`, text: 'Bigger operation, bigger numbers — and it needs more staff.', kind: 'good', long: true });
+    sim.bus.emit('toast', { icon: this.type(b).icon, title: `${b.name} 확장: 레벨 ${b.level}`, text: '규모가 커지고 숫자도 커집니다. 직원도 더 필요합니다.', kind: 'good', long: true });
     sim.bus.emit('bizLevel', { level: b.level });
     return true;
   }
@@ -150,11 +150,11 @@ export class Businesses {
     amount = Math.floor(Math.min(amount, b.cash));
     if (amount <= 0) return 0;
     b.cash -= amount;
-    return this.sim.finance.earnTaxed(amount, 'business', `Owner's draw — ${b.name}`);
+    return this.sim.finance.earnTaxed(amount, 'business', `사업자 인출 — ${b.name}`);
   }
   inject(id, amount) {
     const b = this.list.find((x) => x.id === id);
-    if (!b || !this.sim.finance.spend(amount, 'biz_cost', `Capital injection — ${b.name}`, { credit: false })) return false;
+    if (!b || !this.sim.finance.spend(amount, 'biz_cost', `자본금 투입 — ${b.name}`, { credit: false })) return false;
     b.cash += amount;
     return true;
   }
@@ -169,7 +169,7 @@ export class Businesses {
     if (!b) return 0;
     const proceeds = Math.round(price ?? this.valueOf(b) * 0.9);
     b.active = false;
-    sim.finance.earnTaxed(proceeds, 'business', `Sold ${b.name}`);
+    sim.finance.earnTaxed(proceeds, 'business', `${b.name} 매각`);
     sim.bus.emit('bizSold', { proceeds });
     return proceeds;
   }
@@ -195,9 +195,9 @@ export class Businesses {
       if (b.cash < -t.cost * B.bankruptAt) {
         b.active = false;
         adjustScore(sim, -40);
-        sim.bus.emit('toast', { icon: '💥', title: `${b.name} went under`, text: 'The business ran out of money and closed. Painful — and a lesson every founder learns once.', kind: 'bad', long: true });
+        sim.bus.emit('toast', { icon: '💥', title: `${b.name} 파산`, text: '자금이 바닥나 문을 닫았습니다. 아프지만, 창업자라면 한 번은 겪는 교훈입니다.', kind: 'bad', long: true });
         sim.bus.emit('bizFailed', {});
-      } else if (b.cash < 0 && day % 5 === 0) sim.bus.emit('toast', { icon: t.icon, title: `${b.name} is losing money`, text: `Account ${fmtMoney(b.cash)}. Work shifts, hire staff, market it — or add capital.`, kind: 'bad' });
+      } else if (b.cash < 0 && day % 5 === 0) sim.bus.emit('toast', { icon: t.icon, title: `${b.name} 적자 발생`, text: `계좌 잔액 ${fmtMoney(b.cash)}. 직접 일하고, 직원을 고용하고, 마케팅하거나 자본을 더 넣으세요.`, kind: 'bad' });
     }
   }
 }

@@ -57,15 +57,15 @@ export class Challenges {
       if (t.done || t.cur < t.def.target - 1e-6) continue;
       d.done[t.def.id] = sim.day;
       st.stats.challenges = (st.stats.challenges || 0) + 1;
-      sim.finance.earn(this.reward(), 'other_in', `Daily challenge — ${t.def.name}`);
+      sim.finance.earn(this.reward(), 'other_in', `일일 챌린지 — ${t.def.name}`);
       st.flags.moodBoost = Math.min(12, (st.flags.moodBoost || 0) + 1);
       const all = d.ids.every((id) => d.done[id] != null);
       if (all) {
         d.streak += 1;
         d.best = Math.max(d.best, d.streak);
-        sim.finance.earn(BONUS, 'other_in', 'Daily challenges — all three');
+        sim.finance.earn(BONUS, 'other_in', '일일 챌린지 — 전부 완료');
       }
-      sim.bus.emit('toast', { icon: t.def.icon, title: all ? `All daily challenges done! 🔥 ${d.streak}-day streak` : `Challenge done: ${t.def.name}`, text: all ? `+${fmtMoney(this.reward() + BONUS)}` : `+${fmtMoney(this.reward())} · ${d.ids.filter((id) => d.done[id] == null).length} to go today`, kind: 'good' });
+      sim.bus.emit('toast', { icon: t.def.icon, title: all ? `일일 챌린지 전부 완료! 🔥 ${d.streak}일 연속` : `챌린지 완료: ${t.def.name}`, text: all ? `+${fmtMoney(this.reward() + BONUS)}` : `+${fmtMoney(this.reward())} · 오늘 ${d.ids.filter((id) => d.done[id] == null).length}개 남음`, kind: 'good' });
       sim.achievements?.check();
     }
   }
