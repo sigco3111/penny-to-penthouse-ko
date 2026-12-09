@@ -10,8 +10,8 @@ import { adTextures } from './TimesSquare.js';
 import { fadeOccluders } from './OccluderFade.js';
 
 // fictional names for apartment buildings and towers
-const HOME_NAMES = ['The Beaumont', 'Maple Court', 'Riverside Lofts', 'The Ashford', 'Linden House', 'Park View', 'The Wellington', 'Harbor House', 'The Calloway', 'Willow Gardens', 'The Hartley', 'Cedar Hall', 'The Marlowe', 'Briarwood', 'The Ellison', 'Juniper Lofts', 'The Sterling', 'Oakmont', 'The Adeline', 'Sycamore Place'];
-const TOWER_NAMES = ['MERIDIAN TOWER', 'APEX ONE', 'SUMMIT PLAZA', 'HALCYON TOWER', 'NORTHSTAR', 'THE VANTAGE', 'ORION CENTER', 'SILVERLINE', 'ZENITH TOWER', 'CROWN POINT', 'AURORA PLAZA', 'THE PINNACLE'];
+const HOME_NAMES = ['보몽 하우스', '메이플 코트', '리버사이드 로프트', '애쉬포드', '린든 하우스', '파크 뷰', '웰링턴', '하버 하우스', '캘러웨이', '윌로우 가든', '하틀리', '시더 홀', '말로우', '브라이어우드', '엘리슨', '주니퍼 로프트', '스털링', '오크몬트', '애들린', '시카모어 플레이스'];
+const TOWER_NAMES = ['메리디안 타워', '에이펙스 원', '서밋 플라자', '할시온 타워', '노스스타', '더 밴티지', '오리온 센터', '실버라인', '제니스 타워', '크라운 포인트', '오로라 플라자', '더 피나클'];
 const texCache = new Map();
 /** A name plaque (gold letters on dark) or a lit tower name (white letters, no background). */
 function nameTexture(text, tower) {

@@ -448,7 +448,7 @@ export class BuildMode {
   setPaint(c) {
     if (!this.owned || this.layout.wall === c) return;
     this.push();
-    if (!this.pay(PAINT_PRICE, 'Wall paint')) return this.undo.pop();
+    if (!this.pay(PAINT_PRICE, '벽 페인트')) return this.undo.pop();
     this.layout.wall = c;
     this.layout.painted = true;
     this.rebuild();
@@ -456,7 +456,7 @@ export class BuildMode {
   setWindows() {
     if (!this.owned || this.layout.windows === 'panorama') return;
     this.push();
-    if (!this.pay(WINDOW_PRICE, 'Panorama windows')) return this.undo.pop();
+    if (!this.pay(WINDOW_PRICE, '파노라마 창')) return this.undo.pop();
     this.layout.windows = 'panorama';
     this.rebuild();
   }

@@ -266,9 +266,9 @@ function adTexture() {
   g.fillStyle = '#ffffff';
   g.font = '800 22px Outfit, sans-serif';
   g.textAlign = 'center';
-  g.fillText('PULSE', 64, 150);
+  g.fillText('펄스', 64, 150);
   g.font = '600 13px Outfit, sans-serif';
-  g.fillText('share your city', 64, 172);
+  g.fillText('도시를 공유하세요', 64, 172);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   return t;

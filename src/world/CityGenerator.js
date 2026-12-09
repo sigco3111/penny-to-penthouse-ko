@@ -259,7 +259,7 @@ export function generateCity(cfg, opts = {}) {
       const pool = SHOP_TYPES[type].names;
       let name = pool[Math.floor(rng() * pool.length)];
       for (let k = 0; k < pool.length && usedNames.has(name); k++) name = pool[(pool.indexOf(name) + 1) % pool.length];
-      for (const sfx of [b.district.name, 'Uptown', 'Downtown', 'Express', '& Co.', 'II', 'No. 3']) {
+      for (const sfx of [b.district.name, '업타운', '다운타운', '익스프레스', '& Co.', 'II', '3호점']) {
         if (!usedNames.has(name)) break;
         name = `${pool[Math.floor(rng() * pool.length)]} ${sfx}`;
       }
