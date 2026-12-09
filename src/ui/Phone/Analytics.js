@@ -87,7 +87,7 @@ const ALLOC = [
 
 export const AnalyticsApp = {
   id: 'analytics',
-  name: 'Analytics',
+  name: '분석',
   icon: '📊',
   color: 'linear-gradient(135deg,#6366f1,#0ea5e9)',
   tab: 'overview',
@@ -95,9 +95,9 @@ export const AnalyticsApp = {
     root.append(
       tabs(
         [
-          ['overview', 'Overview'],
-          ['flow', 'Cash flow'],
-          ['forecast', 'Forecast'],
+          ['overview', '개요'],
+          ['flow', '자금 흐름'],
+          ['forecast', '전망'],
         ],
         this.tab,
         (t) => ((this.tab = t), refresh()),
@@ -110,10 +110,10 @@ export const AnalyticsApp = {
       const ago = hist.length > 28 ? hist[hist.length - 29] : hist[0];
       const change = bd.total - ago;
       root.append(
-        h('div.card.hero', h('div.muted.small', 'Net worth'), h('div.big' + (bd.total < 0 ? '.bad' : ''), fmtMoney(bd.total)), h('div.small' + (change >= 0 ? '.good' : '.bad'), `${change >= 0 ? '▲' : '▼'} ${fmtMoney(Math.abs(change))} in the last 28 days`), lineChart(hist.slice(-200), { color: bd.total >= 0 ? cssColor('--good', '#4fd18b') : cssColor('--bad', '#ff7a7a'), zero: true })),
+        h('div.card.hero', h('div.muted.small', '순자산'), h('div.big' + (bd.total < 0 ? '.bad' : ''), fmtMoney(bd.total)), h('div.small' + (change >= 0 ? '.good' : '.bad'), `지난 28일간 ${change >= 0 ? '▲' : '▼'} ${fmtMoney(Math.abs(change))}`), lineChart(hist.slice(-200), { color: bd.total >= 0 ? cssColor('--good', '#4fd18b') : cssColor('--bad', '#ff7a7a'), zero: true })),
       );
       const assets = ALLOC.map(([k, label, color]) => ({ label, value: Math.max(0, bd[k]), color })).filter((a) => a.value > 0);
-      root.append(section('Where your wealth sits', assets.length ? shareBars(assets) : empty('Nothing yet — every dollar counts.'), bd.debt > 0 ? h('div.row.between', h('span.muted', '🏦 Debts'), h('span.bad', '−' + fmtMoney(bd.debt))) : null));
+      root.append(section('자산 구성', assets.length ? shareBars(assets) : empty('아직 없습니다 — 한 푼 한 푼이 소중합니다.'), bd.debt > 0 ? h('div.row.between', h('span.muted', '🏦 부채'), h('span.bad', '−' + fmtMoney(bd.debt))) : null));
       const gross = assets.reduce((s, a) => s + a.value, 0);
       if (gross > 0) {
         const cashPct = bd.cash / gross;
@@ -121,19 +121,19 @@ export const AnalyticsApp = {
       }
     } else if (this.tab === 'flow') {
       const flows = monthlyFlows(state);
-      if (!flows.length) return root.append(empty('No months on record yet. Come back after your first payday.'));
+      if (!flows.length) return root.append(empty('아직 기록된 달이 없습니다. 첫 월급 후에 다시 오세요.'));
       const totI = flows.reduce((s, f) => s + f.inc, 0);
       const totE = flows.reduce((s, f) => s + f.exp, 0);
       const rate = totI > 0 ? (totI - totE) / totI : 0;
       root.append(
-        h('div.card.hero', h('div.muted.small', `Savings rate · last ${flows.length} month${flows.length > 1 ? 's' : ''}`), h('div.big' + (rate >= 0.2 ? '.good' : rate < 0 ? '.bad' : ''), `${Math.round(rate * 100)}%`), h('div.muted.small', rate >= 0.2 ? 'Healthy — 20% or more.' : rate >= 0 ? 'Aim for 20% or more.' : 'Spending more than you earn.')),
-        section('Income vs spending', barsChart(flows), h('div.row.between.small', h('span.good', `■ Income ${fmtMoney(totI)}`), h('span.bad', `■ Spending ${fmtMoney(totE)}`))),
+        h('div.card.hero', h('div.muted.small', `저축률 · 최근 ${flows.length}개월`), h('div.big' + (rate >= 0.2 ? '.good' : rate < 0 ? '.bad' : ''), `${Math.round(rate * 100)}%`), h('div.muted.small', rate >= 0.2 ? '건강 — 20% 이상.' : rate >= 0 ? '20% 이상을 목표로.' : '버는 것보다 많이 쓰고 있습니다.')),
+        section('수입 대 지출', barsChart(flows), h('div.row.between.small', h('span.good', `■ 수입 ${fmtMoney(totI)}`), h('span.bad', `■ 지출 ${fmtMoney(totE)}`))),
         section(
-          'Month by month',
+          '월별',
           flows
             .slice()
             .reverse()
-            .map((f) => h('div.row.between', h('span', `Month ${f.month + 1}`), h('span.muted.small', `${fmtMoney(f.inc)} in · ${fmtMoney(f.exp)} out`), h('span' + (f.rate >= 0.2 ? '.good' : f.rate < 0 ? '.bad' : ''), `${Math.round(f.rate * 100)}%`))),
+            .map((f) => h('div.row.between', h('span', `${f.month + 1}개월차`), h('span.muted.small', `수입 ${fmtMoney(f.inc)} · 지출 ${fmtMoney(f.exp)}`), h('span' + (f.rate >= 0.2 ? '.good' : f.rate < 0 ? '.bad' : ''), `${Math.round(f.rate * 100)}%`))),
         ),
       );
     } else {
@@ -141,12 +141,12 @@ export const AnalyticsApp = {
       root.append(
         h('div.card.hero', h('div.muted.small', 'In 12 months (3 game years)'), h('div.big' + (fc.end < 0 ? '.bad' : '.good'), fmtMoney(fc.end)), lineChart(fc.points, { color: '#5ab0ff', zero: true })),
         section(
-          'Assumptions',
-          h('div.row.between', h('span.muted', 'You keep saving'), h('span' + (fc.net < 0 ? '.bad' : '.good'), `${fmtMoney(fc.net)} / month`)),
-          h('div.row.between', h('span.muted', 'Savings account'), h('span', `${(BALANCE.bank.savingsAPY * 100).toFixed(1)}% a year`)),
-          h('div.row.between', h('span.muted', 'Investments'), h('span', '≈ 7% a year (a steady market)')),
+          '가정',
+          h('div.row.between', h('span.muted', '계속 저축'), h('span' + (fc.net < 0 ? '.bad' : '.good'), `월 ${fmtMoney(fc.net)}`)),
+          h('div.row.between', h('span.muted', '저축 계좌'), h('span', `연 ${(BALANCE.bank.savingsAPY * 100).toFixed(1)}%`)),
+          h('div.row.between', h('span.muted', '투자'), h('span', '연 ≈ 7% (안정적인 시장)')),
         ),
-        h('div.tip', fc.net < 0 ? '💡 You are spending more than you earn: the forecast only goes down from here. Check the Bank budget.' : '💡 Raise your monthly savings and this line bends upward fast — compounding does the rest.'),
+        h('div.tip', fc.net < 0 ? '💡 버는 것보다 많이 쓰고 있습니다. 전망은 계속 내려갑니다. 은행 예산을 확인하세요.' : '💡 월 저축액을 늘리면 이 선이 빠르게 위로 휩니다. 복리가 나머지를 합니다.'),
       );
     }
   },

@@ -21,17 +21,17 @@ export const SocialApp = {
     root.append(
       h(
         'div.card.hero',
-        h('div.row.between', h('div', h('div.muted.small', '@' + state.profile.name.toLowerCase().replace(/[^a-z]+/g, '')), h('div.big', fmtNum(s.followers)), h('div.muted.small', 'followers')), h('div', { style: { textAlign: 'right' } }, h('div.muted.small', 'Popularity'), h('div.big', String(Math.round(s.popularity))), h('div.small.' + (s.popularity >= VIP_POPULARITY ? 'good' : 'muted'), s.popularity >= VIP_POPULARITY ? '⭐ VIP' : `VIP at ${VIP_POPULARITY}`))),
+        h('div.row.between', h('div', h('div.muted.small', '@' + state.profile.name.toLowerCase().replace(/[^a-z]+/g, '')), h('div.big', fmtNum(s.followers)), h('div.muted.small', '팔로워')), h('div', { style: { textAlign: 'right' } }, h('div.muted.small', '인기도'), h('div.big', String(Math.round(s.popularity))), h('div.small.' + (s.popularity >= VIP_POPULARITY ? 'good' : 'muted'), s.popularity >= VIP_POPULARITY ? '⭐ VIP' : `인기도 ${VIP_POPULARITY}에서 VIP`))),
         h('div.bar', h('div.bar-fill', { style: { width: s.popularity + '%', background: 'linear-gradient(90deg,#ff5f8f,#ffb347)' } })),
       ),
       section(
-        'New post',
+        '새 게시물',
         Object.entries(POST_KINDS).map(([k, [label, icon]]) =>
           row({
             icon,
             title: label + (k === 'landmark' && ctx.landmark ? ` — ${ctx.landmark}` : ''),
-            sub: opts[k] || 'Ready to post',
-            right: btn('Post', () => {
+            sub: opts[k] || '게시 준비 완료',
+            right: btn('게시', () => {
               const r = soc.post(k, ctx);
               game.audio?.play('notify');
               game.events.emit('toast', { icon, title: `${label} posted`, text: `+${fmtNum(r.gain)} followers`, kind: 'good' });
@@ -41,25 +41,25 @@ export const SocialApp = {
         ),
       ),
       section(
-        'Earn',
+        '수익',
         row({
           icon: '💼',
-          title: 'Sponsored post',
-          sub: sp.unlocked ? (sp.wait ? `Next brand deal in ${sp.wait} day${sp.wait > 1 ? 's' : ''}` : 'A brand wants to work with you') : `Unlocks at ${fmtNum(SPONSOR_MIN_FOLLOWERS)} followers`,
+          title: '협찬 게시물',
+          sub: sp.unlocked ? (sp.wait ? `다음 브랜드 협찬까지 ${sp.wait}일` : '한 브랜드가 함께 일하고 싶어합니다') : `팔로워 ${fmtNum(SPONSOR_MIN_FOLLOWERS)}명에서 해금`,
           right: btn(sp.unlocked ? fmtMoney(sp.pay) : '🔒', () => {
             const net = soc.sponsored();
-            if (net) game.events.emit('toast', { icon: '💼', title: 'Brand deal paid', text: `${fmtMoney(net)} after tax.`, kind: 'good' });
+            if (net) game.events.emit('toast', { icon: '💼', title: '브랜드 협찬 입금', text: `세후 ${fmtMoney(net)}.`, kind: 'good' });
             refresh();
           }, 'small primary' + (sp.unlocked && !sp.wait ? '' : ' disabled')),
         }),
         row({
           icon: '🎉',
-          title: 'Throw a house party',
+          title: '홈파티 열기',
           sub: partyHint(game, sim, state),
-          right: btn('Plan', () => planParty(game, refresh), 'small' + (canParty(game, sim, state) ? ' primary' : ' disabled')),
+          right: btn('계획', () => planParty(game, refresh), 'small' + (canParty(game, sim, state) ? ' primary' : ' disabled')),
         }),
       ),
-      section('Your feed', s.posts.length ? s.posts.slice(0, 10).map((p) => row({ icon: POST_KINDS[p.kind][1], title: `${p.text}${p.viral ? ' 🔥' : ''}`, sub: `${fmtDay(p.day)} · ♥ ${fmtNum(p.likes)}${p.where ? ' · ' + p.where : ''}`, right: h('span.good', '+' + fmtNum(p.gain)) })) : empty('Nothing posted yet. Your first selfie is waiting.')),
+      section('내 피드', s.posts.length ? s.posts.slice(0, 10).map((p) => row({ icon: POST_KINDS[p.kind][1], title: `${p.text}${p.viral ? ' 🔥' : ''}`, sub: `${fmtDay(p.day)} · ♥ ${fmtNum(p.likes)}${p.where ? ' · ' + p.where : ''}`, right: h('span.good', '+' + fmtNum(p.gain)) })) : empty('아직 게시물이 없습니다. 첫 셀카를 올려보세요.')),
     );
   },
 };
@@ -69,26 +69,26 @@ function canParty(game, sim, state) {
   return game.inside?.home && state.home.type !== 'couch' && sim.rel.known(1).filter((n) => !n.away).length >= 2 && hour >= 16 && hour < 23 && state.social.lastPartyDay !== sim.day;
 }
 function partyHint(game, sim, state) {
-  if (state.home.type === 'couch') return 'Not on someone else’s couch.';
-  if (sim.rel.known(1).filter((n) => !n.away).length < 2) return 'You need at least 2 acquaintances to invite.';
-  if (!game.inside?.home) return 'Plan it from inside your home.';
+  if (state.home.type === 'couch') return '남의 소파에서는 안 됩니다.';
+  if (sim.rel.known(1).filter((n) => !n.away).length < 2) return '초대할 아는 사이가 최소 2명 필요합니다.';
+  if (!game.inside?.home) return '집 안에서 계획하세요.';
   const hour = hourOf(state.time.total);
-  if (hour < 16 || hour >= 23) return 'Parties start between 4 PM and 11 PM.';
-  if (state.social.lastPartyDay === sim.day) return 'One party a day is plenty.';
-  return 'Friends, music, 4 hours. Boosts friendships and followers.';
+  if (hour < 16 || hour >= 23) return '파티는 오후 4시~11시 사이에 시작합니다.';
+  if (state.social.lastPartyDay === sim.day) return '파티는 하루 하나면 충분합니다.';
+  return '친구, 음악, 4시간. 우정과 팔로워가 오릅니다.';
 }
 
 async function planParty(game, refresh) {
   const sim = game.sim;
   const guests = sim.rel.known(1).filter((n) => !n.away).slice(0, 8);
   const cost = sim.social.partyCost(guests.length);
-  const ok = await confirmBox(game, { title: '🎉 House party', text: `Invite ${guests.map((g) => g.first).join(', ')}? Snacks and drinks for ${guests.length} cost ${fmtMoney(cost)}. A stylish home makes a better party.`, yes: `Party! (${fmtMoney(cost)})` });
+  const ok = await confirmBox(game, { title: '🎉 홈파티', text: `${guests.map((g) => g.first).join(', ')}을(를) 초대할까요? ${guests.length}명분 다과와 술에 ${fmtMoney(cost)}. 멋진 집일수록 더 좋은 파티가 됩니다.`, yes: `파티! (${fmtMoney(cost)})` });
   if (!ok) return;
   game.phone.close();
   let res;
   await game.fade(() => {
     res = sim.social.throwParty(guests.map((g) => g.id));
   });
-  if (res) game.events.emit('toast', { icon: '🎉', title: 'Party of the week', text: `${guests.length} guests, closer friendships and +${res.gain} followers.`, kind: 'good', long: true });
+  if (res) game.events.emit('toast', { icon: '🎉', title: '이번 주의 파티', text: `손님 ${guests.length}명, 더 깊어진 우정, 팔로워 +${res.gain}.`, kind: 'good', long: true });
   refresh();
 }

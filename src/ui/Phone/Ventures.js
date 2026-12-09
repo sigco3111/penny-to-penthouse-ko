@@ -8,7 +8,7 @@ import { section, row, kv, lineChart, amountPicker } from './widgets.js';
 
 export const GigsApp = {
   id: 'gigs',
-  name: 'Gigs',
+  name: '부업',
   icon: '🛵',
   color: 'linear-gradient(135deg,#f59e0b,#ef6a3a)',
   render(root, { game, sim, state, refresh }) {
@@ -24,8 +24,8 @@ export const GigsApp = {
           h('div.muted.small', `${g.minutes / 60} h · ${g.desc}`),
           h(
             'div.row.between',
-            h('span.small.' + (why ? 'bad' : 'muted'), why || 'Available now'),
-            btn('Start', async () => {
+            h('span.small.' + (why ? 'bad' : 'muted'), why || '지금 가능'),
+            btn('시작', async () => {
               game.phone.close();
               let res;
               await game.fade(() => {
@@ -37,14 +37,14 @@ export const GigsApp = {
         ),
       );
     }
-    root.append(section('Lifetime', kv('Earned from gigs', fmtMoney(state.hustles.total))));
+    root.append(section('누적', kv('부업 수입', fmtMoney(state.hustles.total))));
     void refresh;
   },
 };
 
 export const VenturesApp = {
   id: 'ventures',
-  name: 'Ventures',
+  name: '벤처',
   icon: '🏪',
   color: 'linear-gradient(135deg,#10b981,#0e7490)',
   form: null,
@@ -60,42 +60,42 @@ export const VenturesApp = {
       root.append(
         h(
           'div.card.biz',
-          h('div.row.between', h('b', `${t.icon} ${b.name}`), h('span.pill', `Level ${b.level}`)),
-          h('div.row.between', h('span.muted.small', 'Business account'), h('b.' + (b.cash < 0 ? 'bad' : 'good'), fmtMoney(b.cash))),
+          h('div.row.between', h('b', `${t.icon} ${b.name}`), h('span.pill', `레벨 ${b.level}`)),
+          h('div.row.between', h('span.muted.small', '사업 계좌'), h('b.' + (b.cash < 0 ? 'bad' : 'good'), fmtMoney(b.cash))),
           b.history.length > 1 ? lineChart(b.history.slice(-30), { hgt: 60, color: b.avgProfit >= 0 ? '#4fd18b' : '#ff6b6b', zero: true }) : null,
-          kv('Typical day', `${exp >= 0 ? '+' : ''}${fmtMoney(exp)}`, exp >= 0 ? 'good' : 'bad'),
-          kv('Staff', `${b.staff} / ${need} needed · ${fmtMoney(biz.wage())}/day each`, b.staff < need ? 'bad' : ''),
-          h('div', h('div.row.between', h('span.muted.small', 'Reputation'), h('span.small', String(Math.round(b.reputation)))), h('div.bar', h('div.bar-fill', { style: { width: b.reputation + '%', background: 'var(--accent)' } }))),
-          kv('Estimated value', fmtMoney(biz.valueOf(b))),
+          kv('하루 평균', `${exp >= 0 ? '+' : ''}${fmtMoney(exp)}`, exp >= 0 ? 'good' : 'bad'),
+          kv('직원', `${b.staff} / ${need}명 필요 · 1인당 일 ${fmtMoney(biz.wage())}`, b.staff < need ? 'bad' : ''),
+          h('div', h('div.row.between', h('span.muted.small', '평판'), h('span.small', String(Math.round(b.reputation)))), h('div.bar', h('div.bar-fill', { style: { width: b.reputation + '%', background: 'var(--accent)' } }))),
+          kv('예상 가치', fmtMoney(biz.valueOf(b))),
           h(
             'div.biz-actions',
-            btn(why ? '✓ Worked today' : `🧑‍🍳 Work ${BUSINESS.workHours} h`, async () => {
+            btn(why ? '✓ 오늘 근무함' : `🧑‍🍳 ${BUSINESS.workHours}시간 일하기`, async () => {
               game.phone.close();
               await game.fade(() => biz.work(b.id));
-              game.events.emit('toast', { icon: t.icon, title: `Shift at ${b.name}`, text: 'Reputation up, and today will be a better day for the business.', kind: 'good' });
+              game.events.emit('toast', { icon: t.icon, title: `${b.name}에서 근무`, text: '평판이 오르고 오늘 장사가 더 잘될 것입니다.', kind: 'good' });
             }, 'small' + (why ? ' disabled' : ' primary')),
             btn('➕ Hire', () => (biz.hire(b.id), refresh()), 'small' + (b.staff >= b.level + 1 ? ' disabled' : '')),
             btn('➖ Let go', () => (biz.fire(b.id), refresh()), 'small' + (b.staff ? '' : ' disabled')),
-            btn(`📣 Marketing ${fmtMoney(biz.marketingCost(b))}`, () => (biz.market(b.id), refresh()), 'small' + (b.cash >= biz.marketingCost(b) ? '' : ' disabled')),
-            b.level < BUSINESS.maxLevel ? btn(`⬆ Expand ${fmtMoney(biz.upgradeCost(b))}`, () => (biz.upgrade(b.id), refresh()), 'small') : null,
+            btn(`📣 마케팅 ${fmtMoney(biz.marketingCost(b))}`, () => (biz.market(b.id), refresh()), 'small' + (b.cash >= biz.marketingCost(b) ? '' : ' disabled')),
+            b.level < BUSINESS.maxLevel ? btn(`⬆ 확장 ${fmtMoney(biz.upgradeCost(b))}`, () => (biz.upgrade(b.id), refresh()), 'small') : null,
             btn('💵 Take profit', () => ((this.form = this.form === b.id ? null : b.id), refresh()), 'small' + (b.cash >= 1 ? '' : ' disabled')),
             btn('🏷 Sell', async () => {
               const price = Math.round(biz.valueOf(b) * 0.9);
-              if (await confirmBox(game, { title: `Sell ${b.name}?`, text: `A buyer offers ${fmtMoney(price)} (taxed as business income).`, yes: 'Sell', danger: true })) {
+              if (await confirmBox(game, { title: `${b.name}을(를) 팔까요?`, text: `매수자가 ${fmtMoney(price)}을(를) 제시했습니다 (사업 소득으로 과세).`, yes: '판매', danger: true })) {
                 biz.sell(b.id);
                 refresh();
               }
             }, 'small danger'),
           ),
-          this.form === b.id ? amountPicker({ max: Math.max(0, b.cash), label: 'Withdraw', onConfirm: (v) => (biz.withdraw(b.id, v), (this.form = null), refresh()) }) : null,
-          b.cash < 0 ? h('div.row', h('span.bad.small.grow', 'Running at a loss — add capital before it goes under.'), btn('Add $1,000', () => (biz.inject(b.id, 1000), refresh()), 'small')) : null,
+          this.form === b.id ? amountPicker({ max: Math.max(0, b.cash), label: '인출', onConfirm: (v) => (biz.withdraw(b.id, v), (this.form = null), refresh()) }) : null,
+          b.cash < 0 ? h('div.row', h('span.bad.small.grow', '적자 운영 중 — 쓰러지기 전에 자금을 넣으세요.'), btn('$1,000 투입', () => (biz.inject(b.id, 1000), refresh()), 'small')) : null,
         ),
       );
     }
     if (list.length < BUSINESS.maxOwned) {
       root.append(
         section(
-          list.length ? 'Start another venture' : 'Start a business',
+          list.length ? '또 다른 벤처 시작' : '사업 시작',
           list.length ? null : h('div.tip', '💡 Be your own boss. Profit depends on your skills, staffing and reputation — and bad months can sink you. Keep a cash cushion.'),
           BUSINESS_TYPES.map((t) => {
             const cost = biz.startCost(t.id);
@@ -104,8 +104,8 @@ export const VenturesApp = {
               h('div.row.between', h('b', `${t.icon} ${t.name}`), h('b', fmtMoney(cost))),
               h('div.muted.small', t.desc),
               h('div.muted.small', `Key skills: ${Object.keys(t.skills).join(', ')} · risk: ${t.vol > 0.7 ? 'very high' : t.vol > 0.4 ? 'high' : t.vol > 0.25 ? 'medium' : 'low'}`),
-              h('div.row.between', h('span.muted.small', state.money.checking >= cost ? 'You can afford this' : `You need ${fmtMoney(cost - state.money.checking)} more in checking`), btn('Launch', async () => {
-                if (await confirmBox(game, { title: `Launch a ${t.name}?`, text: `${fmtMoney(cost)} of startup capital leaves your checking account today.`, yes: 'Launch' })) {
+              h('div.row.between', h('span.muted.small', state.money.checking >= cost ? '감당할 수 있습니다' : `입출금 계좌에 ${fmtMoney(cost - state.money.checking)} 더 필요`), btn('창업', async () => {
+                if (await confirmBox(game, { title: `${t.name}을(를) 시작할까요?`, text: `창업 자금 ${fmtMoney(cost)}이(가) 오늘 입출금 계좌에서 빠져나갑니다.`, yes: '창업' })) {
                   biz.start(t.id);
                   refresh();
                 }
@@ -116,6 +116,6 @@ export const VenturesApp = {
       );
     }
     const closed = state.businesses.filter((b) => !b.active);
-    if (closed.length) root.append(section('Past ventures', closed.map((b) => row({ icon: BUSINESS_BY_ID[b.type].icon, title: b.name, sub: `Lifetime profit ${fmtMoney(b.total)}` }))));
+    if (closed.length) root.append(section('지난 벤처', closed.map((b) => row({ icon: BUSINESS_BY_ID[b.type].icon, title: b.name, sub: `누적 수익 ${fmtMoney(b.total)}` }))));
   },
 };

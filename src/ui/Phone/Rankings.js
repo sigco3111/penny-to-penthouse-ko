@@ -15,7 +15,7 @@ const fmtValue = (cat, v) => (cat.money ? fmtMoney(v, { compact: Math.abs(v) >= 
 
 export const RankingsApp = {
   id: 'rankings',
-  name: 'Rankings',
+  name: '랭킹',
   icon: '🏆',
   color: 'linear-gradient(135deg,#eab308,#ca8a04)',
   scope: 'city',
@@ -26,8 +26,8 @@ export const RankingsApp = {
       tabs(
         [
           ['city', sim.city.name],
-          ['national', 'National'],
-          ['hof', 'Hall of Fame'],
+          ['national', '전국'],
+          ['hof', '명예의 전당'],
         ],
         this.scope,
         (t) => ((this.scope = t), refresh()),
@@ -35,10 +35,10 @@ export const RankingsApp = {
     );
     if (this.scope === 'hof') {
       const list = hallOfFame();
-      if (!list.length) return root.append(empty('Every life you play is remembered here by its best net worth.'));
+      if (!list.length) return root.append(empty('플레이한 모든 인생이 최고 순자산으로 여기 기록됩니다.'));
       root.append(
-        h('div.muted.small', 'The best lives played on this device, across all save slots.'),
-        h('div.sec', list.map((r, i) => row({ icon: i < 3 ? ['🥇', '🥈', '🥉'][i] : `${i + 1}`, title: `${ARCHETYPE_BY_ID[r.archetype]?.icon || ''} ${r.name}${r.id === state.id ? ' (this life)' : ''}`, sub: `${CITY_BY_ID[r.cityId]?.name || ''} · ${r.title} · age ${r.age} · day ${r.day}`, right: fmtMoney(r.netWorth, { compact: true }), cls: r.id === state.id ? 'me' : '' }))),
+        h('div.muted.small', '모든 저장 슬롯에서 이 기기에 기록된 최고의 인생들.'),
+        h('div.sec', list.map((r, i) => row({ icon: i < 3 ? ['🥇', '🥈', '🥉'][i] : `${i + 1}`, title: `${ARCHETYPE_BY_ID[r.archetype]?.icon || ''} ${r.name}${r.id === state.id ? ' (이번 인생)' : ''}`, sub: `${CITY_BY_ID[r.cityId]?.name || ''} · ${r.title} · ${r.age}세 · ${r.day}일차`, right: fmtMoney(r.netWorth, { compact: true }), cls: r.id === state.id ? 'me' : '' }))),
       );
       return;
     }
@@ -47,7 +47,7 @@ export const RankingsApp = {
     const mine = board.findIndex((r) => r.me);
     root.append(
       h('div.chips', RANK_CATEGORIES.map((c) => h('button.chip' + (c.id === this.cat ? '.active' : ''), { onclick: () => ((this.cat = c.id), refresh()) }, `${c.icon} ${c.name}`))),
-      h('div.card.hero', h('div.muted.small', `${cat.name} · ${this.scope === 'city' ? sim.city.name : 'all five cities'}`), h('div.big', `#${mine + 1} of ${board.length}`), h('div.muted.small', mine === 0 ? 'You are number one. Stay there.' : `${fmtValue(cat, board[mine - 1].value - board[mine].value)} behind ${board[mine - 1].name}`)),
+      h('div.card.hero', h('div.muted.small', `${cat.name} · ${this.scope === 'city' ? sim.city.name : '다섯 도시 전체'}`), h('div.big', `${board.length}명 중 ${mine + 1}위`), h('div.muted.small', mine === 0 ? '1위입니다. 지키세요.' : `${board[mine - 1].name}까지 ${fmtValue(cat, board[mine - 1].value - board[mine].value)} 차이`)),
     );
     // top ten, plus the player's neighbourhood when they are further down
     const show = new Set();
@@ -59,7 +59,7 @@ export const RankingsApp = {
       if (i !== last + 1) list.append(h('div.muted.small', { style: { textAlign: 'center' } }, '· · ·'));
       last = i;
       const r = board[i];
-      list.append(row({ icon: i < 3 ? ['🥇', '🥈', '🥉'][i] : `${i + 1}`, title: r.me ? `${r.name} (you)` : r.name, sub: this.scope === 'national' ? `${r.title} · ${rk.cityName(r.cityId)}` : r.title, right: fmtValue(cat, r.value), cls: r.me ? 'me' : '' }));
+      list.append(row({ icon: i < 3 ? ['🥇', '🥈', '🥉'][i] : `${i + 1}`, title: r.me ? `${r.name} (나)` : r.name, sub: this.scope === 'national' ? `${r.title} · ${rk.cityName(r.cityId)}` : r.title, right: fmtValue(cat, r.value), cls: r.me ? 'me' : '' }));
     }
     root.append(list);
   },
@@ -67,7 +67,7 @@ export const RankingsApp = {
 
 export const GoalsApp = {
   id: 'goals',
-  name: 'Goals',
+  name: '목표',
   icon: '🎯',
   color: 'linear-gradient(135deg,#f43f5e,#be123c)',
   tab: 'today',
@@ -77,9 +77,9 @@ export const GoalsApp = {
     root.append(
       tabs(
         [
-          ['today', `Today${sim.challenges.today().every((t) => t.done) ? ' ✓' : ''}`],
-          ['goals', 'Life goals'],
-          ['ach', `Achievements ${done}/${ACHIEVEMENTS.length}`],
+          ['today', `오늘${sim.challenges.today().every((t) => t.done) ? ' ✓' : ''}`],
+          ['goals', '인생 목표'],
+          ['ach', `업적 ${done}/${ACHIEVEMENTS.length}`],
         ],
         this.tab,
         (t) => ((this.tab = t), refresh()),
@@ -91,13 +91,13 @@ export const GoalsApp = {
       const list = sim.challenges.today();
       const left = list.filter((t) => !t.done).length;
       root.append(
-        h('div.card.hero', h('div.muted.small', 'Daily challenges'), h('div.big', left ? `${list.length - left} / ${list.length} done` : 'All done! 🎉'), h('div.muted.small', `🔥 Streak ${D.streak} day${D.streak === 1 ? '' : 's'} · best ${D.best} · new set at midnight`)),
+        h('div.card.hero', h('div.muted.small', '오늘의 도전'), h('div.big', left ? `${list.length}개 중 ${list.length - left}개 완료` : '모두 완료! 🎉'), h('div.muted.small', `🔥 연속 ${D.streak}일 · 최고 ${D.best} · 자정에 새로 부여`)),
         h(
           'div.sec',
           list.map((t) =>
             h(
               'div.card.job' + (t.done ? '.done' : ''),
-              h('div.row.between', h('b', `${t.def.icon} ${t.def.name}`), t.done ? h('span.pill.trait', '✓ Done') : h('span.muted.small', `+${fmtMoney(sim.challenges.reward())}`)),
+              h('div.row.between', h('b', `${t.def.icon} ${t.def.name}`), t.done ? h('span.pill.trait', '✓ 완료') : h('span.muted.small', `+${fmtMoney(sim.challenges.reward())}`)),
               h('div.bar', h('div.bar-fill', { style: { width: t.pct * 100 + '%', background: t.done ? 'var(--good)' : 'var(--accent)' } })),
               h('div.muted.small', t.def.money ? `${fmtMoney(Math.min(t.cur, t.def.target))} / ${fmtMoney(t.def.target)}` : `${+Math.min(t.cur, t.def.target).toFixed(1)} / ${t.def.target}`),
             ),
@@ -107,12 +107,12 @@ export const GoalsApp = {
       );
     } else if (this.tab === 'goals') {
       const list = sim.goals.list();
-      if (!list.length) root.append(empty('No life goals chosen for this life.'));
+      if (!list.length) root.append(empty('이번 인생에 선택한 인생 목표가 없습니다.'));
       for (const g of list) {
         root.append(
           h(
             'div.card.job',
-            h('div.row.between', h('b', `${g.def.icon} ${g.def.name}`), g.done ? h('span.pill.trait', '✓ Achieved') : g.failed ? h('span.pill.warn', 'Missed') : h('b', `${Math.round(g.pct * 100)}%`)),
+            h('div.row.between', h('b', `${g.def.icon} ${g.def.name}`), g.done ? h('span.pill.trait', '✓ 달성') : g.failed ? h('span.pill.warn', '놓침') : h('b', `${Math.round(g.pct * 100)}%`)),
             h('div.muted.small', g.def.desc),
             h('div.bar', h('div.bar-fill', { style: { width: (g.done ? 1 : g.pct) * 100 + '%', background: g.done ? 'var(--good)' : g.failed ? 'var(--bad)' : 'var(--accent)' } })),
             h('div.muted.small', `${g.def.money ? fmtMoney(g.cur, { compact: true }) : fmtNum(Math.floor(g.cur))} / ${g.def.money ? fmtMoney(g.target, { compact: true }) : fmtNum(g.target)}${g.def.byAge ? ` · before age ${g.def.byAge} (you are ${state.profile.age})` : ''}`),
@@ -121,16 +121,16 @@ export const GoalsApp = {
       }
       root.append(
         section(
-          'Your life so far',
+          '지금까지의 인생',
           h('div.card', [
             ['Age', state.profile.age],
-            ['Days in the city', dayOf(state.time.total) + 1],
-            ['Net worth', fmtMoney(sim.finance.netWorth())],
-            ['Total earned', fmtMoney(state.stats.totalEarned)],
-            ['Taxes paid', fmtMoney(state.stats.taxesPaid)],
-            ['Shifts worked', state.stats.shifts],
-            ['Promotions', state.stats.promotions],
-            ['Friends made', state.stats.friendsMade],
+            ['도시에서 보낸 날', dayOf(state.time.total) + 1],
+            ['순자산', fmtMoney(sim.finance.netWorth())],
+            ['총 수입', fmtMoney(state.stats.totalEarned)],
+            ['납부한 세금', fmtMoney(state.stats.taxesPaid)],
+            ['근무 횟수', state.stats.shifts],
+            ['승진 횟수', state.stats.promotions],
+            ['사귄 친구', state.stats.friendsMade],
           ].map(([k, v]) => h('div.kv', h('span.muted', k), h('span', String(v))))),
         ),
       );
@@ -141,8 +141,8 @@ export const GoalsApp = {
       root.append(
         h('div.bar', h('div.bar-fill', { style: { width: (done / ACHIEVEMENTS.length) * 100 + '%', background: 'linear-gradient(90deg,#ffd24a,#ff8a4a)' } })),
         pick
-          ? h('div.card.ach-detail', h('div.ach-big', state.achievements[pick.id] != null ? pick.icon : '🔒'), h('div', h('b', pick.name), h('div.muted.small', pick.desc), h('div.small' + (state.achievements[pick.id] != null ? '.good' : '.muted'), state.achievements[pick.id] != null ? `Unlocked ${fmtDay(state.achievements[pick.id])}` : 'Locked')))
-          : h('div.muted.small', 'Tap a badge for details.'),
+          ? h('div.card.ach-detail', h('div.ach-big', state.achievements[pick.id] != null ? pick.icon : '🔒'), h('div', h('b', pick.name), h('div.muted.small', pick.desc), h('div.small' + (state.achievements[pick.id] != null ? '.good' : '.muted'), state.achievements[pick.id] != null ? `해금: ${fmtDay(state.achievements[pick.id])}` : '잠김')))
+          : h('div.muted.small', '배지를 눌러 자세히 보세요.'),
         h(
           'div.ach-grid',
           sorted.map((a) => {
@@ -157,30 +157,30 @@ export const GoalsApp = {
 
 export const CalendarApp = {
   id: 'calendar',
-  name: 'Calendar',
+  name: '달력',
   icon: '📅',
   color: 'linear-gradient(135deg,#f8fafc,#cbd5e1)',
   render(root, { game, sim, state }) {
     const today = dayOf(state.time.total);
     const job = state.job ? sim.jobs.levelDef() : null;
     const en = state.education.enrolled;
-    root.append(h('div.card.hero', h('div.muted.small', 'Today'), h('div.big', fmtDate(state.time.total, true)), h('div.muted.small', `${game.weather.info.icon} ${game.weather.info.label} · you are ${state.profile.age}`)));
+    root.append(h('div.card.hero', h('div.muted.small', '오늘'), h('div.big', fmtDate(state.time.total, true)), h('div.muted.small', `${game.weather.info.icon} ${game.weather.info.label} · ${state.profile.age}세`)));
     const days = h('div.sec');
     for (let d = today; d < today + 14; d++) {
       const items = [];
       const weekday = d % 7 < 5;
       if (job && weekday) items.push(`💼 ${fmtHour(job.hours[0])}–${fmtHour(job.hours[1])}`);
       if (en) items.push(`🎓 ${PROGRAM_BY_ID[en.id].name.split(' ').slice(0, 2).join(' ')}`);
-      if (isPayday(d) && job) items.push('💸 Payday');
-      if (isBillDay(d)) items.push('🏠 Rent & utilities due');
-      if (isMidBillDay(d)) items.push('📱 Monthly bills');
-      if (d % DAYS_PER_SEASON === 0 && d > 0) items.push('🗓️ New season · property tax, dividends');
-      if (d % 112 === 0 && d > 0) items.push('🎂 Your birthday');
-      for (const m of state.messages) if (m.kind === 'party' && m.day === d && !m.used) items.push('🎉 Party invite (Messages)');
+      if (isPayday(d) && job) items.push('💸 월급날');
+      if (isBillDay(d)) items.push('🏠 월세·공과금 납부일');
+      if (isMidBillDay(d)) items.push('📱 월 청구서');
+      if (d % DAYS_PER_SEASON === 0 && d > 0) items.push('🗓️ 새 계절 · 재산세, 배당');
+      if (d % 112 === 0 && d > 0) items.push('🎂 생일');
+      for (const m of state.messages) if (m.kind === 'party' && m.day === d && !m.used) items.push('🎉 파티 초대 (메시지)');
       for (const e of game.cityEvents.onDay(d)) items.push(`${e.def.icon} ${e.def.name} ${fmtHour(e.def.hours[0])}–${fmtHour(e.def.hours[1])}`);
-      days.append(row({ icon: d === today ? '👉' : weekday ? '▫️' : '🌴', title: fmtDay(d), sub: items.join(' · ') || (weekday ? 'Nothing scheduled' : 'Weekend') }));
+      days.append(row({ icon: d === today ? '👉' : weekday ? '▫️' : '🌴', title: fmtDay(d), sub: items.join(' · ') || (weekday ? '일정 없음' : '주말') }));
     }
-    root.append(section('Next two weeks', days), h('div.tip', '💡 Paychecks arrive every other Friday. Rent is due on the 1st, other bills on the 15th.'));
+    root.append(section('다음 2주', days), h('div.tip', '💡 월급은 격주 금요일에 들어옵니다. 월세는 1일, 나머지 청구서는 15일입니다.'));
     void btn;
   },
 };
