@@ -32,13 +32,13 @@ export const money = (n, sign = false) => h('span.' + (n < 0 ? 'bad' : sign ? 'g
  * Amount picker: quick chips + free input, then a confirm button.
  * onConfirm(amount)
  */
-export function amountPicker({ max, label = 'Confirm', chips = [100, 500, 1000], onConfirm }) {
+export function amountPicker({ max, label = '확인', chips = [100, 500, 1000], onConfirm }) {
   max = Math.floor(max);
-  const input = h('input.text.amount', { type: 'number', min: 0, max, placeholder: 'Amount', value: '' });
+  const input = h('input.text.amount', { type: 'number', min: 0, max, placeholder: '금액', value: '' });
   const set = (v) => (input.value = Math.max(0, Math.min(max, Math.floor(v))));
   return h(
     'div.amount',
-    h('div.chips', chips.filter((c) => c <= max).map((c) => h('button.chip', { onclick: () => set(c) }, fmtMoney(c))), max > 0 ? h('button.chip', { onclick: () => set(max / 2) }, 'Half') : null, max > 0 ? h('button.chip', { onclick: () => set(max) }, 'Max') : null),
+    h('div.chips', chips.filter((c) => c <= max).map((c) => h('button.chip', { onclick: () => set(c) }, fmtMoney(c))), max > 0 ? h('button.chip', { onclick: () => set(max / 2) }, '절반') : null, max > 0 ? h('button.chip', { onclick: () => set(max) }, '전부') : null),
     h(
       'div.row',
       input,

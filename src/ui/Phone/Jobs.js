@@ -15,7 +15,7 @@ const J = BALANCE.jobs;
 
 export const JobsApp = {
   id: 'jobs',
-  name: 'Jobs',
+  name: '구직',
   icon: '💼',
   color: 'linear-gradient(135deg,#3b82f6,#6d4fd8)',
   tab: null,
@@ -25,8 +25,8 @@ export const JobsApp = {
     root.append(
       tabs(
         [
-          ['mine', 'My job'],
-          ['open', 'Openings'],
+          ['mine', '내 직장'],
+          ['open', '채용 공고'],
         ],
         tab,
         (t) => ((this.tab = t), refresh()),
@@ -39,8 +39,8 @@ export const JobsApp = {
   mine(root, game, sim, state, refresh, phone) {
     const j = state.job;
     if (!j) {
-      root.append(empty('You are unemployed. Check the Openings tab — entry-level jobs need no experience.'));
-      if (state.jobLog.history.length) root.append(section('History', state.jobLog.history.slice(-5).reverse().map((x) => row({ icon: CAREER_BY_ID[x.career].icon, title: CAREER_BY_ID[x.career].levels[x.level].title, sub: `${fmtDay(x.from)} → ${fmtDay(x.to)} · ${x.reason}` }))));
+      root.append(empty('무직입니다. 채용 공고 탭을 확인하세요. 초급 직무는 경력이 필요 없습니다.'));
+      if (state.jobLog.history.length) root.append(section('이력', state.jobLog.history.slice(-5).reverse().map((x) => row({ icon: CAREER_BY_ID[x.career].icon, title: CAREER_BY_ID[x.career].levels[x.level].title, sub: `${fmtDay(x.from)} → ${fmtDay(x.to)} · ${x.reason}` }))));
       return;
     }
     const c = CAREER_BY_ID[j.career];
@@ -57,20 +57,20 @@ export const JobsApp = {
         h('div', h('b.good', `${fmtMoney(sim.jobs.annualSalary())}`), h('span.muted', ` / year · weekdays ${fmtHour(def.hours[0])}–${fmtHour(def.hours[1])}`)),
         def.tips ? h('div.muted.small', '+ tips paid in cash after every shift') : null,
       ),
-      row({ icon: '🕘', title: sim.jobs.nextShiftText(), sub: 'Arrive within 20 minutes of the start. Go to a work station inside and press E.', right: place ? h('button.btn.small', { onclick: () => (game.map.setWaypoint(place), phone.close()) }, '📍 GPS') : null }),
+      row({ icon: '🕘', title: sim.jobs.nextShiftText(), sub: '시작 후 20분 안에 도착하세요. 안쪽 업무 공간에서 E를 누르세요.', right: place ? h('button.btn.small', { onclick: () => (game.map.setWaypoint(place), phone.close()) }, '📍 GPS') : null }),
       section(
-        'Performance',
-        h('div.card', h('div.row.between', h('span', 'Next review'), h('b', `${Math.round(perf)} / ${J.promoPerf}`)), h('div.bar', h('div.bar-fill', { style: { width: (perf / J.promoPerf) * 100 + '%', background: j.perf < 0 ? 'var(--bad)' : 'var(--accent)' } })), h('div.muted.small', j.perf < J.warnBelow ? 'Your job is at risk. Show up on time and play your shifts well.' : 'Each good shift adds performance. At 100 you get a promotion — or a raise if you lack the requirements.')),
+        '성과',
+        h('div.card', h('div.row.between', h('span', '다음 평가'), h('b', `${Math.round(perf)} / ${J.promoPerf}`)), h('div.bar', h('div.bar-fill', { style: { width: (perf / J.promoPerf) * 100 + '%', background: j.perf < 0 ? 'var(--bad)' : 'var(--accent)' } })), h('div.muted.small', j.perf < J.warnBelow ? '해고 위험이 있습니다. 제시간에 출근하고 근무를 잘 소화하세요.' : '근무를 잘할 때마다 성과가 오릅니다. 100이 되면 승진, 요건이 부족하면 연봉 인상.')),
       ),
       next
         ? section(
-            `Next: ${next.title} · ${fmtMoney(sim.jobs.salaryFor(c.id, j.level + 1, j.raise))}`,
+            `다음: ${next.title} · ${fmtMoney(sim.jobs.salaryFor(c.id, j.level + 1, j.raise))}`,
             this.reqRows(sim, next.req),
           )
-        : section('Top of the ladder', h('div.card.good', 'You have reached the highest role in this career.')),
-      section('Pay', kv('Earned this pay period', fmtMoney(j.accrued)), kv('Next paycheck (after tax)', fmtMoney(sim.jobs.netPreview())), kv('Payday', fmtDay(nextDayMatching(day - 1, isPayday))), kv('Shifts worked', String(j.shifts))),
-      btn('Quit job', async () => {
-        if (await confirmBox(game, { title: 'Quit your job?', text: 'You get your final paycheck now. Rent will still be due.', yes: 'Quit', danger: true })) {
+        : section('사다리의 정상', h('div.card.good', '이 커리어의 최고 직급에 도달했습니다.')),
+      section('급여', kv('이번 기간 적립', fmtMoney(j.accrued)), kv('다음 월급 (세후)', fmtMoney(sim.jobs.netPreview())), kv('월급날', fmtDay(nextDayMatching(day - 1, isPayday))), kv('근무 횟수', String(j.shifts))),
+      btn('퇴사', async () => {
+        if (await confirmBox(game, { title: '퇴사할까요?', text: '마지막 월급은 지금 받습니다. 월세는 계속 나갑니다.', yes: '퇴사', danger: true })) {
           sim.jobs.leave('quit');
           refresh();
         }
@@ -92,11 +92,11 @@ export const JobsApp = {
       const ok = hasD || hasC;
       rows.push(kv(`${ok ? '✅' : '⬜'} ${names(req.degree.concat(req.cert))}`, ok ? 'yes' : 'any one', ok ? 'good' : 'bad'));
     } else {
-      if (req.degree) rows.push(kv(`${hasD ? '✅' : '⬜'} ${names(req.degree)}`, hasD ? 'yes' : 'Learn app', hasD ? 'good' : 'bad'));
-      if (req.cert) rows.push(kv(`${hasC ? '✅' : '⬜'} ${names(req.cert)}`, hasC ? 'yes' : 'Learn app', hasC ? 'good' : 'bad'));
+      if (req.degree) rows.push(kv(`${hasD ? '✅' : '⬜'} ${names(req.degree)}`, hasD ? '보유' : '배우기 앱', hasD ? 'good' : 'bad'));
+      if (req.cert) rows.push(kv(`${hasC ? '✅' : '⬜'} ${names(req.cert)}`, hasC ? '보유' : '배우기 앱', hasC ? 'good' : 'bad'));
     }
     if (req.popularity) rows.push(kv(`${state.social.popularity >= req.popularity ? '✅' : '⬜'} Popularity ${req.popularity}`, `you: ${Math.round(state.social.popularity)}`));
-    if (!rows.length) rows.push(h('div.muted.small', 'No special requirements.'));
+    if (!rows.length) rows.push(h('div.muted.small', '특별한 요건이 없습니다.'));
     return h('div.card', rows);
   },
 
@@ -111,13 +111,13 @@ export const JobsApp = {
           'div.card.job',
           h('div.row.between', h('b', `${c.icon} ${o.def.title}`), h('b.good', fmtMoney(o.salary))),
           h('div.muted.small', `${employerName(game, c.id)} · ${c.name}${boost > 1 ? ` · 🔥 +${Math.round((boost - 1) * 100)}% in this city` : ''}`),
-          h('div.muted.small', `Weekdays ${fmtHour(o.def.hours[0])}–${fmtHour(o.def.hours[1])}${o.def.tips ? ' · tips' : ''} · ${c.blurb}`),
-          o.missing.length ? h('div.bad.small', `Needs: ${o.missing.join(', ')}`) : null,
+          h('div.muted.small', `평일 ${fmtHour(o.def.hours[0])}–${fmtHour(o.def.hours[1])}${o.def.tips ? ' · 팁 있음' : ''} · ${c.blurb}`),
+          o.missing.length ? h('div.bad.small', `필요: ${o.missing.join(', ')}`) : null,
           o.referral ? h('div.good.small', '⭐ A friend referred you — better odds.') : null,
           h(
             'div.row.between',
-            h('span.muted.small', o.current ? 'Your current employer' : o.wait ? `Re-apply in ${o.wait} day${o.wait > 1 ? 's' : ''}` : o.qualified ? `Interview odds ≈ ${Math.round(clamp(sim.jobs.baseChance(c.id, o.level) + 0.2, 0.05, 0.97) * 100)}% with good answers` : ''),
-            btn(o.current ? 'Employed' : 'Apply', () => openInterview(game, c.id, o.level, () => refresh()), 'small primary' + (canApply && !o.current ? '' : ' disabled')),
+            h('span.muted.small', o.current ? '현재 직장' : o.wait ? `${o.wait}일 후 재지원 가능` : o.qualified ? `좋은 답변 시 합격률 ≈ ${Math.round(clamp(sim.jobs.baseChance(c.id, o.level) + 0.2, 0.05, 0.97) * 100)}%` : ''),
+            btn(o.current ? '재직 중' : '지원', () => openInterview(game, c.id, o.level, () => refresh()), 'small primary' + (canApply && !o.current ? '' : ' disabled')),
           ),
         ),
       );
@@ -134,7 +134,7 @@ export function openInterview(game, careerId, level, onDone) {
   const qs = sim.jobs.interviewQuestions();
   const scores = [];
   const body = h('div.col');
-  const el = dialog(game, { title: `🎤 Interview — ${def.title}`, body, closable: false, wide: true });
+  const el = dialog(game, { title: `🎤 면접 — ${def.title}`, body, closable: false, wide: true });
   const ask = (i) => {
     if (i >= qs.length) return verdict();
     const q = qs[i];
@@ -161,10 +161,10 @@ export function openInterview(game, careerId, level, onDone) {
     const great = scores.filter((s) => s === 2).length;
     body.replaceChildren(
       h('div.interview-result', res.hired ? '🎉' : '😕'),
-      h('div.big', res.hired ? 'You got the job!' : 'Not this time.'),
-      h('div.muted', res.hired ? `Welcome aboard as ${def.title}. Your first shift is the next weekday at ${fmtHour(def.hours[0])}.` : `They went with someone else. ${great < 2 ? 'Stronger answers would help — ' : ''}skills, Charisma and a sharper outfit all raise your odds. You can re-apply in ${J.reapplyDays} days.`),
-      h('div.muted.small', `Great answers: ${great}/3 · offer chance was ${Math.round(res.chance * 100)}%`),
-      btn('Continue', () => {
+      h('div.big', res.hired ? '합격했습니다!' : '이번에는 아쉽게 됐습니다.'),
+      h('div.muted', res.hired ? `${def.title}(으)로 출근하게 됐습니다. 첫 근무는 다음 평일 ${fmtHour(def.hours[0])}입니다.` : `다른 지원자를 뽑았습니다. ${great < 2 ? '더 좋은 답변이 도움이 됩니다. ' : ''}스킬, 화술, 단정한 옷차림이 합격률을 올립니다. ${J.reapplyDays}일 후 재지원할 수 있습니다.`),
+      h('div.muted.small', `좋은 답변: ${great}/3 · 합격 확률이었던 값 ${Math.round(res.chance * 100)}%`),
+      btn('계속', () => {
         game.closeOverlay(el);
         onDone?.(res);
       }, 'primary'),

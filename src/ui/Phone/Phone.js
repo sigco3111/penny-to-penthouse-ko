@@ -8,7 +8,7 @@ import { weatherAt, WEATHER_INFO } from '../../world/Weather.js';
 /** Good morning / afternoon / evening by the game clock. */
 function greeting(st) {
   const hr = (st.time.total % 1440) / 60;
-  return hr < 5 ? 'Up late' : hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening';
+  return hr < 5 ? '늦은 밤이네요' : hr < 12 ? '좋은 아침이에요' : hr < 18 ? '좋은 오후예요' : '좋은 저녁이에요';
 }
 
 /** The day ahead in 6-hour blocks (the weather changes per block): now, then the next three. */
@@ -16,14 +16,14 @@ function forecast(game, st) {
   const cfg = game.city?.cfg;
   if (!cfg) return null;
   const block = Math.floor(st.time.total / 360);
-  const names = ['Night', 'Morning', 'Afternoon', 'Evening'];
+  const names = ['밤', '아침', '오후', '저녁'];
   return h(
     'div.forecast',
     [0, 1, 2, 3].map((k) => {
       const t = (block + k) * 360 + (k ? 1 : st.time.total % 360);
       const w = (k === 0 && game.weather?.kind) || weatherAt(cfg, t);
       const info = WEATHER_INFO[w] || WEATHER_INFO.clear;
-      return h('div.fc', { title: info.label }, h('div.fc-t', k ? names[(block + k) % 4] : 'Now'), h('div.fc-i', info.icon), h('div.fc-l', info.label));
+      return h('div.fc', { title: info.label }, h('div.fc-t', k ? names[(block + k) % 4] : '지금'), h('div.fc-i', info.icon), h('div.fc-l', info.label));
     }),
   );
 }
@@ -72,7 +72,7 @@ export class Phone {
           h('div.phone-notch'),
           h('div.phone-status', this.statusTime, h('span.grow'), h('span', '📶 5G  🔋')),
           this.screen,
-          h('button.phone-home', { onclick: () => (this.current ? this.home() : this.close()), title: 'Home' }),
+          h('button.phone-home', { onclick: () => (this.current ? this.home() : this.close()), title: '홈' }),
         ),
       );
       this.game.openOverlay(this.el, {
@@ -95,7 +95,7 @@ export class Phone {
     const s = clear(this.screen);
     s.className = 'phone-screen home';
     s.append(
-      h('div.phone-hello', h('div.phone-date', greeting(st), `, ${st.profile.name.split(' ')[0]}`), h('div.muted.small', 'What is the plan today?')),
+      h('div.phone-hello', h('div.phone-date', greeting(st), `, ${st.profile.name.split(' ')[0]}`), h('div.muted.small', '오늘의 계획은?')),
       forecast(this.game, st),
       h(
         'div.app-grid',

@@ -28,7 +28,7 @@ export function registerApps(phone, game) {
   phone.register(CalendarApp);
   phone.register({
     id: 'map',
-    name: 'Map',
+    name: '지도',
     icon: '🗺️',
     color: 'linear-gradient(135deg,#22c55e,#15803d)',
     render(root, { phone: p }) {
@@ -38,7 +38,7 @@ export function registerApps(phone, game) {
   });
   phone.register({
     id: 'settings',
-    name: 'Settings',
+    name: '설정',
     icon: '⚙️',
     color: 'linear-gradient(135deg,#6b7280,#374151)',
     render(root, { phone: p }) {

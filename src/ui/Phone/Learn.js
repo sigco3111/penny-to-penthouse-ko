@@ -6,14 +6,14 @@ import { fmtMoney } from '../../core/utils.js';
 import { section, row, tabs, empty } from './widgets.js';
 
 const HOW = {
-  coding: 'Practise on a computer, online courses, Tech shifts',
-  business: 'Courses, running a business, books',
-  finance: 'Courses, books, Finance shifts',
-  charisma: 'Talking to people, tutoring, public-speaking course',
-  fitness: 'Gym, treadmill or weights at home, delivery runs',
-  creativity: 'Painting, piano, streaming, Creative shifts',
-  cooking: 'Cook at home on a stove, Hospitality shifts',
-  handiness: 'Trades shifts, DIY course, books',
+  coding: '컴퓨터로 연습, 온라인 강의, 테크 근무',
+  business: '강의, 사업 운영, 책',
+  finance: '강의, 책, 금융 근무',
+  charisma: '사람들과 대화, 과외, 스피치 강의',
+  fitness: '헬스장, 집에서 러닝머신·웨이트, 배달',
+  creativity: '그림, 피아노, 스트리밍, 크리에이티브 근무',
+  cooking: '집 레인지로 요리, 외식업 근무',
+  handiness: '기술직 근무, DIY 강의, 책',
 };
 
 /** Run a study action behind a fade, then refresh the phone. */
@@ -22,14 +22,14 @@ async function study(game, fn, refresh) {
   await game.fade(() => {
     res = fn();
   });
-  if (res?.blocked) game.events.emit('toast', { icon: '📚', title: 'Enough for today', text: res.blocked, kind: 'info' });
+  if (res?.blocked) game.events.emit('toast', { icon: '📚', title: '오늘은 충분합니다', text: res.blocked, kind: 'info' });
   refresh();
   return res;
 }
 
 export const LearnApp = {
   id: 'learn',
-  name: 'Learn',
+  name: '배우기',
   icon: '🎓',
   color: 'linear-gradient(135deg,#7a7fe0,#4b56c0)',
   tab: 'skills',
@@ -39,10 +39,10 @@ export const LearnApp = {
     root.append(
       tabs(
         [
-          ['skills', 'Skills'],
-          ['college', 'College'],
-          ['online', 'Online'],
-          ['books', 'Books'],
+          ['skills', '스킬'],
+          ['college', '대학'],
+          ['online', '온라인'],
+          ['books', '책'],
         ],
         this.tab,
         (t) => ((this.tab = t), refresh()),
@@ -58,7 +58,7 @@ export const LearnApp = {
           }),
         ),
         state.education.degrees.length + state.education.certs.length
-          ? section('Qualifications', [...state.education.degrees, ...state.education.certs].map((id) => row({ icon: PROGRAM_BY_ID[id]?.icon || '🎓', title: PROGRAM_BY_ID[id]?.name || id })))
+          ? section('자격·학위', [...state.education.degrees, ...state.education.certs].map((id) => row({ icon: PROGRAM_BY_ID[id]?.icon || '🎓', title: PROGRAM_BY_ID[id]?.name || id })))
           : null,
       );
     } else if (this.tab === 'college') {
@@ -69,7 +69,7 @@ export const LearnApp = {
         root.append(
           h(
             'div.card.hero',
-            h('div.muted.small', 'Enrolled'),
+            h('div.muted.small', '재학 중'),
             h('div.big', `${p.icon} ${p.name}`),
             h('div.bar', h('div.bar-fill', { style: { width: (en.done / p.sessions) * 100 + '%', background: 'var(--accent)' } })),
             h('div.muted.small', `${en.done} of ${p.sessions} classes · one per day, 8 AM–8 PM, at ${college?.name || 'the college'}`),
@@ -84,14 +84,14 @@ export const LearnApp = {
         root.append(
           h(
             'div.card.job',
-            h('div.row.between', h('b', `${p.icon} ${p.name}`), done ? h('span.pill.trait', 'Completed') : h('b', fmtMoney(cost))),
-            h('div.muted.small', `${p.kind === 'degree' ? 'Degree' : 'Certification'} · ${p.sessions} classes × ${p.hours} h · ${Object.entries(p.skills).map(([s, v]) => `${SKILL_BY_ID[s].name} +${v}`).join(', ')}`),
+            h('div.row.between', h('b', `${p.icon} ${p.name}`), done ? h('span.pill.trait', '수료') : h('b', fmtMoney(cost))),
+            h('div.muted.small', `${p.kind === 'degree' ? '학위' : '자격증'} · 수업 ${p.sessions}회 × ${p.hours}시간 · ${Object.entries(p.skills).map(([s, v]) => `${SKILL_BY_ID[s].name} +${v}`).join(', ')}`),
             h('div.muted.small', p.desc),
             done
               ? null
               : can.ok
-                ? h('div.row', btn(`Pay ${fmtMoney(cost)}`, () => (edu.enroll(p.id, 'cash'), refresh()), 'small' + (state.money.checking >= cost ? ' primary' : ' disabled')), btn('Student loan', () => (edu.enroll(p.id, 'loan'), refresh()), 'small'))
-                : h('div.small.' + (can.reason === 'Enrolled' ? 'good' : 'bad'), can.reason),
+                ? h('div.row', btn(`${fmtMoney(cost)} 납부`, () => (edu.enroll(p.id, 'cash'), refresh()), 'small' + (state.money.checking >= cost ? ' primary' : ' disabled')), btn('학자금 대출', () => (edu.enroll(p.id, 'loan'), refresh()), 'small'))
+                : h('div.small.' + (can.reason === 'Enrolled' ? 'good' : 'bad'), can.reason === 'Enrolled' ? '재학 중' : can.reason),
           ),
         );
       }
@@ -100,20 +100,20 @@ export const LearnApp = {
       if (mine.length)
         root.append(
           section(
-            'My courses',
+            '내 강의',
             mine.map((o) => {
               const s = edu.onlineState(o.id);
               const fin = s.done >= o.lessons;
-              return row({ icon: o.icon, title: o.name, sub: fin ? 'Completed' : `Lesson ${s.done + 1} of ${o.lessons} · ${SKILL_BY_ID[o.skill].name}`, right: fin ? '✅' : btn('Study 1 h', () => study(game, () => edu.lesson(o.id), refresh), 'small primary') });
+              return row({ icon: o.icon, title: o.name, sub: fin ? '완료' : `레슨 ${s.done + 1}/${o.lessons} · ${SKILL_BY_ID[o.skill].name}`, right: fin ? '✅' : btn('1시간 공부', () => study(game, () => edu.lesson(o.id), refresh), 'small primary') });
             }),
           ),
         );
       root.append(
         section(
-          'Catalogue',
+          '강의 목록',
           ONLINE.filter((o) => !edu.onlineState(o.id)).map((o) => {
             const locked = Math.floor(state.skills[o.skill] + 1e-6) < o.min;
-            return row({ icon: o.icon, title: o.name, sub: `${o.lessons} lessons · ${SKILL_BY_ID[o.skill].name}${o.min ? ` · needs level ${o.min}` : ''}`, right: btn(fmtMoney(o.price), () => (edu.buyOnline(o.id), refresh()), 'small' + (locked ? ' disabled' : ' primary')) });
+            return row({ icon: o.icon, title: o.name, sub: `레슨 ${o.lessons}개 · ${SKILL_BY_ID[o.skill].name}${o.min ? ` · 레벨 ${o.min} 필요` : ''}`, right: btn(fmtMoney(o.price), () => (edu.buyOnline(o.id), refresh()), 'small' + (locked ? ' disabled' : ' primary')) });
           }),
         ),
         h('div.tip', '💡 Study anywhere from your phone — up to two lessons per course a day.'),
@@ -124,18 +124,18 @@ export const LearnApp = {
       if (mine.length)
         root.append(
           section(
-            'My shelf',
+            '내 책장',
             mine.map((b) => {
               const fin = inv[b.id] >= b.sittings;
-              return row({ icon: '📖', title: b.name, sub: fin ? 'Finished' : `${inv[b.id]} of ${b.sittings} sittings · ${SKILL_BY_ID[b.skill].name}`, right: fin ? '✅' : btn('Read 1 h', () => study(game, () => edu.readBook(b.id), refresh), 'small primary') });
+              return row({ icon: '📖', title: b.name, sub: fin ? '다 읽음' : `${b.sittings}회 중 ${inv[b.id]}회 읽음 · ${SKILL_BY_ID[b.skill].name}`, right: fin ? '✅' : btn('1시간 독서', () => study(game, () => edu.readBook(b.id), refresh), 'small primary') });
             }),
           ),
         );
-      else root.append(empty('No books yet. A good book is the cheapest education there is.'));
+      else root.append(empty('아직 책이 없습니다. 좋은 책은 가장 저렴한 교육입니다.'));
       root.append(
         section(
-          'Bookshop',
-          BOOKS.filter((b) => inv[b.id] == null).map((b) => row({ icon: '📚', title: b.name, sub: `${SKILL_BY_ID[b.skill].name} · ${b.sittings} sittings`, right: btn(fmtMoney(b.price), () => (edu.buyBook(b.id), refresh()), 'small primary') })),
+          '서점',
+          BOOKS.filter((b) => inv[b.id] == null).map((b) => row({ icon: '📚', title: b.name, sub: `${SKILL_BY_ID[b.skill].name} · ${b.sittings}회분`, right: btn(fmtMoney(b.price), () => (edu.buyBook(b.id), refresh()), 'small primary') })),
         ),
       );
     }

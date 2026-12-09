@@ -501,7 +501,7 @@ export class CityMap {
         h('span.grow', p.type === 'home' ? '우리 집' : p.name, h('span.muted.small', `  · ${p.district?.name || ''}`)),
         game.state ? h('button.btn.small.taxi', { title: '여기로 택시 타기', onclick: (e) => (e.stopPropagation(), takeTaxi(game, p)) }, `🚕 ${fmtMoney(taxiQuote(game, p).fare)}`) : null,
       );
-    const search = h('input.map-search', { type: 'search', placeholder: '🔍 Search places: pizza, museum, Brooklyn…', value: this.query });
+    const search = h('input.map-search', { type: 'search', placeholder: '🔍 장소 검색: 피자, 미술관, 역세권…', value: this.query });
     search.addEventListener('input', () => {
       this.query = search.value;
       draw();
