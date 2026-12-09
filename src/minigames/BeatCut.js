@@ -4,16 +4,16 @@ import { h } from '../ui/dom.js';
 
 export const BeatCut = {
   id: 'beatcut',
-  title: 'Cut the Reel',
+  title: '릴 편집하기',
   icon: '🎬',
-  how: 'Click CUT (or press Space) when the playhead is inside the glowing beat.',
+  how: '재생 바가 빛나는 구간 안에 있을 때 컷(또는 스페이스바)을 누르세요.',
   seconds: 32,
   setup(ctx) {
     const zone = h('div.cut-zone');
     const head = h('div.cut-head');
     const track = h('div.cut-track', zone, head);
     const msg = h('div.trade-msg', '');
-    const cutBtn = h('button.btn.primary.cut-btn', { onclick: () => cut() }, '✂ CUT');
+    const cutBtn = h('button.btn.primary.cut-btn', { onclick: () => cut() }, '✂ 컷');
     ctx.area.append(h('div.or-wrap', track, msg, cutBtn));
     let pos = 0;
     let dir = 1;
@@ -28,7 +28,7 @@ export const BeatCut = {
       z0 = 0.05 + ctx.rng() * (0.9 - zw);
       zone.style.left = z0 * 100 + '%';
       zone.style.width = zw * 100 + '%';
-      ctx.setInfo(`Clean cuts ${hits}`);
+      ctx.setInfo(`깔끔한 컷 ${hits}`);
     };
     let last = performance.now();
     let alive = true;

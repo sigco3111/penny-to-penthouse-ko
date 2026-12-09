@@ -3,27 +3,27 @@
 import { h } from '../ui/dom.js';
 
 const CASES = [
-  ['🤕', 'Cut and bruises', '🩹'],
-  ['🤒', 'High fever', '💊'],
-  ['🦴', 'Broken arm', '🦾'],
-  ['😮‍💨', 'Short of breath', '🫁'],
-  ['🤢', 'Stomach bug', '💧'],
-  ['💔', 'Chest pain', '⚡'],
+  ['🤕', '베이고 타박상', '🩹'],
+  ['🤒', '고열', '💊'],
+  ['🦴', '팔 골절', '🦾'],
+  ['😮‍💨', '호흡 곤란', '🫁'],
+  ['🤢', '식중독', '💧'],
+  ['💔', '흉통', '⚡'],
 ];
 const TREATMENTS = [
-  ['🩹', 'Bandage'],
-  ['💊', 'Medicine'],
-  ['🦾', 'Splint'],
-  ['🫁', 'Oxygen'],
-  ['💧', 'Fluids'],
-  ['⚡', 'Cardiac team'],
+  ['🩹', '붕대'],
+  ['💊', '약'],
+  ['🦾', '부목'],
+  ['🫁', '산소'],
+  ['💧', '수액'],
+  ['⚡', '심장팀'],
 ];
 
 export const Triage = {
   id: 'triage',
-  title: 'Triage',
+  title: '환자 분류',
   icon: '🩺',
-  how: 'Read the complaint, then choose the matching treatment. Speed matters, mistakes cost more.',
+  how: '증상을 읽고 맞는 처치를 고르세요. 속도도 중요하지만 실수는 더 큰 손해입니다.',
   seconds: 34,
   setup(ctx) {
     const card = h('div.triage-card');
@@ -35,8 +35,8 @@ export const Triage = {
     const target = 13 + ctx.level;
     const next = () => {
       cur = CASES[Math.floor(ctx.rng() * CASES.length)];
-      card.replaceChildren(h('div.triage-face', cur[0]), h('div', h('div.muted.small', `Patient #${ok + bad + 1}`), h('div.big', cur[1])));
-      ctx.setInfo(`Treated ${ok} · Errors ${bad}`);
+      card.replaceChildren(h('div.triage-face', cur[0]), h('div', h('div.muted.small', `환자 #${ok + bad + 1}`), h('div.big', cur[1])));
+      ctx.setInfo(`처치 ${ok} · 실수 ${bad}`);
     };
     function treat(icon) {
       if (icon === cur[2]) {

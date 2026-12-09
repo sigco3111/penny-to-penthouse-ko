@@ -7,9 +7,9 @@ const COLORS = ['#ff5b5b', '#ffb347', '#ffe24a', '#4fd18b', '#5ab0ff', '#c77dff'
 
 export const Wiring = {
   id: 'wiring',
-  title: 'Wire It Up',
+  title: '배선 연결',
   icon: '🔌',
-  how: 'Click a terminal on the left, then the same colour on the right. Finish panels fast.',
+  how: '왼쪽 단자를 클릭한 뒤 오른쪽에서 같은 색을 클릭하세요. 빠르게 판을 완성하세요.',
   seconds: 34,
   setup(ctx) {
     const svgNS = 'http://www.w3.org/2000/svg';
@@ -24,7 +24,7 @@ export const Wiring = {
     let sel = null;
     let remaining = 0;
     const target = 15 + ctx.level;
-    const info = () => ctx.setInfo(`Connections ${pairs}`);
+    const info = () => ctx.setInfo(`연결 ${pairs}`);
     const line = (a, b, color) => {
       const r = board.getBoundingClientRect();
       const ra = a.getBoundingClientRect();

@@ -6,14 +6,14 @@ const FOOD = ['🍔', '🍟', '🥤', '🥗', '🍕', '🍰'];
 
 export const OrderRush = {
   id: 'orderrush',
-  title: 'Order Rush',
+  title: '주문 러시',
   icon: '🍽️',
-  how: 'Tap the items in the same order as the ticket. A wrong item restarts that ticket.',
+  how: '주문서와 같은 순서로 메뉴를 누르세요. 틀리면 그 주문을 처음부터 다시 합니다.',
   seconds: 36,
   setup(ctx) {
     const ticket = h('div.or-ticket');
     const pad = h('div.or-pad', FOOD.map((f) => h('button.or-btn', { onclick: () => press(f) }, f)));
-    ctx.area.append(h('div.or-wrap', h('div.muted', 'Order up!'), ticket, pad));
+    ctx.area.append(h('div.or-wrap', h('div.muted', '주문 들어왔습니다!'), ticket, pad));
     let order = [];
     let pos = 0;
     let done = 0;
@@ -21,7 +21,7 @@ export const OrderRush = {
     const target = 9 + ctx.level;
     const draw = () => {
       ticket.replaceChildren(...order.map((f, i) => h('span.or-item' + (i < pos ? '.done' : i === pos ? '.next' : ''), f)));
-      ctx.setInfo(`Orders served ${done}`);
+      ctx.setInfo(`처리한 주문 ${done}`);
     };
     const next = () => {
       const n = 3 + (done > 3 ? 1 : 0) + (ctx.level > 3 && done > 6 ? 1 : 0);

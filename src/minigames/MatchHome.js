@@ -4,23 +4,23 @@ import { h } from '../ui/dom.js';
 import { shuffle } from '../core/utils.js';
 
 const TYPES = [
-  ['🏢', 'Studio'],
-  ['🏬', 'Apartment'],
-  ['🏘️', 'Townhouse'],
-  ['🏡', 'House'],
+  ['🏢', '원룸'],
+  ['🏬', '아파트'],
+  ['🏘️', '타운하우스'],
+  ['🏡', '단독주택'],
 ];
 const EXTRAS = [
-  ['🐕', 'pet-friendly'],
-  ['🚇', 'near transit'],
-  ['🌳', 'by a park'],
-  ['🅿️', 'parking'],
+  ['🐕', '반려동물 가능'],
+  ['🚇', '역세권'],
+  ['🌳', '공원 인접'],
+  ['🅿️', '주차'],
 ];
 
 export const MatchHome = {
   id: 'matchhome',
-  title: 'Match the Client',
+  title: '고객 맞추기',
   icon: '🏘️',
-  how: 'Pick the listing that matches the type, stays within budget AND has the must-have.',
+  how: '유형이 맞고, 예산 안이며, 필수 조건을 갖춘 매물을 고르세요.',
   seconds: 36,
   setup(ctx) {
     const brief = h('div.match-brief');
@@ -43,7 +43,7 @@ export const MatchHome = {
         { type, extra, price: budget + 200 + Math.floor(ctx.rng() * 3) * 100 },
       ]).slice(0, ctx.level > 2 ? 4 : 3);
       if (!listings.some((l) => l.good)) listings[0] = { type, extra, price: budget - 100, good: true };
-      brief.replaceChildren(h('div.muted.small', 'Client wants'), h('div.big', `${type[0]} ${type[1]} · under ${fmt(budget)} · ${extra[0]} ${extra[1]}`));
+      brief.replaceChildren(h('div.muted.small', '고객이 원하는 것'), h('div.big', `${type[0]} ${type[1]} · under ${fmt(budget)} · ${extra[0]} ${extra[1]}`));
       cards.replaceChildren(
         ...shuffle(ctx.rng, listings).map((l) =>
           h(
@@ -63,7 +63,7 @@ export const MatchHome = {
           ),
         ),
       );
-      ctx.setInfo(`Deals ${ok} · Lost ${bad}`);
+      ctx.setInfo(`성사 ${ok} · 실패 ${bad}`);
     };
     round();
     return { score: () => (ok - bad) / target };

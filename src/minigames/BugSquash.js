@@ -6,9 +6,9 @@ const LINES = ['const user = await db.find(id);', 'if (cart.total > 0) checkout(
 
 export const BugSquash = {
   id: 'bugsquash',
-  title: 'Bug Squash',
+  title: '버그 잡기',
   icon: '🐛',
-  how: 'Click the bugs 🐛 before they escape. Leave the features ✨ alone.',
+  how: '버그 🐛가 도망가기 전에 클릭하세요. 기능 ✨은 건드리지 마세요.',
   seconds: 32,
   setup(ctx) {
     const cells = [];
@@ -23,7 +23,7 @@ export const BugSquash = {
     let squashed = 0;
     let spawned = 0;
     let wrong = 0;
-    const show = () => ctx.setInfo(`Squashed ${squashed} · Missed ${Math.max(0, spawned - squashed - live())}`);
+    const show = () => ctx.setInfo(`잡음 ${squashed} · 놓침 ${Math.max(0, spawned - squashed - live())}`);
     const live = () => cells.filter((c) => c.kind === 'bug').length;
     const clear = (c) => {
       c.kind = null;

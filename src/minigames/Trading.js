@@ -3,16 +3,16 @@ import { h } from '../ui/dom.js';
 
 export const Trading = {
   id: 'trading',
-  title: 'Trading Floor',
+  title: '트레이딩 룸',
   icon: '📈',
-  how: 'Each chart has a trend hiding in the noise. Call the next move: BUY if it will rise, SELL if it will fall.',
+  how: '각 차트의 잡음 속에 추세가 숨어 있습니다. 다음 움직임을 예측하세요. 오르면 매수, 내리면 매도.',
   seconds: 34,
   setup(ctx) {
     const cv = h('canvas.trade-chart', { width: 520, height: 200 });
     const g = cv.getContext('2d');
     const msg = h('div.trade-msg', '');
-    const buy = h('button.btn.trade-btn.good', { onclick: () => call(1) }, '▲ BUY');
-    const sell = h('button.btn.trade-btn.danger', { onclick: () => call(-1) }, '▼ SELL');
+    const buy = h('button.btn.trade-btn.good', { onclick: () => call(1) }, '▲ 매수');
+    const sell = h('button.btn.trade-btn.danger', { onclick: () => call(-1) }, '▼ 매도');
     ctx.area.append(h('div.or-wrap', cv, msg, h('div.row', sell, buy)));
     let right = 0;
     let wrong = 0;
@@ -65,7 +65,7 @@ export const Trading = {
       }
       next = v + drift * 1.4 + (ctx.rng() - 0.5) * noise * 1.6;
       draw(false);
-      ctx.setInfo(`Good calls ${right} · Bad ${wrong}`);
+      ctx.setInfo(`적중 ${right} · 빗나감 ${wrong}`);
     };
     function call(dir) {
       if (locked) return;

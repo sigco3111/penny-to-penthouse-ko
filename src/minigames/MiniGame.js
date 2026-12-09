@@ -35,8 +35,8 @@ export function playMiniGame(game, def, level = 0) {
         return resolve(null);
       }
       const stars = score >= 0.85 ? '⭐⭐⭐' : score >= 0.55 ? '⭐⭐' : score >= 0.25 ? '⭐' : '—';
-      const verdict = score >= 0.85 ? 'Outstanding shift!' : score >= 0.55 ? 'Solid work.' : score >= 0.25 ? 'You got through it.' : 'Rough day...';
-      cover.replaceChildren(h('div.mg-result', h('div.mg-stars', stars), h('div.big', verdict), h('div.muted', `Score ${Math.round(score * 100)}%`), h('button.btn.primary', { onclick: () => (game.closeOverlay(el), resolve(score)) }, 'Finish shift')));
+      const verdict = score >= 0.85 ? '완벽한 근무!' : score >= 0.55 ? '잘했습니다.' : score >= 0.25 ? '해냈습니다.' : '힘든 하루였습니다...';
+      cover.replaceChildren(h('div.mg-result', h('div.mg-stars', stars), h('div.big', verdict), h('div.muted', `점수 ${Math.round(score * 100)}%`), h('button.btn.primary', { onclick: () => (game.closeOverlay(el), resolve(score)) }, '근무 마치기')));
       cover.classList.remove('hidden');
       game.audio?.play(score >= 0.55 ? 'success' : 'notify');
     };
@@ -78,6 +78,6 @@ export function playMiniGame(game, def, level = 0) {
       raf = requestAnimationFrame(step);
     };
     tick();
-    box.append(h('button.btn.small.mg-skip', { onclick: () => finish(true) }, 'Skip — auto-resolve'));
+    box.append(h('button.btn.small.mg-skip', { onclick: () => finish(true) }, '건너뛰기 — 자동 처리'));
   });
 }
