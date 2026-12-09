@@ -35,7 +35,7 @@ export class CitySelect {
     this.el.replaceChildren(
       h(
         'div.city-panel',
-        h('div.creator-head', h('div.creator-title', 'Choose your city'), h('div.muted', 'Each city has its own economy, weather and neighbourhoods.')),
+        h('div.creator-head', h('div.creator-title', '도시를 선택하세요'), h('div.muted', '도시마다 경제, 날씨, 동네가 다릅니다.')),
         h(
           'div.city-list',
           CITIES.map((x) =>
@@ -43,7 +43,7 @@ export class CitySelect {
               'button.city-card' + (x.id === this.sel ? '.active' : ''),
               { onclick: () => this.pick(x.id) },
               h('div.row.between', h('b', `${x.name}, ${x.state}`), h('span.muted.small', x.topIndustries.join(' · '))),
-              h('div.city-meters', h('span.muted.small', 'Rent'), meter(x.rentIndex, 0.9, 1.6, '#ff8a5c'), h('span.muted.small', 'Pay'), meter(x.salaryIndex, 0.95, 1.35, '#4fd18b')),
+              h('div.city-meters', h('span.muted.small', '월세'), meter(x.rentIndex, 0.9, 1.6, '#ff8a5c'), h('span.muted.small', '급여'), meter(x.salaryIndex, 0.95, 1.35, '#4fd18b')),
             ),
           ),
         ),
@@ -54,16 +54,16 @@ export class CitySelect {
           h('div.muted.small', c.vibe),
           h(
             'div.city-stats',
-            h('div', h('div.muted.small', 'Rent index'), h('b', `${Math.round(c.rentIndex * 100)}`)),
-            h('div', h('div.muted.small', 'Salary index'), h('b', `${Math.round(c.salaryIndex * 100)}`)),
-            h('div', h('div.muted.small', 'A room from'), h('b', `${fmtMoney(rentFor('room', c, cheapest))}/mo`)),
-            h('div', h('div.muted.small', 'Transit'), h('b', `${c.transit.icon} ${fmtMoney(c.transit.fare)}`)),
+            h('div', h('div.muted.small', '월세 지수'), h('b', `${Math.round(c.rentIndex * 100)}`)),
+            h('div', h('div.muted.small', '급여 지수'), h('b', `${Math.round(c.salaryIndex * 100)}`)),
+            h('div', h('div.muted.small', '방 월세 최저'), h('b', `월 ${fmtMoney(rentFor('room', c, cheapest))}`)),
+            h('div', h('div.muted.small', '대중교통'), h('b', `${c.transit.icon} ${fmtMoney(c.transit.fare)}`)),
           ),
           h('div.small', h('span.muted', 'Best-paid here: '), Object.entries(c.industries).map(([k, v]) => `${k[0].toUpperCase() + k.slice(1)} +${Math.round((v - 1) * 100)}%`).join(' · ')),
           h('div.small', h('span.muted', 'Weather: '), c.weather.summary),
           h('div.small', h('span.muted', 'Districts: '), c.districts.map((d) => d.name).join(' · ')),
         ),
-        h('div.creator-foot', btn('Back', () => this.onBack()), h('div.grow'), btn(`Move to ${c.name} →`, () => this.onPick(this.sel), 'primary')),
+        h('div.creator-foot', btn('뒤로', () => this.onBack()), h('div.grow'), btn(`${c.name}(으)로 이사 →`, () => this.onPick(this.sel), 'primary')),
       ),
     );
   }

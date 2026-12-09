@@ -17,7 +17,7 @@ export function dialog(game, { title, body, buttons = [], cls = '', onClose, clo
 }
 
 /** Promise-based yes/no question. */
-export function confirmBox(game, { title, text, yes = 'Yes', no = 'Cancel', danger = false }) {
+export function confirmBox(game, { title, text, yes = '예', no = '취소', danger = false }) {
   return new Promise((resolve) => {
     let answered = false;
     const el = dialog(game, {
@@ -44,7 +44,7 @@ export function openPause(game) {
   if (game.overlays.some((o) => o.el.classList.contains('pause'))) return;
   const el = dialog(game, {
     cls: 'pause',
-    title: 'Paused',
+    title: '일시정지',
     body: h(
       'div.menu-col',
       btn('▶  Resume', () => game.closeOverlay(el), 'primary'),
@@ -54,7 +54,7 @@ export function openPause(game) {
       btn('🎮  Controls', () => openControls(game)),
       btn('📖  Life Story', () => openLifeStory(game)),
       btn('🚪  Quit to title', async () => {
-        if (await confirmBox(game, { title: 'Quit to title?', text: 'Your progress is saved first.', yes: 'Save & quit' })) {
+        if (await confirmBox(game, { title: '타이틀로 나갈까요?', text: '진행 상황은 먼저 저장됩니다.', yes: '저장하고 나가기' })) {
           game.saveNow();
           game.toTitle();
         }
@@ -71,7 +71,7 @@ export function openControls(game) {
   const render = () => {
     const pad = input.pad?.connected;
     body.replaceChildren(
-      h('div.sec-title', 'Keyboard — click a key to change it'),
+      h('div.sec-title', '키보드 — 키를 클릭해 변경하세요'),
       ...ACTIONS.map((a) =>
         h(
           'div.kv.bind-row',
@@ -88,10 +88,10 @@ export function openControls(game) {
         listening = null;
         render();
       }, 'small'),
-      h('div.sec-title', pad ? `Controller — ${(input.pad.id || 'connected').split('(')[0].trim()}` : 'Controller (connect one and press a button)'),
-      h('div.kv', h('span', h('kbd', 'Left stick')), h('span.muted', 'Walk / drive')),
-      h('div.kv', h('span', h('kbd', 'Right stick')), h('span.muted', 'Look around')),
-      h('div.kv', h('span', h('kbd', 'D-pad ↑ ↓ / LT')), h('span.muted', 'Zoom')),
+      h('div.sec-title', pad ? `컨트롤러 — ${(input.pad.id || 'connected').split('(')[0].trim()}` : '컨트롤러 (연결하고 아무 버튼이나 누르세요)'),
+      h('div.kv', h('span', h('kbd', 'Left stick')), h('span.muted', '걷기 / 운전')),
+      h('div.kv', h('span', h('kbd', 'Right stick')), h('span.muted', '시점 돌리기')),
+      h('div.kv', h('span', h('kbd', 'D-pad ↑ ↓ / LT')), h('span.muted', '줌')),
       ...PAD_BUTTONS.map(([, , name, what]) => h('div.kv', h('span', h('kbd', name)), h('span.muted', what))),
     );
   };
@@ -114,17 +114,17 @@ export function openControls(game) {
     return true;
   };
   render();
-  dialog(game, { title: 'Controls', body, wide: true, onClose: () => (input.capture = null) });
+  dialog(game, { title: '조작법', body, wide: true, onClose: () => (input.capture = null) });
 }
 
 export function openCredits(game) {
   dialog(game, {
-    title: 'Credits',
+    title: '크레딧',
     body: h(
       'div.credits',
       h('div.big', 'PENNY TO PENTHOUSE'),
-      h('div.muted', 'Start with nothing. Build everything.'),
-      h('p', 'Design & development: ', h('b', 'Quan Bui'), ' (GitHub: DQuanBui)'),
+      h('div.muted', '무일푼에서 시작해, 모든 것을 이루세요.'),
+      h('p', '기획·개발: ', h('b', 'Quan Bui'), ' (GitHub: DQuanBui)'),
       h('p', 'Built with Claude (Fable 5.2) in VS Code.'),
       h('p.muted', 'Engine: Three.js + Vite. All art, cities, characters and sound are generated procedurally at runtime. Every business and brand in the game is fictional.'),
     ),
@@ -166,42 +166,42 @@ export function openSettings(game) {
   const toggle = (key) => sel(key, [[true, 'On'], [false, 'Off']]);
   const line = (label, control) => h('div.set-row', h('div.set-label', label), h('div.set-ctl', control));
   dialog(game, {
-    title: 'Settings',
+    title: '설정',
     wide: true,
     body: h(
       'div.settings',
-      h('div.set-group', 'Graphics'),
-      line('Quality preset', sel('graphics', [['low', 'Low'], ['medium', 'Medium'], ['high', 'High']])),
-      line('Auto-lower quality if slow', toggle('autoQuality')),
-      line('Show FPS', toggle('showFps')),
-      line('UI scale', slider('uiScale', 0.8, 1.3, 0.05)),
-      h('div.set-group', 'Camera & controls'),
-      line('Camera mode', sel('cameraMode', [['hold', 'Drag mouse'], ['lock', 'Pointer lock']])),
-      line('Mouse sensitivity', slider('sensitivity', 0.3, 2.5, 0.05, (v) => v.toFixed(2) + '×')),
-      line('Invert Y', toggle('invertY')),
-      line('Touch controls', sel('touch', [['auto', 'Auto'], ['on', 'On'], ['off', 'Off']])),
-      line('Touch look speed', slider('touchLook', 0.4, 2.5, 0.1, (v) => v.toFixed(1) + '×')),
-      line('Vibrate on touch buttons', toggle('haptics')),
-      h('div.set-group', 'Game'),
-      line('Time speed', sel('timeSpeed', [[0.5, 'Relaxed'], [1, 'Normal'], [2, 'Fast'], [4, 'Very fast']])),
-      line('Autosave each day', toggle('autosave')),
-      h('div.set-group', 'Accessibility'),
+      h('div.set-group', '그래픽'),
+      line('화질 프리셋', sel('graphics', [['low', '낮음'], ['medium', '보통'], ['high', '높음']])),
+      line('느려지면 화질 자동 낮추기', toggle('autoQuality')),
+      line('FPS 표시', toggle('showFps')),
+      line('UI 크기', slider('uiScale', 0.8, 1.3, 0.05)),
+      h('div.set-group', '카메라·조작'),
+      line('카메라 모드', sel('cameraMode', [['hold', '마우스 드래그'], ['lock', '포인터 잠금']])),
+      line('마우스 감도', slider('sensitivity', 0.3, 2.5, 0.05, (v) => v.toFixed(2) + '×')),
+      line('Y축 반전', toggle('invertY')),
+      line('터치 조작', sel('touch', [['auto', '자동'], ['on', '켜기'], ['off', '끄기']])),
+      line('터치 시점 속도', slider('touchLook', 0.4, 2.5, 0.1, (v) => v.toFixed(1) + '×')),
+      line('터치 버튼 진동', toggle('haptics')),
+      h('div.set-group', '게임'),
+      line('시간 속도', sel('timeSpeed', [[0.5, '여유롭게'], [1, '보통'], [2, '빠르게'], [4, '매우 빠르게']])),
+      line('매일 자동 저장', toggle('autosave')),
+      h('div.set-group', '접근성'),
       line('Reduce flashing (lightning)', toggle('reduceFlashes')),
-      line('Colour-blind friendly colours', sel('colorblind', [['off', 'Off'], ['redgreen', 'Red–green safe'], ['bluey', 'Blue–yellow safe']])),
-      line('High-contrast HUD', toggle('contrast')),
-      line('Reduce motion', sel('reduceMotion', [['auto', 'Follow system'], ['on', 'On'], ['off', 'Off']])),
-      line('Notifications stay', sel('toastTime', [[1, 'Normal'], [1.75, 'Longer'], [2.5, 'Much longer']])),
-      line('Tap Shift to toggle running', toggle('runToggle')),
-      h('div.set-group', 'Audio'),
-      line('Master volume', slider('master', 0, 1, 0.05)),
-      line('Music', slider('music', 0, 1, 0.05)),
-      line('Sound effects', slider('sfx', 0, 1, 0.05)),
+      line('색각 이상 친화 색상', sel('colorblind', [['off', '끄기'], ['redgreen', '적록 안전'], ['bluey', '청황 안전']])),
+      line('고대비 HUD', toggle('contrast')),
+      line('움직임 줄이기', sel('reduceMotion', [['auto', '시스템 따름'], ['on', '켜기'], ['off', '끄기']])),
+      line('알림 표시 시간', sel('toastTime', [[1, '보통'], [1.75, '길게'], [2.5, '아주 길게']])),
+      line('Shift로 달리기 전환', toggle('runToggle')),
+      h('div.set-group', '오디오'),
+      line('전체 음량', slider('master', 0, 1, 0.05)),
+      line('음악', slider('music', 0, 1, 0.05)),
+      line('효과음', slider('sfx', 0, 1, 0.05)),
     ),
   });
 }
 
 function slotCard(meta) {
-  if (!meta) return h('div.grow', h('div.slot-name.muted', 'Empty slot'), h('div.muted.small', 'Start a new life here'));
+  if (!meta) return h('div.grow', h('div.slot-name.muted', '빈 슬롯'), h('div.muted.small', '여기서 새 인생을 시작하세요'));
   const city = getCity(meta.cityId);
   const arch = ARCHETYPE_BY_ID[meta.archetype];
   const hrs = Math.floor(meta.playtime / 3600);
@@ -209,8 +209,8 @@ function slotCard(meta) {
   return h(
     'div.grow',
     h('div.slot-name', `${arch?.icon || ''} ${meta.name}`, h('span.muted.small', ` · ${arch?.name || ''}`)),
-    h('div.muted.small', `${city.name} · Day ${meta.day} · Age ${meta.age}${meta.job ? ' · ' + meta.job : ''}`),
-    h('div.small', h('span.good', `Net worth ${fmtMoney(meta.netWorth || 0)}`), h('span.muted', ` · played ${hrs}h ${mins}m`)),
+    h('div.muted.small', `${city.name} · ${meta.day}일차 · ${meta.age}세${meta.job ? ' · ' + meta.job : ''}`),
+    h('div.small', h('span.good', `순자산 ${fmtMoney(meta.netWorth || 0)}`), h('span.muted', ` · 플레이 ${hrs}시간 ${mins}분`)),
   );
 }
 
@@ -220,7 +220,7 @@ function slotCard(meta) {
  */
 export function openSlots(game, mode, onPick) {
   const body = h('div.menu-col');
-  const title = mode === 'save' ? 'Save game' : mode === 'load' ? 'Load game' : 'Choose a save slot';
+  const title = mode === 'save' ? '저장하기' : mode === 'load' ? '불러오기' : '저장 슬롯을 선택하세요';
   const el = dialog(game, { title, body, wide: true });
   const render = () => {
     body.replaceChildren(
@@ -232,29 +232,29 @@ export function openSlots(game, mode, onPick) {
           h(
             'div.row',
             mode === 'save'
-              ? btn('Save', async () => {
-                  if (meta && slot !== game.slot && !(await confirmBox(game, { title: `Overwrite slot ${slot}?`, text: `${meta.name}'s life will be replaced.`, yes: 'Overwrite', danger: true }))) return;
+              ? btn('저장', async () => {
+                  if (meta && slot !== game.slot && !(await confirmBox(game, { title: `슬롯 ${slot}을(를) 덮어쓸까요?`, text: `${meta.name}의 인생이 교체됩니다.`, yes: '덮어쓰기', danger: true }))) return;
                   game.slot = slot;
                   game.saveNow();
                   render();
                 }, 'small primary')
               : null,
             mode === 'load' && meta
-              ? btn('Load', () => {
+              ? btn('불러오기', () => {
                   game.closeAllOverlays();
                   game.loadGame(slot);
                 }, 'small primary')
               : null,
             mode === 'new'
-              ? btn(meta ? 'Overwrite' : 'Use', async () => {
-                  if (meta && !(await confirmBox(game, { title: `Overwrite slot ${slot}?`, text: `${meta.name}'s life will be replaced when you start.`, yes: 'Overwrite', danger: true }))) return;
+              ? btn(meta ? '덮어쓰기' : '사용', async () => {
+                  if (meta && !(await confirmBox(game, { title: `슬롯 ${slot}을(를) 덮어쓸까요?`, text: `시작하면 ${meta.name}의 인생이 교체됩니다.`, yes: '덮어쓰기', danger: true }))) return;
                   game.closeOverlay(el);
                   onPick(slot);
                 }, 'small ' + (meta ? 'danger' : 'primary'))
               : null,
             meta && mode !== 'new'
               ? btn('🗑', async () => {
-                  if (await confirmBox(game, { title: `Delete slot ${slot}?`, text: 'This cannot be undone.', yes: 'Delete', danger: true })) {
+                  if (await confirmBox(game, { title: `슬롯 ${slot}을(를) 삭제할까요?`, text: '되돌릴 수 없습니다.', yes: '삭제', danger: true })) {
                     deleteSlot(slot);
                     render();
                     game.events.emit('slotsChanged');
@@ -266,14 +266,14 @@ export function openSlots(game, mode, onPick) {
       ),
       h(
         'div.row',
-        game.state && mode !== 'new' ? btn('⬇ Export current game to file', () => exportSave(game.state, game.saveMeta()), 'small') : null,
+        game.state && mode !== 'new' ? btn('⬇ 현재 게임을 파일로보내기', () => exportSave(game.state, game.saveMeta()), 'small') : null,
         mode !== 'save'
-          ? btn('⬆ Import save file', async () => {
+          ? btn('⬆ 저장 파일 가져오기', async () => {
               try {
                 const state = await importSave();
                 const free = listSlots().find((s) => !s.meta)?.slot || 3;
-                if (!saveSlot(free, state, { netWorth: 0 })) throw new Error('Save failed — browser storage is full. Delete a slot and try again.');
-                game.events.emit('toast', { icon: '📂', title: 'Save imported', text: `Stored in slot ${free}.`, kind: 'good' });
+                if (!saveSlot(free, state, { netWorth: 0 })) throw new Error('저장 실패 — 브라우저 저장소가 가득 찼습니다. 슬롯을 삭제하고 다시 시도하세요.');
+                game.events.emit('toast', { icon: '📂', title: '저장 파일을 가져왔습니다', text: `슬롯 ${free}에 저장됐습니다.`, kind: 'good' });
                 render();
                 game.events.emit('slotsChanged');
               } catch (e) {

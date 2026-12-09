@@ -13,11 +13,11 @@ import { Tex } from '../world/Textures.js';
 import { damp, fmtMoney, pick, shuffle } from '../core/utils.js';
 
 const TABS = [
-  ['background', '1 · Background'],
-  ['look', '2 · Look'],
-  ['style', '3 · Outfit'],
-  ['traits', '4 · Traits'],
-  ['goals', '5 · Goals'],
+  ['background', '1 · 배경'],
+  ['look', '2 · 외모'],
+  ['style', '3 · 옷차림'],
+  ['traits', '4 · 특성'],
+  ['goals', '5 · 목표'],
 ];
 
 export class CharacterCreator {
@@ -215,7 +215,7 @@ export class CharacterCreator {
     const p = this.profile;
     clear(this.panel);
     this.panel.append(
-      h('div.creator-head', h('div.creator-title', 'Create your character'), h('div.muted', 'Start with nothing. Build everything.')),
+      h('div.creator-head', h('div.creator-title', '캐릭터 만들기'), h('div.muted', '무일푼에서 시작해, 모든 것을 이루세요.')),
       h(
         'div.tabs',
         TABS.map(([id, label]) =>
@@ -225,8 +225,8 @@ export class CharacterCreator {
       (this.body = h('div.creator-body')),
       h(
         'div.creator-foot',
-        btn('🎲 Random', () => this.randomize()),
-        this.onBack ? btn('Back', () => this.onBack()) : null,
+        btn('🎲 랜덤', () => this.randomize()),
+        this.onBack ? btn('뒤로', () => this.onBack()) : null,
         h('div.grow'),
         (this.nextBtn = btn('', () => this.next(), 'primary')),
       ),
@@ -244,11 +244,11 @@ export class CharacterCreator {
   next() {
     const i = TABS.findIndex((t) => t[0] === this.tab);
     const p = this.profile;
-    if (this.tab === 'traits' && p.traits.length < 2) return this.renderBody('Pick two traits to continue.');
+    if (this.tab === 'traits' && p.traits.length < 2) return this.renderBody('계속하려면 특성 2개를 고르세요.');
     if (i < TABS.length - 1) return this.setTab(TABS[i + 1][0]);
     if (!p.name.trim()) p.name = C.randomName();
     if (p.traits.length < 2) return this.setTab('traits');
-    if (!p.goals.length) return this.renderBody('Pick at least one life goal.');
+    if (!p.goals.length) return this.renderBody('인생 목표를 하나 이상 고르세요.');
     const arch = ARCHETYPE_BY_ID[p.archetype];
     this.onDone({ name: p.name.trim().slice(0, 24), archetype: p.archetype, appearance: { ...p.appearance }, traits: [arch.trait, ...p.traits], goals: [...p.goals] });
   }
@@ -261,7 +261,7 @@ export class CharacterCreator {
     const p = this.profile;
     const a = p.appearance;
     const last = this.tab === 'goals';
-    this.nextBtn.textContent = last ? 'Choose a city →' : 'Next →';
+    this.nextBtn.textContent = last ? '도시 선택 →' : '다음 →';
 
     const chips = (title, opts, cur, key) =>
       h('div.opt', h('div.opt-title', title), h('div.chips', opts.map((o) => h('button.chip' + (o === cur ? '.active' : ''), { onclick: () => this.setLook(key, o) }, C.label(o)))));
@@ -274,7 +274,7 @@ export class CharacterCreator {
 
     if (this.tab === 'background') {
       b.append(
-        h('div.muted.pad', 'Where you come from decides your starting cash, debt, skills and one free trait.'),
+        h('div.muted.pad', '출신 배경이 초기 자금, 빚, 스킬, 무료 특성 하나를 결정합니다.'),
         h(
           'div.arch-grid',
           ARCHETYPES.map((ar) => {
@@ -287,14 +287,14 @@ export class CharacterCreator {
                   this.renderBody();
                 },
               },
-              h('div.arch-top', h('span.arch-icon', ar.icon), h('div', h('div.arch-name', ar.name), h('div.arch-money', h('span.good', fmtMoney(ar.cash)), ar.debt ? h('span.bad', ` · ${fmtMoney(ar.debt.amount)} debt`) : h('span.muted', ' · no debt')))),
+              h('div.arch-top', h('span.arch-icon', ar.icon), h('div', h('div.arch-name', ar.name), h('div.arch-money', h('span.good', fmtMoney(ar.cash)), ar.debt ? h('span.bad', ` · 빚 ${fmtMoney(ar.debt.amount)}`) : h('span.muted', ' · 빚 없음')))),
               h('div.arch-story', ar.backstory),
               h(
                 'div.chips.tiny',
                 h('span.pill.trait', `${t.icon} ${t.name}`),
                 Object.entries(ar.skills).map(([s, v]) => h('span.pill', `${SKILL_BY_ID[s].icon} ${SKILL_BY_ID[s].name} ${v}`)),
-                ar.followers ? h('span.pill', `📱 ${ar.followers.toLocaleString()} followers`) : null,
-                ar.monthlyExtra ? h('span.pill.warn', `${ar.monthlyExtra.label} ${fmtMoney(ar.monthlyExtra.amount)}/mo`) : null,
+                ar.followers ? h('span.pill', `📱 팔로워 ${ar.followers.toLocaleString()}명`) : null,
+                ar.monthlyExtra ? h('span.pill.warn', `${ar.monthlyExtra.label} 월 ${fmtMoney(ar.monthlyExtra.amount)}`) : null,
               ),
             );
           }),
@@ -306,13 +306,13 @@ export class CharacterCreator {
         ...[
         h(
           'div.opt',
-          h('div.opt-title', 'Name'),
+          h('div.opt-title', '이름'),
           h(
             'div.row',
             h('input.text', {
               value: p.name,
               maxlength: 24,
-              placeholder: 'Your name',
+              placeholder: '이름을 입력하세요',
               oninput: (e) => (p.name = e.target.value),
             }),
             btn('🎲', () => {
@@ -322,45 +322,45 @@ export class CharacterCreator {
           ),
         ),
         models.length
-          ? h('div.opt', h('div.opt-title', 'Model'), h('div.chips', [null, ...models].map((m) => h('button.chip' + ((a.model || null) === m ? '.active' : ''), { onclick: () => this.setLook('model', m) }, m ? m.replace(/\.[^.]+$/, '') : 'Custom'))))
+          ? h('div.opt', h('div.opt-title', '모델'), h('div.chips', [null, ...models].map((m) => h('button.chip' + ((a.model || null) === m ? '.active' : ''), { onclick: () => this.setLook('model', m) }, m ? m.replace(/\.[^.]+$/, '') : '커스텀'))))
           : null,
-        chips('Body type', C.BODY_TYPES, a.body, 'body'),
+        chips('체형', C.BODY_TYPES, a.body, 'body'),
         h(
           'div.opt',
-          h('div.opt-title', `Height · ${Math.round(a.height * 175)} cm`),
+          h('div.opt-title', `키 · ${Math.round(a.height * 175)} cm`),
           h('input.slider', {
             type: 'range', min: 0.9, max: 1.1, step: 0.01, value: a.height,
             oninput: (e) => {
               a.height = +e.target.value;
               this.rig.group.scale.setScalar(a.height);
-              e.target.parentElement.firstChild.textContent = `Height · ${Math.round(a.height * 175)} cm`;
+              e.target.parentElement.firstChild.textContent = `키 · ${Math.round(a.height * 175)} cm`;
             },
           }),
         ),
-        swatches('Skin tone', C.SKIN_TONES, a.skin, 'skin'),
-        chips('Face shape', C.FACE_SHAPES, a.face, 'face'),
-        chips('Eyes', C.EYE_SHAPES, a.eyeShape, 'eyeShape'),
-        swatches('Eye colour', C.EYE_COLORS, a.eyes, 'eyes'),
-        chips('Brows', C.BROWS, a.brows, 'brows'),
-        chips('Hairstyle', C.HAIR_STYLES, a.hair, 'hair'),
-        swatches('Hair colour', C.HAIR_COLORS, a.hairColor, 'hairColor'),
-        chips('Facial hair', C.FACIAL_HAIR, a.facial, 'facial'),
+        swatches('피부톤', C.SKIN_TONES, a.skin, 'skin'),
+        chips('얼굴형', C.FACE_SHAPES, a.face, 'face'),
+        chips('눈', C.EYE_SHAPES, a.eyeShape, 'eyeShape'),
+        swatches('눈 색', C.EYE_COLORS, a.eyes, 'eyes'),
+        chips('눈썹', C.BROWS, a.brows, 'brows'),
+        chips('헤어스타일', C.HAIR_STYLES, a.hair, 'hair'),
+        swatches('머리 색', C.HAIR_COLORS, a.hairColor, 'hairColor'),
+        chips('수염', C.FACIAL_HAIR, a.facial, 'facial'),
         ].filter(Boolean),
       );
     } else if (this.tab === 'style') {
       b.append(
-        chips('Top', C.TOPS, a.top, 'top'),
-        swatches('Top colour', C.CLOTH_COLORS, a.topColor, 'topColor'),
-        chips('Bottom', C.BOTTOMS, a.bottom, 'bottom'),
-        swatches('Bottom colour', C.CLOTH_COLORS, a.bottomColor, 'bottomColor'),
-        chips('Shoes', C.SHOES, a.shoes, 'shoes'),
-        swatches('Shoe colour', C.CLOTH_COLORS, a.shoeColor, 'shoeColor'),
-        chips('Accessory', C.ACCESSORIES, a.accessory, 'accessory'),
-        swatches('Accessory colour', C.CLOTH_COLORS, a.accColor || '#c53a3a', 'accColor'),
+        chips('상의', C.TOPS, a.top, 'top'),
+        swatches('상의 색', C.CLOTH_COLORS, a.topColor, 'topColor'),
+        chips('하의', C.BOTTOMS, a.bottom, 'bottom'),
+        swatches('하의 색', C.CLOTH_COLORS, a.bottomColor, 'bottomColor'),
+        chips('신발', C.SHOES, a.shoes, 'shoes'),
+        swatches('신발 색', C.CLOTH_COLORS, a.shoeColor, 'shoeColor'),
+        chips('액세서리', C.ACCESSORIES, a.accessory, 'accessory'),
+        swatches('액세서리 색', C.CLOTH_COLORS, a.accColor || '#c53a3a', 'accColor'),
       );
     } else if (this.tab === 'goals') {
       b.append(
-        h('div.pad' + (warn ? '.bad' : '.muted'), warn || `What do you want out of this life? Pick up to ${MAX_GOALS} goals (${p.goals.length}/${MAX_GOALS}). They are tracked in the Goals app.`),
+        h('div.pad' + (warn ? '.bad' : '.muted'), warn || `이 인생에서 무엇을 이루고 싶나요? 목표를 최대 ${MAX_GOALS}개 고르세요 (${p.goals.length}/${MAX_GOALS}). 목표 앱에서 확인할 수 있습니다.`),
         h(
           'div.trait-grid',
           GOALS.map((g) =>
@@ -383,7 +383,7 @@ export class CharacterCreator {
     } else {
       const arch = ARCHETYPE_BY_ID[p.archetype];
       b.append(
-        h('div.pad' + (warn ? '.bad' : '.muted'), warn || `Pick 2 traits (${p.traits.length}/2). ${arch.name} already comes with ${TRAIT_BY_ID[arch.trait].name}.`),
+        h('div.pad' + (warn ? '.bad' : '.muted'), warn || `특성 2개를 고르세요 (${p.traits.length}/2). ${arch.name}에는 이미 ${TRAIT_BY_ID[arch.trait].name}이(가) 있습니다.`),
         h(
           'div.trait-grid',
           TRAITS.map((t) => {
@@ -400,7 +400,7 @@ export class CharacterCreator {
                   this.renderBody();
                 },
               },
-              h('div.trait-name', `${t.icon} ${t.name}`, locked ? h('span.pill.trait', 'background') : null),
+              h('div.trait-name', `${t.icon} ${t.name}`, locked ? h('span.pill.trait', '배경') : null),
               h('div.trait-desc', t.desc),
             );
           }),

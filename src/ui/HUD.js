@@ -26,8 +26,8 @@ export class HUD {
       h('div.hud-tl', (this.clockCard = h('div.hud-card.clock', (this.timeEl = h('div.clock-time')), (this.dateEl = h('div.clock-date')), (this.placeEl = h('div.clock-place')))), (this.objEl = h('div.hud-card.objective.hidden'))),
       h(
         'div.hud-tr',
-        h('div.hud-card.cash', { title: 'Checking balance', onclick: () => game.phone?.open('bank') }, h('span.cash-icon', '💵'), (this.cashEl = h('span.cash-val', '$0'))),
-        (this.moodEl = h('div.hud-card.mood', h('div.mood-ring', { html: ring }, (this.moodFace = h('span.mood-face', '🙂'))), h('div.mood-text', (this.moodName = h('div.mood-name', 'Okay')), (this.lowEl = h('div.mood-low'))), (this.needsPanel = h('div.needs-panel')))),
+        h('div.hud-card.cash', { title: '입출금 잔액', onclick: () => game.phone?.open('bank') }, h('span.cash-icon', '💵'), (this.cashEl = h('span.cash-val', '$0'))),
+        (this.moodEl = h('div.hud-card.mood', h('div.mood-ring', { html: ring }, (this.moodFace = h('span.mood-face', '🙂'))), h('div.mood-text', (this.moodName = h('div.mood-name', '괜찮음')), (this.lowEl = h('div.mood-low'))), (this.needsPanel = h('div.needs-panel')))),
         (this.pipsEl = h('div.hud-card.need-pips')),
         (this.petEl = h('div.hud-card.pet-chip.hidden')),
         (this.toastEl = h('div.toasts', { role: 'status', 'aria-live': 'polite' })),
@@ -76,8 +76,8 @@ export class HUD {
   /** The key hints in the bottom-left corner (follow rebinding). */
   renderHints() {
     const L = (c) => this.game.input?.label(c) || c;
-    const row = [['KeyE', 'Use'], ['Tab', 'Phone'], ['KeyM', 'Map'], ['KeyT', 'Wait'], ['KeyH', 'Photo'], ['KeyG', 'Bike'], ['KeyX', 'Actions']];
-    this.hintsEl.replaceChildren(...row.map(([c, t]) => h('span', h('kbd', L(c)), ' ' + t)), h('span', h('kbd', 'Esc'), ' Menu'));
+    const row = [['KeyE', '사용'], ['Tab', '폰'], ['KeyM', '지도'], ['KeyT', '대기'], ['KeyH', '사진'], ['KeyG', '자전거'], ['KeyX', '행동']];
+    this.hintsEl.replaceChildren(...row.map(([c, t]) => h('span', h('kbd', L(c)), ' ' + t)), h('span', h('kbd', 'Esc'), ' 메뉴'));
     this._prompt = null;
   }
   setPrompt(text, key = 'E') {
@@ -242,7 +242,7 @@ export class HUD {
         clear(this.petEl);
         this.petEl.append(
           h('span.pet-icon', BREED_BY_ID[pet.breed]?.icon || '🐕'),
-          h('div', h('div.pet-name', pet.name + ' ' + face), h('div.pet-sub', walked >= PET.walkMinutes ? mood + ' · walked ✓' : 'Walk ' + walked + '/' + PET.walkMinutes + ' min')),
+          h('div', h('div.pet-name', pet.name + ' ' + face), h('div.pet-sub', walked >= PET.walkMinutes ? mood + ' · 산책 ✓' : '산책 ' + walked + '/' + PET.walkMinutes + '분')),
         );
         this.petEl.classList.toggle('warn', pet.happy < 30);
       }
