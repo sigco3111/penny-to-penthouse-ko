@@ -337,7 +337,7 @@ export class CityEvents {
           const fx = Object.entries(a.needs || {}).map(([k, v2]) => `${k} ${v2 > 0 ? '+' : ''}${v2}`);
           if (a.xp) for (const k in a.xp) fx.push(`${k} skill`);
           if (a.followers) fx.push(`+${a.followers} followers`);
-          const label = h('div', h('div', `${a.icon}  ${a.label}  ·  ${a.minutes} min${price ? '  ·  ' + fmtMoney(price) : '  ·  free'}`), h('div.muted.small', fx.join(' · ')));
+          const label = h('div', h('div', `${a.icon}  ${a.label}  ·  ${a.minutes}분${price ? '  ·  ' + fmtMoney(price) : '  ·  무료'}`), h('div.muted.small', fx.join(' · ')));
           return btn(label, async () => {
             if (price && !sim.finance.spend(price, 'fun', `${ev.def.name}: ${a.label}`)) return;
             game.closeOverlay(el);
@@ -351,7 +351,7 @@ export class CityEvents {
               if (a.furniture) (st.inventory.furniture ||= {})[a.furniture] = (st.inventory.furniture[a.furniture] || 0) + 1;
               st.stats.cityEvents = (st.stats.cityEvents || 0) + 1;
             });
-            game.events.emit('toast', { icon: a.icon, title: a.label, text: a.furniture ? 'Delivered to your storage: place it at home in build mode (B).' : a.meals ? `${a.meals} portions added to your fridge.` : 'Good times.', kind: 'good' });
+            game.events.emit('toast', { icon: a.icon, title: a.label, text: a.furniture ? '창고로 배송됐습니다. 빌드 모드(B)에서 집에 배치하세요.' : a.meals ? `냉장고에 ${a.meals}인분이 추가됐습니다.` : '즐거운 시간이었습니다.', kind: 'good' });
             game.events.emit('cityEventJoined', { id: ev.def.id });
           }, 'answer');
         }),

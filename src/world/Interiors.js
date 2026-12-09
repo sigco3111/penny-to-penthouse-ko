@@ -14,13 +14,13 @@ import { PLACE_TYPES } from '../data/placeTypes.js';
 export const ROOM_H = 3.0;
 
 /** Prompt text for counters that offer a specific service (mall). */
-const SVC_LABEL = { clothing: 'Fashion counter', electronics: 'Tech counter', cafe: 'Food court' };
+const SVC_LABEL = { clothing: '패션 매장', electronics: '테크 매장', cafe: '푸드코트' };
 
 const USE_LABEL = {
-  sleep: 'Sleep', relax: 'Relax', computer: 'Use the computer', read: 'Read a book', eat: 'Open the fridge', cook: 'Cook a meal',
-  shower: 'Take a shower', bath: 'Take a bath', wardrobe: 'Change outfit', tv: 'Watch TV', game: 'Play video games', music: 'Listen to music',
-  unpack: '📦 Unpack a box',
-  piano: 'Play the piano', workout: 'Work out', paint: 'Paint', service: 'Talk to staff', work: 'Start your shift', board: 'Board the train', sit: 'Sit down', tickets: '🎫 Ticket machine', snack: '📰 Newsstand',
+  sleep: '자기', relax: '휴식', computer: '컴퓨터 사용', read: '책 읽기', eat: '냉장고 열기', cook: '요리하기',
+  shower: '샤워하기', bath: '목욕하기', wardrobe: '옷 갈아입기', tv: 'TV 보기', game: '비디오 게임', music: '음악 듣기',
+  unpack: '📦 상자 풀기',
+  piano: '피아노 치기', workout: '운동하기', paint: '그림 그리기', service: '직원과 대화', work: '근무 시작', board: '열차 탑승', sit: '앉기', tickets: '🎫 발권기', snack: '📰 가판대',
 };
 
 /** Footprint of an item after rotation (r = quarter turns). */
@@ -1194,8 +1194,8 @@ export class Interior {
       }
     }
     if (best) return best;
-    if (this.lift && Math.hypot(this.lift.x - pos.x, this.lift.z - pos.z) < 1.75) return { lift: true, label: this.level ? '🪜 Go downstairs' : '🪜 Go upstairs' };
-    if (this.door && Math.hypot(this.door.x - pos.x, this.door.z + 0.5 - pos.z) < 1.5) return { exit: true, label: 'Leave' };
+    if (this.lift && Math.hypot(this.lift.x - pos.x, this.lift.z - pos.z) < 1.75) return { lift: true, label: this.level ? '🪜 아래층으로' : '🪜 위층으로' };
+    if (this.door && Math.hypot(this.door.x - pos.x, this.door.z + 0.5 - pos.z) < 1.5) return { exit: true, label: '나가기' };
     return null;
   }
 

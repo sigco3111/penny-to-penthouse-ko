@@ -461,7 +461,7 @@ export class HikeLife {
         this.game.sim.achievements?.check();
         addNeed(this.game.sim, 'fun', 12);
         this.game.audio?.play('success');
-        this.game.events.emit('toast', { icon: '🏔️', title: `You made it to the top of ${S.name}!`, text: st.stats.summits === 1 ? 'The whole city is spread out below you. Worth every step.' : `Summit number ${st.stats.summits}. The view never gets old.`, kind: 'good', long: true });
+        this.game.events.emit('toast', { icon: '🏔️', title: `${S.name} 정상에 올랐습니다!`, text: st.stats.summits === 1 ? '도시 전체가 발밑에 펼쳐집니다. 한 걸음 한 걸음이 값집니다.' : `${st.stats.summits}번째 정상. 풍경은 질리지 않습니다.`, kind: 'good', long: true });
       }
     }
   }
@@ -469,25 +469,25 @@ export class HikeLife {
   interactable(pos) {
     const S = this.S;
     if (!S) return null;
-    if (S.viewer && (pos.x - S.viewer.x) ** 2 + (pos.z - S.viewer.z) ** 2 < 2.2 * 2.2) return { label: '🔭 Look through the telescope · $1', action: () => this.lookOut() };
-    if (S.trailhead && (pos.x - S.trailhead.x) ** 2 + (pos.z - S.trailhead.z) ** 2 < 3.5 * 3.5) return { label: `⛰️ Read the trail sign`, action: () => this.readSign() };
+    if (S.viewer && (pos.x - S.viewer.x) ** 2 + (pos.z - S.viewer.z) ** 2 < 2.2 * 2.2) return { label: '🔭 망원경 보기 · $1', action: () => this.lookOut() };
+    if (S.trailhead && (pos.x - S.trailhead.x) ** 2 + (pos.z - S.trailhead.z) ** 2 < 3.5 * 3.5) return { label: `⛰️ 등산로 안내판 읽기`, action: () => this.readSign() };
     return null;
   }
 
   lookOut() {
     const game = this.game;
-    if (!game.sim.finance.spend(1, 'fun', 'Summit telescope')) return;
+    if (!game.sim.finance.spend(1, 'fun', '정상 망원경')) return;
     const night = game.sky.night > 0.5;
     game.fade(() => {
       game.sim.advance(15, { noCollapse: true });
       addNeed(game.sim, 'fun', 10);
     });
-    game.events.emit('toast', { icon: '🔭', title: this.S.name, text: night ? 'The city glitters below like a spilled jewellery box.' : 'You can pick out your own street from up here, and the tiny cars crawling along it.', kind: 'good', long: true });
+    game.events.emit('toast', { icon: '🔭', title: this.S.name, text: night ? '도시가 쏟아진 보석함처럼 아래에서 반짝입니다.' : '여기서 내 동네를 찾을 수 있고, 작은 차들이 기어가는 것도 보입니다.', kind: 'good', long: true });
   }
 
   readSign() {
     const S = this.S;
     const len = Math.round(S.trail.length * 1.5);
-    this.game.events.emit('toast', { icon: '⛰️', title: `${S.name} Trail`, text: `${(len / 1000).toFixed(1)} km of switchbacks to the summit (${Math.round(S.top * 4.2 + 120)} ft). Follow the yellow markers. Benches on the way up, a telescope at the top.`, kind: 'info', long: true });
+    this.game.events.emit('toast', { icon: '⛰️', title: `${S.name} 등산로`, text: `정상까지 지그재그로 ${(len / 1000).toFixed(1)} km (${Math.round(S.top * 4.2 + 120)} ft). 노란 표지를 따라가세요. 중간에 벤치, 정상에 망원경이 있습니다.`, kind: 'info', long: true });
   }
 }

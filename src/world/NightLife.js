@@ -98,16 +98,16 @@ export class ClubQueues {
   interactable(pos) {
     for (const q of this.live.values()) {
       const [bx, bz] = this.at(q.c, -1.0, 1.1);
-      if ((bx - pos.x) ** 2 + (bz - pos.z) ** 2 < 2.2 * 2.2) return { label: '🕶️ Slip the bouncer $20 and skip the line', action: () => this.skip(q.c) };
+      if ((bx - pos.x) ** 2 + (bz - pos.z) ** 2 < 2.2 * 2.2) return { label: '🕶️ 경비원에게 $20 건네고 줄 건너뛰기', action: () => this.skip(q.c) };
     }
     return null;
   }
 
   skip(c) {
     const game = this.game;
-    if (!game.sim.finance.spend(20, 'fun', 'Tip for the bouncer')) return;
+    if (!game.sim.finance.spend(20, 'fun', '경비원 팁')) return;
     game.sim.state.needs.social = Math.min(100, game.sim.state.needs.social + 5);
-    game.events.emit('toast', { icon: '🕶️', title: '"Enjoy your night."', text: 'The rope unclips. The line watches you walk straight in.', kind: 'good' });
+    game.events.emit('toast', { icon: '🕶️', title: '"좋은 밤 보내세요."', text: '줄이 풀립니다. 줄 선 사람들이 당신이 바로 들어가는 걸 지켜봅니다.', kind: 'good' });
     game.enterPlace(c);
   }
 }

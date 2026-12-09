@@ -626,7 +626,7 @@ export class ZooLife {
     this.prevInside = false;
     if (!this._warned || performance.now() - this._warned > 4000) {
       this._warned = performance.now();
-      this.game.events.emit('toast', { icon: '👮', title: this.open() ? '"Ticket, please!"' : 'The zoo is closed', text: this.open() ? 'Buy a ticket at the booth by the gate.' : `Open ${ZOO_HOURS[0]} AM – ${ZOO_HOURS[1] - 12} PM.`, kind: 'info' });
+      this.game.events.emit('toast', { icon: '👮', title: this.open() ? '"표를 보여주세요!"' : '동물원이 닫혔습니다', text: this.open() ? '입구 매표소에서 표를 사세요.' : `개장 시간 오전 ${ZOO_HOURS[0]}시 – 오후 ${ZOO_HOURS[1] - 12}시.`, kind: 'info' });
     }
     return true;
   }
@@ -808,10 +808,10 @@ export class ZooLife {
     const game = this.game;
     const sim = game.sim;
     const price = Math.round(5 * (sim.city.priceIndex || 1));
-    if (!sim.finance.spend(price, 'food', 'Zoo ice cream')) return;
+    if (!sim.finance.spend(price, 'food', '동물원 아이스크림')) return;
     addNeed(sim, 'hunger', 10);
     addNeed(sim, 'fun', 6);
-    game.events.emit('toast', { icon: '🍦', title: 'Ice cream', text: 'Strawberry, dripping down the cone. A flamingo looks jealous.', kind: 'good' });
+    game.events.emit('toast', { icon: '🍦', title: '아이스크림', text: '딸기맛, 콘 아래로 흘러내립니다. 플라밍고가 부러워하는 것 같습니다.', kind: 'good' });
   }
 
   /** Ticket booth at the gate. */
@@ -825,18 +825,18 @@ export class ZooLife {
       title: `🦁 ${place.name}`,
       body: h(
         'div.menu-col',
-        h('div.muted', `Giraffes, zebras, elephants, lions, tigers, bears, hippos, rhinos, monkeys, kangaroos, penguins, flamingos, pandas, gorillas, crocodiles and parrots. Open ${ZOO_HOURS[0]} AM – ${ZOO_HOURS[1] - 12} PM daily.`),
+        h('div.muted', `기린, 얼룩말, 코끼리, 사자, 호랑이, 곰, 하마, 코뿔소, 원숭이, 캥거루, 펭귄, 플라밍고, 판다, 고릴라, 악어, 앵무새. 매일 오전 ${ZOO_HOURS[0]}시 – 오후 ${ZOO_HOURS[1] - 12}시 개장.`),
         has
-          ? h('div.good', '🎟️ You have a ticket for today. Walk through the gate!')
+          ? h('div.good', '🎟️ 오늘의 표가 있습니다. 입구로 가세요!')
           : !this.open()
-            ? h('div.bad', 'The zoo is closed right now. Come back in the morning.')
-            : btn(`🎟️  Day ticket  ·  ${fmtMoney(price)}`, () => {
-                if (!sim.finance.spend(price, 'fun', `Ticket · ${place.name}`)) return;
+            ? h('div.bad', '지금은 동물원이 닫혔습니다. 아침에 다시 오세요.')
+            : btn(`🎟️  종일권  ·  ${fmtMoney(price)}`, () => {
+                if (!sim.finance.spend(price, 'fun', `입장권 · ${place.name}`)) return;
                 st.flags.zooDay = sim.day;
                 st.stats.zooVisits = (st.stats.zooVisits || 0) + 1;
                 game.audio?.play('cash');
                 game.closeOverlay(el);
-                game.events.emit('toast', { icon: '🎟️', title: 'Enjoy the zoo!', text: 'Your ticket is good all day. The gate is right here.', kind: 'good' });
+                game.events.emit('toast', { icon: '🎟️', title: '동물원을 즐기세요!', text: '종일 유효한 표입니다. 입구는 바로 여기입니다.', kind: 'good' });
               }, 'primary'),
       ),
     });

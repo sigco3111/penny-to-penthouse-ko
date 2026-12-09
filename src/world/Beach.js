@@ -543,7 +543,7 @@ export class BeachLife {
       pl.swimming = swim;
       if (swim) {
         pl.emote = null;
-        this.game.hud.hint('swim', 'Swimming! Keep an eye on your Energy. Walk back up the sand to get out.', 7);
+        this.game.hud.hint('swim', '수영 중! 에너지를 주시하세요. 모래사장으로 걸어 올라가면 나옵니다.', 7);
         this.game.audio?.play('splash');
         this.game.state.stats.swims = (this.game.state.stats.swims || 0) + 1;
       }
@@ -564,10 +564,10 @@ export class BeachLife {
     const B = this.beach;
     if (!B || !onBeach(B, p.x, p.z, 2)) return null;
     const c = B.court;
-    if ((c.x - p.x) ** 2 + (c.z - p.z) ** 2 < 9 * 9 && this.game.player.emote?.id !== 'volley') return { label: '🏐 Join the volleyball game', action: () => this.joinVolley() };
+    if ((c.x - p.x) ** 2 + (c.z - p.z) ** 2 < 9 * 9 && this.game.player.emote?.id !== 'volley') return { label: '🏐 배구 경기 참여', action: () => this.joinVolley() };
     for (const t of B.towels) {
       if (B.taken?.has(t)) continue;
-      if ((t.x - p.x) ** 2 + (t.z - p.z) ** 2 < 1.8 * 1.8) return { label: '🏖️ Lie down and soak up the sun', action: () => this.sunbathe(t) };
+      if ((t.x - p.x) ** 2 + (t.z - p.z) ** 2 < 1.8 * 1.8) return { label: '🏖️ 누워서 일광욕', action: () => this.sunbathe(t) };
     }
     return null;
   }
@@ -581,7 +581,7 @@ export class BeachLife {
     pl.sitExit = { x: t.x + Math.sin(this.beach.land) * 1.4, z: t.z + Math.cos(this.beach.land) * 1.4 };
     // feet toward the sea, head toward the city
     pl.teleport(t.x + Math.sin(this.beach.sea) * 0.9, t.z + Math.cos(this.beach.sea) * 0.9, this.beach.sea);
-    game.hud.hint('sunbathe', 'Sunbathing restores Fun and Energy. Move (W A S D) to get up.', 7);
+    game.hud.hint('sunbathe', '일광욕은 재미와 에너지를 회복합니다. 움직이면(W A S D) 일어납니다.', 7);
   }
 
   joinVolley() {
@@ -591,7 +591,7 @@ export class BeachLife {
     const [x, z] = this.beach.at(c.a + 4, c.d);
     game.player.teleport(x, z, Math.atan2(c.x - x, c.z - z));
     game.player.emote = { id: 'volley', held: true, t: 0 };
-    game.hud.hint('volley', 'The ball comes to you automatically. Move to leave the game.', 6);
+    game.hud.hint('volley', '공은 자동으로 옵니다. 움직이면 경기에서 나옵니다.', 6);
     this.onPlayerHit = () => {
       game.player.emote && (game.player.emote.hit = 0.45);
       game.audio?.play('click');

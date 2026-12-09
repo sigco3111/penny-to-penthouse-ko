@@ -10,14 +10,14 @@ import { mulberry32, hashStr } from '../core/utils.js';
 const TYPES = ['hotel', 'bank', 'office_finance'];
 const NEAR = 60;
 const TIPS = [
-  'Fireworks over the harbor on Friday and Saturday nights, nine o\'clock. Best seat is the bridge.',
-  'The skate park lets you rent a board for five bucks. Ride the quarter pipes, if you dare.',
-  'Lines at the clubs get long after ten. A twenty to the bouncer works wonders.',
-  'Food trucks park by the parks at lunchtime. The lobster roll is worth the price.',
-  'A 7-day transit pass pays for itself in about twelve rides.',
-  'The zoo opens at nine. Go early and you\'ll see the keepers feeding the pandas.',
-  'Wave at the kerb and a cab will pull right up. Or wait at a shelter for the bus.',
-  'Times Square is something else at night. Sit on the red steps and just look up.',
+  '금요일과 토요일 밤 9시에 항구 위 불꽃놀이. 다리 위가 명당이죠.',
+  '스케이트 파크에서 5달러에 보드를 빌려줍니다. 겁이 없다면 쿼터 파이프를 타보세요.',
+  '클럽 줄은 10시 넘으면 길어집니다. 경비원에게 20달러면 효과 만점이죠.',
+  '점심시간에 푸드트럭이 공원 옆에 섭니다. 랍스터 롤은 값어치를 합니다.',
+  '7일 승차권은 열두 번 정도 타면 본전입니다.',
+  '동물원은 9시에 엽니다. 일찍 가면 사육사가 판다에게 먹이 주는 걸 볼 수 있어요.',
+  '길가에서 손을 흔들면 택시가 바로 섭니다. 아니면 정류장에서 버스를 기다리세요.',
+  '밤의 타임스퀘어는 장관입니다. 빨간 계단에 앉아 그냥 올려다보세요.',
 ];
 
 export class Doormen {

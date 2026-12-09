@@ -442,7 +442,7 @@ export class SportsLife {
   join(kind) {
     const game = this.game;
     game.player.emote = { id: kind, held: true, t: 0, move: true };
-    game.hud.hint('sport_' + kind, kind === 'hoops' ? 'You are in! The ball comes to you; near the hoop you take the shot. Move away to leave.' : 'You are in! Get the ball near the goal and you will shoot. Move away to leave.', 7);
-    game.events.emit('toast', { icon: kind === 'hoops' ? '🏀' : '⚽', title: kind === 'hoops' ? '"We got next!"' : '"You can be on our team!"', text: 'You join the game.', kind: 'info' });
+    game.hud.hint('sport_' + kind, kind === 'hoops' ? '끼었습니다! 공이 당신에게 옵니다. 골대 근처에서 슛을 합니다. 멀어지면 경기에서 나옵니다.' : '끼었습니다! 공을 골대 근처로 가져가면 슛을 합니다. 멀어지면 경기에서 나옵니다.', 7);
+    game.events.emit('toast', { icon: kind === 'hoops' ? '🏀' : '⚽', title: kind === 'hoops' ? '"다음 판 우리다!"' : '"우리 팀에 껴줄게!"', text: '경기에 합류했습니다.', kind: 'info' });
   }
 }

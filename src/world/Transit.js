@@ -42,12 +42,12 @@ export function openStation(game, station, onPick = null) {
     title: `${station.icon} ${station.name}`,
     body: h(
       'div.menu-col',
-      h('div.muted', `${cfg.transit?.name || 'Transit'} runs between every district. Cheap, and it never gets stuck in traffic.`),
+      h('div.muted', `${cfg.transit?.name || '대중교통'}은(는) 모든 구역을 오갑니다. 저렴하고 교통 체증도 없습니다.'),
       others.map((o) => {
         const q = transitQuote(game, station, o);
         const pass = (game.state.transitPass || 0) > game.sim.day;
-        return btn(`${o.icon}  ${o.district.name}  ·  ${q.minutes} min  ·  ${pass ? '🎟️ pass' : fmtMoney(q.fare)}`, async () => {
-          if (!pass && !game.sim.finance.spend(q.fare, 'transit', `${cfg.transit?.name || 'Transit'} fare`)) return;
+        return btn(`${o.icon}  ${o.district.name}  ·  ${q.minutes}분  ·  ${pass ? '🎟️ 승차권' : fmtMoney(q.fare)}`, async () => {
+          if (!pass && !game.sim.finance.spend(q.fare, 'transit', `${cfg.transit?.name || '대중교통'} 요금`)) return;
           game.audio?.play('door');
           if (onPick) return onPick(o, q);
           await travel(game, o, q.minutes);
@@ -61,11 +61,11 @@ export function openStation(game, station, onPick = null) {
 /** Call a cab to a place (from the map). */
 export async function takeTaxi(game, place) {
   const q = taxiQuote(game, place);
-  if (q.dist < 25) return game.events.emit('toast', { icon: '🚕', title: 'You are already there', text: 'It is a few steps away.', kind: 'info' });
-  if (!game.sim.finance.spend(q.fare, 'transit', `Taxi to ${place.type === 'home' ? 'home' : place.name}`)) return;
+  if (q.dist < 25) return game.events.emit('toast', { icon: '🚕', title: '이미 도착했습니다', text: '몇 걸음 거리입니다.', kind: 'info' });
+  if (!game.sim.finance.spend(q.fare, 'transit', `${place.type === 'home' ? '집' : place.name}행 택시`)) return;
   // out on the street you ride the cab for a bit before the trip fades by
-  if (!game.inside && !game.vehicles?.driving) await taxiRide(game, { banner: { icon: '🚕', title: `To ${place.type === 'home' ? 'home' : place.name}`, sub: `${q.minutes} min · ${fmtMoney(q.fare)} paid · sit back` } });
+  if (!game.inside && !game.vehicles?.driving) await taxiRide(game, { banner: { icon: '🚕', title: `${place.type === 'home' ? '집' : place.name}(으)로`, sub: `${q.minutes}분 · ${fmtMoney(q.fare)} 결제됨 · 편히 앉으세요` } });
   // ...and at the other end it pulls up at the kerb by the door and you step out
   await travel(game, place, q.minutes, () => endTaxiRide(game), () => taxiArrive(game, place));
-  game.events.emit('toast', { icon: '🚕', title: 'Taxi ride', text: `${fmtMoney(q.fare)} · ${q.minutes} min. Transit is cheaper if you are not in a hurry.`, kind: 'info' });
+  game.events.emit('toast', { icon: '🚕', title: '택시 이용', text: `${fmtMoney(q.fare)} · ${q.minutes}분. 급하지 않으면 대중교통이 더 쌉니다.`, kind: 'info' });
 }

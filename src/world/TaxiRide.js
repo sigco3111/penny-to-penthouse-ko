@@ -208,7 +208,7 @@ export function taxiArrive(game, place, opts = {}) {
   game.player.sitting = true;
   game.player.emote = null;
   game.ride = { arrive: true, t: 0, g, s, kind, door: { x: place.x, z: place.z }, done: null };
-  game.hud.rideBanner({ icon: kind === 'bus' ? '🚌' : '🚕', title: kind === 'bus' ? `Arriving: ${place.name || 'your stop'}` : `Pulling up at ${place.type === 'home' ? 'home' : place.name || 'the kerb'}`, sub: kind === 'bus' ? 'Doors open on the right' : 'Mind the traffic as you get out' });
+  game.hud.rideBanner({ icon: kind === 'bus' ? '🚌' : '🚕', title: kind === 'bus' ? `도착: ${place.name || '목적지 정류장'}` : `${place.type === 'home' ? '집' : place.name || '길가'}에 도착합니다`, sub: kind === 'bus' ? '문은 오른쪽으로 열립니다' : '내릴 때 차를 조심하세요' });
   if (kind === 'bus') pullBack(game);
   updateArrival(game, game.ride, 0);
   game.cam.snapBehind(s.ry + 0.9);

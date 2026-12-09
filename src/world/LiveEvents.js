@@ -251,8 +251,8 @@ export class LiveEvents {
     for (const p of ev.people) this.place(p);
     const near = (s.x - this.game.player.pos.x) ** 2 + (s.z - this.game.player.pos.z) ** 2 < 90 * 90;
     if (near) this.game.audio?.play('crash');
-    this.game.events.emit('toast', { icon: '💥', title: 'Crash nearby!', text: 'Two cars just collided down the street. Someone might need help.', kind: 'bad' });
-    this.game.hud?.hint('accident', 'Something happened nearby: go and see. You can call 911 or check on the drivers.', 8);
+    this.game.events.emit('toast', { icon: '💥', title: '근처에서 사고!', text: '저기 길에서 차 두 대가 부딪혔습니다. 누군가 도움이 필요할 수 있습니다.', kind: 'bad' });
+    this.game.hud?.hint('accident', '근처에서 무슨 일이 났습니다. 가 보세요. 911에 신고하거나 운전자들의 상태를 확인할 수 있습니다.', 8);
     return ev;
   }
 
@@ -392,8 +392,8 @@ export class LiveEvents {
         this.nextCorner(th);
         vi.pose = { waving: true, talking: true };
         game.audio?.play('error');
-        game.events.emit('toast', { icon: '🚨', title: '"Stop! Thief!"', text: 'Someone just snatched a bag and ran! Chase them down: hold Shift to sprint.', kind: 'bad', long: true });
-        game.hud?.hint('thief', 'Catch the purse snatcher: run (Shift) and get right up close to them.', 8);
+        game.events.emit('toast', { icon: '🚨', title: '"잡아라! 도둑이야!"', text: '누군가 가방을 낚아채 달아났습니다! 쫓아가세요. Shift를 누르면 전력 질주.', kind: 'bad', long: true });
+        game.hud?.hint('thief', '가방 도둑을 잡으세요. 달리기(Shift)로 바싹 붙으면 됩니다.', 8);
       } else {
         speed = 1.4;
         th.x += (dx / d) * speed * dt;
@@ -424,13 +424,13 @@ export class LiveEvents {
         ev.bag.position.set(th.x + 0.5, this.city.groundY(th.x, th.z) + 0.2, th.z);
         ev.group.add(ev.bag);
         game.audio?.play('bump');
-        game.events.emit('toast', { icon: '🛑', title: 'Got them!', text: 'You caught up with the thief and they dropped the bag. Bring it back to its owner.', kind: 'good' });
+        game.events.emit('toast', { icon: '🛑', title: '잡았다!', text: '도둑을 따라잡았고 가방을 떨어뜨렸습니다. 주인에게 돌려주세요.', kind: 'good' });
       } else if (gap > 75 || ev.runT > 45) {
         ev.phase = 'escaped';
         ev.life = ev.t + 8;
         th.rig.group.visible = false;
         vi.pose = {};
-        game.events.emit('toast', { icon: '💨', title: 'The thief got away', text: 'They vanished into the crowd. The police are taking a report.', kind: 'info' });
+        game.events.emit('toast', { icon: '💨', title: '도둑을 놓쳤습니다', text: '군중 속으로 사라졌습니다. 경찰이 신고를 접수하고 있습니다.', kind: 'info' });
       }
     } else if (ev.phase === 'caught') {
       ev.caughtT += dt;
@@ -442,7 +442,7 @@ export class LiveEvents {
           hand.add(ev.bag);
           ev.bag.position.set(0, 0, 0);
         } else ev.bag.visible = false;
-        game.events.emit('toast', { icon: '👜', title: 'You have the bag', text: 'Take it back to the person who was robbed.', kind: 'info' });
+        game.events.emit('toast', { icon: '👜', title: '가방을 주웠습니다', text: '도둑맞은 사람에게 돌려주세요.', kind: 'info' });
       }
       // the police arrive and take the thief away
       if (!ev.cop && ev.caughtT > 6) {
@@ -487,13 +487,13 @@ export class LiveEvents {
     ev.bag.position.set(0, 0, 0);
     ev.victim.pose = { shaking: true };
     const reward = [20, 40, 50, 100][Math.floor(Math.random() * 4)];
-    sim.finance.earn(reward, 'gifts', 'Reward for returning a stolen bag');
+    sim.finance.earn(reward, 'gifts', '도난 가방 반환 사례금');
     sim.state.needs.social = Math.min(100, sim.state.needs.social + 12);
     sim.state.needs.fun = Math.min(100, sim.state.needs.fun + 8);
     sim.state.stats.kindness = (sim.state.stats.kindness || 0) + 1;
     sim.state.stats.thievesCaught = (sim.state.stats.thievesCaught || 0) + 1;
     game.audio?.play('success');
-    game.events.emit('toast', { icon: '🦸', title: 'A street hero', text: `"Thank you, thank you! Everything I own is in there." They insist you take $${reward}.`, kind: 'good', long: true });
+    game.events.emit('toast', { icon: '🦸', title: '거리의 영웅', text: `"고마워요, 정말 고마워요! 전 재산이 거기 들었거든요." 사례로 $${reward}을 건넵니다.`, kind: 'good', long: true });
   }
 
   /** Oriented boxes the player can't walk through (the cars at a crash). */
@@ -506,8 +506,8 @@ export class LiveEvents {
     const ev = this.ev;
     if (!ev || ev.kind !== 'accident') return null;
     if ((ev.x - p.x) ** 2 + (ev.z - p.z) ** 2 > 9 * 9) return null;
-    if (!ev.called && !ev.police) return { label: '📞 Call 911', action: () => this.call911() };
-    if (!ev.helped && (ev.hurt.x - p.x) ** 2 + (ev.hurt.z - p.z) ** 2 < 3 * 3) return { label: '🩹 Check on the shaken driver', action: () => this.helpDriver() };
+    if (!ev.called && !ev.police) return { label: '📞 911 신고', action: () => this.call911() };
+    if (!ev.helped && (ev.hurt.x - p.x) ** 2 + (ev.hurt.z - p.z) ** 2 < 3 * 3) return { label: '🩹 놀란 운전자 확인', action: () => this.helpDriver() };
     return null;
   }
 
@@ -518,7 +518,7 @@ export class LiveEvents {
     ev.calledAt = ev.t;
     game.player.emote = { id: 'phone', t: 4, held: false };
     game.state.stats.kindness = (game.state.stats.kindness || 0) + 1;
-    game.events.emit('toast', { icon: '📞', title: '911, what is your emergency?', text: 'You report the crash and the location. "Units are on the way."', kind: 'info' });
+    game.events.emit('toast', { icon: '📞', title: '911입니다. 무슨 일이세요?', text: '사고와 위치를 신고했습니다. "지금 출동합니다."', kind: 'info' });
   }
 
   helpDriver() {
@@ -530,6 +530,6 @@ export class LiveEvents {
     sim.state.needs.social = Math.min(100, sim.state.needs.social + 10);
     sim.state.stats.kindness = (sim.state.stats.kindness || 0) + 1;
     ev.hurt.pose = { floor: true, talking: true };
-    game.events.emit('toast', { icon: '🩹', title: 'You check on the driver', text: '"I\'m okay, just shaken up. Thanks for stopping — nobody else did."', kind: 'good' });
+    game.events.emit('toast', { icon: '🩹', title: '운전자를 살폈습니다', text: '"괜찮아요, 좀 놀랐을 뿐이에요. 멈춰줘서 고마워요. 아무도 안 멈추던데."', kind: 'good' });
   }
 }

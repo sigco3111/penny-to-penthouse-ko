@@ -254,14 +254,14 @@ export class SkateLife {
     const S = this.S;
     if (!S || this.game.player.riding) return null;
     if ((S.kiosk.x - pos.x) ** 2 + (S.kiosk.z - pos.z) ** 2 > 2.4 * 2.4) return null;
-    return { label: '🛹 Rent a skateboard · $5', action: () => this.rent() };
+    return { label: '🛹 스케이트보드 대여 · $5', action: () => this.rent() };
   }
 
   rent() {
     const game = this.game;
     const price = Math.round(5 * (game.sim.city.priceIndex || 1));
-    if (!game.sim.finance.spend(price, 'fun', 'Skateboard rental')) return;
+    if (!game.sim.finance.spend(price, 'fun', '스케이트보드 대여')) return;
     game.mountBike('rental_board');
-    game.events.emit('toast', { icon: '🛹', title: 'Board rented', text: 'Space to ollie, ride up the quarter pipes. Press G to hop off.', kind: 'good' });
+    game.events.emit('toast', { icon: '🛹', title: '보드를 빌렸습니다', text: '스페이스로 올리, 쿼터 파이프를 타보세요. G를 누르면 내립니다.', kind: 'good' });
   }
 }

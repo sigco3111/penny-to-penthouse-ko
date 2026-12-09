@@ -43,10 +43,10 @@ function sitterProps(withCart) {
   x.fillStyle = '#2a2420';
   x.font = '700 34px "Segoe Print","Comic Sans MS",cursive';
   x.textAlign = 'center';
-  x.fillText('ANYTHING', 128, 62);
-  x.fillText('HELPS', 128, 104);
+  x.fillText('뭐든지', 128, 62);
+  x.fillText('도움이', 128, 104);
   x.font = '28px "Segoe Print","Comic Sans MS",cursive';
-  x.fillText('thank you', 128, 150);
+  x.fillText('됩니다', 128, 150);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   const sign = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.27), new THREE.MeshStandardMaterial({ map: tex, roughness: 1 }));
@@ -67,11 +67,11 @@ function sitterProps(withCart) {
 }
 
 const SITTER_STORIES = [
-  'I cooked on the line at a diner for twelve years. Then the place closed, then the rent went up. It happens faster than you think.',
-  'My shelter bed opens at seven. Mornings are the hard part. Thanks for stopping — most people look right through me.',
-  'I used to drive a delivery van. Back went out, bills piled up. I\'m on a list for housing. Fingers crossed.',
-  'Been sober eight months now. Got an interview at the warehouse on Thursday. Wish me luck.',
-  'This corner\'s alright. The bakery guy gives me yesterday\'s bread. People are kinder than they get credit for.',
+  '식당 주방에서 12년을 일했어요. 그러다 가게가 문을 닫았고, 월세가 올랐죠. 생각보다 순식간에 벌어지는 일이에요.',
+  '쉼터 침대는 7시에 열어요. 아침이 제일 힘들죠. 멈춰줘서 고마워요. 대부분은 저를 없는 사람 취급하거든요.',
+  '배달 밴을 몰았어요. 허리를 다치고, 청구서가 쌓였죠. 지금은 주택 지원 대기 명단에 있어요. 운이 따르길.',
+  '금주한 지 8개월 됐어요. 목요일에 창고 면접이 있어요. 행운을 빌어줘요.',
+  '이 코너는 괜찮아요. 빵집 주인이 어제 빵을 주거든요. 사람들은 알려진 것보다 따뜻해요.',
 ];
 
 export class StreetLife {
@@ -155,10 +155,10 @@ export class StreetLife {
       if ((s.x - pos.x) ** 2 + (s.z - pos.z) ** 2 > 2.6 * 2.6) continue;
       if (a.kind === 'vendor') {
         const k = CART_KINDS[s.cart];
-        return { label: k ? `${k.icon} ${k.name}: buy something` : 'Buy street food', action: () => this.openCart(s) };
+        return { label: k ? `${k.icon} ${k.name}: 뭔가 사기` : '길거리 음식 사기', action: () => this.openCart(s) };
       }
-      if (a.kind === 'sitter') return { label: 'Stop and say hello', action: () => this.openSitter(a) };
-      return { label: 'Listen to the busker', action: () => this.openBusker() };
+      if (a.kind === 'sitter') return { label: '멈춰서 인사하기', action: () => this.openSitter(a) };
+      return { label: '버스커 공연 듣기', action: () => this.openBusker() };
     }
     return null;
   }
@@ -169,7 +169,7 @@ export class StreetLife {
     const pm = (sim.city.priceIndex || 1) * mod(game.state, 'priceMul');
     const k = CART_KINDS[spot?.cart];
     const el = dialog(game, {
-      title: k ? `${k.icon} ${k.name}` : '🌭 Street cart',
+      title: k ? `${k.icon} ${k.name}` : '🌭 길거리 포장마차',
       body: h(
         'div.menu-col',
         h('div.muted', 'Quick, cheap and handed over with a smile.'),
@@ -197,7 +197,7 @@ export class StreetLife {
     const today = sim.day;
     a.helped ||= -1;
     const help = (amount, fun, social, minutes, line, cat = 'other') => {
-      if (amount && !sim.finance.spend(amount, cat, 'Helping someone on the street')) return;
+      if (amount && !sim.finance.spend(amount, cat, '길거리에서 누군가 돕기')) return;
       game.closeOverlay(el);
       sim.advance(minutes, { noCollapse: true });
       addNeed(sim, 'fun', fun);
@@ -205,19 +205,19 @@ export class StreetLife {
       if (a.helped !== today) st.stats.kindness = (st.stats.kindness || 0) + 1;
       a.helped = today;
       a.chatT = 6;
-      game.events.emit('toast', { icon: '💛', title: 'A small kindness', text: line, kind: 'good' });
+      game.events.emit('toast', { icon: '💛', title: '작은 친절', text: line, kind: 'good' });
     };
     const story = SITTER_STORIES[Math.abs(hashStr(a.spot.id)) % SITTER_STORIES.length];
     const pm = sim.city.priceIndex || 1;
     const el = dialog(game, {
-      title: '💛 Someone in need',
+      title: '💛 도움이 필요한 사람',
       body: h(
         'div.menu-col',
-        h('div.muted', 'They sit on a flattened box with a paper cup and a hand-written sign. They look up as you stop.'),
-        btn('🪙  Drop a couple of dollars in the cup  ·  $2', () => help(2, 2, 2, 2, '"Thank you. Really."')),
-        btn('💵  Give $10', () => help(10, 5, 3, 2, 'They look surprised, then smile. "You have a good day now."')),
-        btn(`🥪  Buy them a hot meal  ·  ${fmtMoney(Math.round(9 * pm))}`, () => help(Math.round(9 * pm), 8, 6, 15, 'You come back with a sandwich and a hot coffee. "Nobody has stopped all day. Thank you."', 'food')),
-        btn('💬  Sit and talk for a few minutes', () => help(0, 3, 9, 15, story)),
+        h('div.muted', '납작한 상자 위에 종이컵과 손글씨 팻말을 두고 앉아 있습니다. 당신이 멈추자 고개를 듭니다.'),
+        btn('🪙  컵에 몇 달러 넣기  ·  $2', () => help(2, 2, 2, 2, '"고마워요. 정말로요."')),
+        btn('💵  $10 주기', () => help(10, 5, 3, 2, '놀라는 표정, 그리고 미소. "좋은 하루 보내세요."')),
+        btn(`🥪  따뜻한 식사 사주기  ·  ${fmtMoney(Math.round(9 * pm))}`, () => help(Math.round(9 * pm), 8, 6, 15, '샌드위치와 뜨거운 커피를 들고 돌아왔습니다. "오늘 하루 종일 아무도 안 멈췄어요. 고마워요."', 'food')),
+        btn('💬  앉아서 몇 분 이야기하기', () => help(0, 3, 9, 15, story)),
       ),
     });
   }
@@ -227,7 +227,7 @@ export class StreetLife {
     const sim = game.sim;
     const st = game.state;
     const tip = (amount, fun, social, minutes, line) => {
-      if (amount && !sim.finance.spend(amount, 'fun', 'Tip for a busker')) return;
+      if (amount && !sim.finance.spend(amount, 'fun', '버스커 팁')) return;
       game.closeOverlay(el);
       game.fade(() => {
         sim.advance(minutes, { noCollapse: true });
@@ -235,16 +235,16 @@ export class StreetLife {
         addNeed(sim, 'social', social);
       });
       if (amount) st.stats.buskerTips = (st.stats.buskerTips || 0) + 1;
-      game.events.emit('toast', { icon: '🎸', title: 'Street music', text: line, kind: 'good' });
+      game.events.emit('toast', { icon: '🎸', title: '길거리 음악', text: line, kind: 'good' });
     };
     const el = dialog(game, {
-      title: '🎸 Busker',
+      title: '🎸 버스커',
       body: h(
         'div.menu-col',
-        h('div.muted', 'A guitar case lies open at their feet. They nod as you stop to listen.'),
-        btn('👂  Listen for a while  ·  20 min  ·  free', () => tip(0, 10, 3, 20, 'A small crowd gathers. For twenty minutes the city sounds better.')),
-        btn('💵  Drop a tip in the case  ·  $5', () => tip(5, 12, 5, 5, '"Thank you, friend!" They play your way for the next song.')),
-        btn('🎶  Request a song  ·  $20', () => tip(20, 24, 9, 15, 'They play your favourite. People around you start singing along.')),
+        h('div.muted', '기타 케이스가 발밑에 열려 있습니다. 당신이 멈춰서 듣자 고개를 끄덕입니다.'),
+        btn('👂  잠시 듣기  ·  20분  ·  무료', () => tip(0, 10, 3, 20, '작은 군중이 모입니다. 20분 동안 도시가 더 아름답게 들립니다.')),
+        btn('💵  케이스에 팁 넣기  ·  $5', () => tip(5, 12, 5, 5, '"고마워요, 친구!" 다음 곡은 당신을 향해 연주합니다.')),
+        btn('🎶  곡 신청  ·  $20', () => tip(20, 24, 9, 15, '당신이 가장 좋아하는 곡을 연주합니다. 주변 사람들이 따라 부릅니다.')),
       ),
     });
   }

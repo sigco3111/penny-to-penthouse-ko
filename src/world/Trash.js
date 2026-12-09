@@ -310,7 +310,7 @@ export class CityTrash {
       st.needs.fun = Math.min(100, st.needs.fun + 1);
       st.needs.social = Math.min(100, st.needs.social + 1);
     }
-    const LINES = ['A passer-by gives you a nod.', 'Into the bin it goes. The block looks a little better.', 'Somebody has to. Today it was you.', 'A kid sees you do it, and picks up a wrapper too.', 'The corner looks better already.'];
-    if (st.flags.litterN <= 3 || st.flags.litterN % 10 === 0) game.events.emit('toast', { icon: '🗑️', title: st.flags.litterN % 10 === 0 ? `${st.flags.litterN} bits of litter today!` : 'Binned it', text: LINES[st.flags.litterTotal % LINES.length], kind: 'good' });
+    const LINES = ['지나가던 사람이 고개를 끄덕입니다.', '쓰레기통으로 직행. 거리가 조금 깨끗해졌습니다.', '누군가는 해야죠. 오늘은 당신이 했습니다.', '한 아이가 보고 과자 봉지를 줍습니다.', '모퉁이가 벌써 나아 보입니다.'];
+    if (st.flags.litterN <= 3 || st.flags.litterN % 10 === 0) game.events.emit('toast', { icon: '🗑️', title: st.flags.litterN % 10 === 0 ? `오늘 쓰레기 ${st.flags.litterN}개째!` : '버렸습니다', text: LINES[st.flags.litterTotal % LINES.length], kind: 'good' });
   }
 }

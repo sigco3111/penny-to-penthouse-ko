@@ -181,19 +181,19 @@ export class StreetShows {
   tip(s) {
     const game = this.game;
     const sim = game.sim;
-    if (!sim.finance.spend(2, 'fun', 'Tipped a street performer')) return;
+    if (!sim.finance.spend(2, 'fun', '길거리 공연자 팁')) return;
     s.tipT = 3;
     sim.advance(10, { noCollapse: true });
     sim.state.needs.fun = Math.min(100, sim.state.needs.fun + (s.kind === 'magician' ? 12 : 8));
     sim.state.needs.social = Math.min(100, sim.state.needs.social + 3);
     game.audio?.play('cash');
-    const line = { breakdance: 'One of them lands a headspin right in front of you. The crowd roars.', statue: 'The statue comes alive just long enough to wink at you — then freezes again.', magician: 'Your card was inside a lemon. Nobody knows how.' }[s.kind];
-    game.events.emit('toast', { icon: { breakdance: '🕺', statue: '🗿', magician: '🎩' }[s.kind], title: 'Thanks for the tip!', text: line, kind: 'good' });
+    const line = { breakdance: '한 명이 바로 눈앞에서 헤드스핀을 성공시킵니다. 군중이 환호합니다.', statue: '동상이 윙크할 만큼만 살아났다가 다시 얼어붙습니다.', magician: '당신의 카드가 레몬 안에서 나왔습니다. 아무도 방법을 모릅니다.' }[s.kind];
+    game.events.emit('toast', { icon: { breakdance: '🕺', statue: '🗿', magician: '🎩' }[s.kind], title: '팁 고마워요!', text: line, kind: 'good' });
   }
 
   buyBalloon() {
     const game = this.game;
-    if (!game.sim.finance.spend(3, 'fun', 'A balloon')) return;
+    if (!game.sim.finance.spend(3, 'fun', '풍선')) return;
     game.playerBalloon?.removeFromParent();
     const hand = game.playerRig.bones?.handL;
     const b = balloonBunch(1, Math.random);
@@ -202,6 +202,6 @@ export class StreetShows {
     game.playerBalloon = b;
     game.sim.state.needs.fun = Math.min(100, game.sim.state.needs.fun + 6);
     game.audio?.play('click');
-    game.events.emit('toast', { icon: '🎈', title: 'A balloon!', text: 'It bobs along behind you wherever you go.', kind: 'good' });
+    game.events.emit('toast', { icon: '🎈', title: '풍선!', text: '어디를 가든 뒤에서 통통 따라옵니다.', kind: 'good' });
   }
 }
