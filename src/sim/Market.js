@@ -95,7 +95,7 @@ export class Market {
       shock = (good ? 1 : -1) * (0.04 + sim.rng() * 0.1) * (a.kind === 'crypto' ? 2.2 : 1);
       shockSym = a.sym;
       const line = pick(sim.rng, HEADLINES[a.sector] || HEADLINES.tech)[good ? 0 : 1].replace('{n}', a.name);
-      this.news(good ? '🟢' : '🔴', line, `${a.sym} ${shock > 0 ? '+' : ''}${(shock * 100).toFixed(1)}% on the news.`, good ? 'good' : 'bad');
+      this.news(good ? '🟢' : '🔴', line, `${a.sym}, 소식에 ${shock > 0 ? '+' : ''}${(shock * 100).toFixed(1)}%.`, good ? 'good' : 'bad');
     }
     for (let i = m.pending.length - 1; i >= 0; i--) {
       const p = m.pending[i];
@@ -103,7 +103,7 @@ export class Market {
         m.pending.splice(i, 1);
         if (!shockSym) (shockSym = p.sym), (shock = p.shock);
         const a = ASSET_BY_SYM[p.sym];
-        this.news(p.shock > 0 ? '🟢' : '🔴', p.shock > 0 ? `${a.name} surges on surprise results` : `${a.name} stumbles — the rumours were wrong`, `${a.sym} ${p.shock > 0 ? '+' : ''}${(p.shock * 100).toFixed(1)}%.`, p.shock > 0 ? 'good' : 'bad', true);
+        this.news(p.shock > 0 ? '🟢' : '🔴', p.shock > 0 ? `${a.name}, 깜짝 실적으로 급등` : `${a.name} 주춤 — 소문은 틀렸습니다`, `${a.sym} ${p.shock > 0 ? '+' : ''}${(p.shock * 100).toFixed(1)}%.`, p.shock > 0 ? 'good' : 'bad', true);
       }
     }
 

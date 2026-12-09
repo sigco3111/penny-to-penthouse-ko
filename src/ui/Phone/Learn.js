@@ -72,7 +72,7 @@ export const LearnApp = {
             h('div.muted.small', '재학 중'),
             h('div.big', `${p.icon} ${p.name}`),
             h('div.bar', h('div.bar-fill', { style: { width: (en.done / p.sessions) * 100 + '%', background: 'var(--accent)' } })),
-            h('div.muted.small', `${en.done} of ${p.sessions} classes · one per day, 8 AM–8 PM, at ${college?.name || 'the college'}`),
+            h('div.muted.small', `${p.sessions}수업 중 ${en.done} 완료 · 하루 1회, 오전 8시–오후 8시, ${college?.name || '대학'}`),
             h('div.row', college ? btn('📍 캠퍼스까지 안내', () => (game.map.setWaypoint(college), phone.close()), 'small') : null),
           ),
         );

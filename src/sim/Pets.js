@@ -85,7 +85,7 @@ export class Pets {
     const p = this.pet;
     if (!p) return '';
     const t = sim.state.time.total;
-    if (t - p.lastCuddle < PET.cuddleEvery) return `${p.name} leans into you happily.`;
+    if (t - p.lastCuddle < PET.cuddleEvery) return `${p.name}이(가) 기쁘게 몸을 기댑니다.`;
     p.lastCuddle = t;
     p.happy = clamp(p.happy + 6, 0, 100);
     addNeed(sim, 'fun', 5);
@@ -102,7 +102,7 @@ export class Pets {
     addNeed(sim, 'fun', 9);
     addNeed(sim, 'energy', -2);
     sim.advance(5, { noCollapse: true });
-    return `${p.name} brings the ball straight back. Again! Again!`;
+    return `${p.name}이(가) 공을 바로 물어 옵니다. 다시! 다시!`;
   }
 
   /** Paid care at the rescue: 'treat' | 'vet' | 'groom' | 'toys'. */
@@ -138,7 +138,7 @@ export class Pets {
     p.walked = 0;
     if (p.happy <= 0) p.sadDays++;
     else p.sadDays = 0;
-    if (p.sadDays >= 4) return this.rehome(`${p.name} was neglected for too long. A neighbour called the rescue, and they came to take ${p.name} somewhere they will be loved.`);
+    if (p.sadDays >= 4) return this.rehome(`${p.name}이(가) 너무 오래 방치됐습니다. 이웃이 보호소에 연락했고, ${p.name}은(는) 사랑받을 곳으로 옮겨졌습니다.`);
     if (p.happy < 25 && !sim.headless) sim.bus.emit('toast', { icon: '🐕', title: `${p.name}(이)가 슬퍼 보입니다`, text: `${p.name}에게 산책(함께 밖에서 ${PET.walkMinutes}분)과 관심이 필요합니다.`, kind: 'warn' });
   }
 

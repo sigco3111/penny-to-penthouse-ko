@@ -6,6 +6,7 @@ import { fmtMoney, clamp } from '../../core/utils.js';
 import { fmtHour, fmtDay, dayOf } from '../../core/Clock.js';
 import { BALANCE } from '../../data/balance.js';
 import { CAREER_BY_ID } from '../../data/careers.js';
+import { SKILL_BY_ID } from '../../data/archetypes.js';
 import { PROGRAM_BY_ID } from '../../data/courses.js';
 import { isPayday, nextDayMatching } from '../../sim/Finance.js';
 import { section, row, tabs, kv, empty } from './widgets.js';
@@ -83,7 +84,7 @@ export const JobsApp = {
     const rows = [];
     for (const s in req.skills || {}) {
       const have = Math.floor(state.skills[s] + 1e-6);
-      rows.push(kv(`${have >= req.skills[s] ? '✅' : '⬜'} ${s[0].toUpperCase() + s.slice(1)} ${req.skills[s]}`, `you: ${have}`, have >= req.skills[s] ? 'good' : 'bad'));
+      rows.push(kv(`${have >= req.skills[s] ? '✅' : '⬜'} ${SKILL_BY_ID[s]?.name || s} ${req.skills[s]}`, `현재: ${have}`, have >= req.skills[s] ? 'good' : 'bad'));
     }
     const names = (ids) => ids.map((d) => PROGRAM_BY_ID[d]?.name || d).join(' / ');
     const hasD = req.degree?.some((d) => state.education.degrees.includes(d) || state.education.certs.includes(d));
@@ -95,7 +96,7 @@ export const JobsApp = {
       if (req.degree) rows.push(kv(`${hasD ? '✅' : '⬜'} ${names(req.degree)}`, hasD ? '보유' : '배우기 앱', hasD ? 'good' : 'bad'));
       if (req.cert) rows.push(kv(`${hasC ? '✅' : '⬜'} ${names(req.cert)}`, hasC ? '보유' : '배우기 앱', hasC ? 'good' : 'bad'));
     }
-    if (req.popularity) rows.push(kv(`${state.social.popularity >= req.popularity ? '✅' : '⬜'} Popularity ${req.popularity}`, `you: ${Math.round(state.social.popularity)}`));
+    if (req.popularity) rows.push(kv(`${state.social.popularity >= req.popularity ? '✅' : '⬜'} 인기도 ${req.popularity}`, `현재: ${Math.round(state.social.popularity)}`));
     if (!rows.length) rows.push(h('div.muted.small', '특별한 요건이 없습니다.'));
     return h('div.card', rows);
   },

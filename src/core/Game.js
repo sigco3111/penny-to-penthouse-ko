@@ -1142,7 +1142,7 @@ export class Game {
       title: '⏳ 기다리기',
       body: h(
         'div.menu-col',
-        h('div.muted', `It is ${fmtClock(this.state.time.total)}. Time passes while you wait — your needs keep dropping.`),
+        h('div.muted', `지금은 ${fmtClock(this.state.time.total)}입니다. 기다리는 동안에도 시간은 흐르고 욕구는 계속 떨어집니다.`),
         opts.map(([m, label]) =>
           btn(label, () => {
             this.closeOverlay(el);
@@ -1159,7 +1159,7 @@ export class Game {
     const p = this.player.pos;
     if (this.ride) return null; // in the back of a cab
     if (this.player.sitting) return { label: '일어나기', action: () => this.standUp() };
-    if (this.vehicles.driving) return { label: `Get out · ${this.vehicles.mph()} mph`, key: 'F', action: () => this.vehicles.exit() };
+    if (this.vehicles.driving) return { label: `내리기 · ${this.vehicles.mph()} mph`, key: 'F', action: () => this.vehicles.exit() };
     if (this.player.riding) {
       const share = this.player.riding.kind === 'share';
       const dock = share && this.nearestDock(p, 3.2);
@@ -1167,14 +1167,14 @@ export class Game {
     }
     if (!this.inside) {
       const dock = this.nearestDock(p, 2.4);
-      if (dock) return { label: `🚲 Rent a CityCycle · ${fmtMoney(SHARE.unlock * (this.sim.city.priceIndex || 1))}`, action: () => this.rentBike() };
+      if (dock) return { label: `🚲 시티사이클 대여 · ${fmtMoney(SHARE.unlock * (this.sim.city.priceIndex || 1))}`, action: () => this.rentBike() };
     }
     if (this.pet.near(p) && (!this.inside || this.pet.mesh.parent === this.interior.scene)) {
       // only when you turn to look at your dog (it is usually at your heel)
       const dx = this.pet.pos.x - p.x;
       const dz = this.pet.pos.z - p.z;
       const d = Math.hypot(dx, dz) || 1;
-      if ((Math.sin(this.player.heading) * dx + Math.cos(this.player.heading) * dz) / d > 0.55) return { label: `Play with ${this.state.pet.name}`, action: () => openPet(this) };
+      if ((Math.sin(this.player.heading) * dx + Math.cos(this.player.heading) * dz) / d > 0.55) return { label: `${this.state.pet.name}와(과) 놀아 주기`, action: () => openPet(this) };
     }
     if (!this.inside) {
       const happening = this.cityEvents.interactable(p);
@@ -1202,9 +1202,9 @@ export class Game {
       const door = this.doormen.interactable(p);
       if (door) return door;
       const ts = this.city.timesSquare;
-      if (ts && (ts.front.x - p.x) ** 2 + (ts.front.z - p.z) ** 2 < 4 * 4) return { label: '🔴 Sit on the red steps and watch the lights', action: () => this.sitOn(ts.seats[18 + Math.floor(Math.random() * 12)]) };
+      if (ts && (ts.front.x - p.x) ** 2 + (ts.front.z - p.z) ** 2 < 4 * 4) return { label: '🔴 빨간 계단에 앉아 불빛 구경하기', action: () => this.sitOn(ts.seats[18 + Math.floor(Math.random() * 12)]) };
       const br = this.city.bridge;
-      if (br && (br.lookout.x - p.x) ** 2 + (br.lookout.z - p.z) ** 2 < 3.5 * 3.5) return { label: '🌉 Lean on the railing and take in the view', action: () => this.enjoyView(br) };
+      if (br && (br.lookout.x - p.x) ** 2 + (br.lookout.z - p.z) ** 2 < 3.5 * 3.5) return { label: '🌉 난간에 기대어 풍경 감상하기', action: () => this.enjoyView(br) };
       const hike = this.hike.interactable(p);
       if (hike) return hike;
       const litter = this.trash.interactable(p);
@@ -1214,7 +1214,7 @@ export class Game {
     }
     if (!this.inside) {
       const car = this.vehicles.nearest(p);
-      if (car) return { label: `Drive your ${VEHICLE_BY_ID[car.v.model].name}`, key: 'F', action: () => this.vehicles.enter(car) };
+      if (car) return { label: `내 ${VEHICLE_BY_ID[car.v.model].name} 운전하기`, key: 'F', action: () => this.vehicles.enter(car) };
     }
     const actor = this.npcs.nearest(p, !!this.inside);
     if (actor) return { label: `Talk to ${actor.npc.first}`, action: () => openTalk(this, actor.npc, actor) };
@@ -1223,7 +1223,7 @@ export class Game {
       if (!pt) return null;
       if (pt.exit) return { label: this.inside.home ? '집 나가기' : `${this.inside.place.name} 나가기`, action: () => this.leaveInterior() };
       if (pt.lift) return { label: pt.label, action: () => this.switchFloor() };
-      const label = pt.item?.id === 'room_phone' ? '📞 Call the front desk' : pt.use === 'service' ? `${this.inside.place.label} counter` : pt.label;
+      const label = pt.item?.id === 'room_phone' ? '📞 프런트에 전화하기' : pt.use === 'service' ? `${this.inside.place.label} 카운터` : pt.label;
       return { label, action: () => useFurniture(this, pt) };
     }
     let best = null;
@@ -1240,8 +1240,8 @@ export class Game {
     if (!best) return this.inside ? null : this.hail.interactable(p);
     if (best.minor && !shopOpen(best.type, hourOf(this.state.time.total))) return { label: `${best.icon} ${best.name} — closed · opens ${opensAt(best.type)}`, action: null };
     const mine = best.type === 'home' && best.id === 'home_' + this.state.home.districtId;
-    if (best.type === 'home' && !mine) return { label: `${best.name} — you do not live here`, action: null };
-    const label = best.outdoor ? `🎟️ ${best.name} — tickets` : best.station ? `Take the ${best.label}` : mine ? `Enter your home (${HOME_BY_ID[this.state.home.type].name})` : `Enter ${best.name}`;
+    if (best.type === 'home' && !mine) return { label: `${best.name} — 여기에 살지 않습니다`, action: null };
+    const label = best.outdoor ? `🎟️ ${best.name} — 입장권` : best.station ? `${best.label} 타기` : mine ? `집에 들어가기 (${HOME_BY_ID[this.state.home.type].name})` : `${best.name}(으)로 들어가기`;
     return { label, action: () => this.enterPlace(best) };
   }
 

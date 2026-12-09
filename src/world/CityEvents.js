@@ -300,8 +300,8 @@ export class CityEvents {
     st.flags.eventNews = { [key]: 1 }; // only remember the latest
     const v = this.venues[def.id];
     const when = `${fmtHour(def.hours[0])} – ${fmtHour(def.hours[1])}`;
-    this.game.sim.market?.news(def.icon, `${def.name} today at ${v.name}`, `${def.blurb} ${when}.`, 'info');
-    this.game.events.emit('toast', { icon: def.icon, title: `${def.name} is on now`, text: `${v.name}, ${v.district.name} · until ${fmtHour(def.hours[1])}. Open the map for directions.`, kind: 'info', long: true });
+    this.game.sim.market?.news(def.icon, `오늘 ${v.name}에서 ${def.name}`, `${def.blurb} ${when}.`, 'info');
+    this.game.events.emit('toast', { icon: def.icon, title: `${def.name} 진행 중`, text: `${v.name}, ${v.district.name} · ${fmtHour(def.hours[1])}까지. 길 안내는 지도를 여세요.`, kind: 'info', long: true });
   }
 
   /** Interaction when the player is at a running event. */
