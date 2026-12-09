@@ -125,7 +125,7 @@ export function openCredits(game) {
       h('div.big', 'PENNY TO PENTHOUSE'),
       h('div.muted', '무일푼에서 시작해, 모든 것을 이루세요.'),
       h('p', '기획·개발: ', h('b', 'Quan Bui'), ' (GitHub: DQuanBui)'),
-      h('p', 'Built with Claude (Fable 5.2) in VS Code.'),
+      h('p', 'Claude (Fable 5.2)와 VS Code로 제작.'),
       h('p.muted', 'Engine: Three.js + Vite. All art, cities, characters and sound are generated procedurally at runtime. Every business and brand in the game is fictional.'),
     ),
   });
@@ -186,7 +186,7 @@ export function openSettings(game) {
       line('시간 속도', sel('timeSpeed', [[0.5, '여유롭게'], [1, '보통'], [2, '빠르게'], [4, '매우 빠르게']])),
       line('매일 자동 저장', toggle('autosave')),
       h('div.set-group', '접근성'),
-      line('Reduce flashing (lightning)', toggle('reduceFlashes')),
+      line('번쩍임 줄이기 (번개)', toggle('reduceFlashes')),
       line('색각 이상 친화 색상', sel('colorblind', [['off', '끄기'], ['redgreen', '적록 안전'], ['bluey', '청황 안전']])),
       line('고대비 HUD', toggle('contrast')),
       line('움직임 줄이기', sel('reduceMotion', [['auto', '시스템 따름'], ['on', '켜기'], ['off', '끄기']])),

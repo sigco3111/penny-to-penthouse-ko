@@ -248,7 +248,7 @@ export function openShift(game, place) {
   };
   const el = dialog(game, {
     title: `💼 ${sim.jobs.title()}`,
-    body: h('div', h('p' + (info.status === 'late' ? '.bad' : ''), text), can ? h('p.muted', 'Play the mini-game for a better review (and bigger tips), or skip straight to the end of the shift.') : null),
+    body: h('div', h('p' + (info.status === 'late' ? '.bad' : ''), text), can ? h('p.muted', '미니게임을 플레이하면 더 좋은 평가(와 더 많은 팁)를 받거나, 근무 끝까지 바로 건너뛸 수 있습니다.') : null),
     buttons: can ? [btn('건너뛰기', () => go(false)), btn('▶ 근무 시작', () => go(true), 'primary')] : [btn('확인', () => game.closeTop(), 'primary')],
   });
 }
@@ -262,7 +262,7 @@ function shiftSummary(game, r) {
       'div.col',
       h('div.kv', h('span.muted', '근무 시간'), h('span', r.hours.toFixed(1))),
       h('div.kv', h('span.muted', '다음 월급에 반영'), h('span.good', '+' + fmtMoney(r.gross))),
-      r.tips ? h('div.kv', h('span.muted', 'Tips (cash today)'), h('span.good', '+' + fmtMoney(r.tips))) : null,
+      r.tips ? h('div.kv', h('span.muted', '팁 (오늘 현금)'), h('span.good', '+' + fmtMoney(r.tips))) : null,
       h('div.kv', h('span.muted', '성과'), h('span.' + (r.perf >= 0 ? 'good' : 'bad'), (r.perf >= 0 ? '+' : '') + r.perf.toFixed(0))),
       j ? h('div', h('div.muted.small', `다음 평가까지 — ${Math.round(perf)}/100`), h('div.bar', h('div.bar-fill', { style: { width: perf + '%', background: 'var(--accent)' } }))) : null,
       r.late ? h('div.bad.small', '지각했습니다. 시작 후 20분 안에 도착하면 패널티가 없습니다.') : null,

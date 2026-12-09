@@ -134,7 +134,7 @@ export class DuckLife {
     sim.state.needs.fun = Math.min(100, sim.state.needs.fun + 9);
     sim.state.stats.ducksFed = (sim.state.stats.ducksFed || 0) + 1;
     const swans = c.ducks[0].kind === 'swan';
-    game.events.emit('toast', { icon: swans ? '🦢' : '🦆', title: swans ? 'The swans glide over' : 'Quack!', text: swans ? 'Two swans drift over, dignified, and take the crumbs very politely.' : 'The ducks come paddling over as fast as their feet can go. The little ones squeak.', kind: 'good' });
+    game.events.emit('toast', { icon: swans ? '🦢' : '🦆', title: swans ? '백조가 다가옵니다' : '꽥꽥!', text: swans ? '백조 두 마리가 품위 있게 미끄러져 와서 아주 공손하게 빵 부스러기를 받습니다.' : '오리들이 헤엄칠 수 있는 한 빨리 다가옵니다. 새끼들이 삑삑댑니다.', kind: 'good' });
   }
 
   update(dt, playerPos, visible) {

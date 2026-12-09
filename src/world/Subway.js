@@ -156,7 +156,7 @@ export class SubwayLife {
     const game = this.game;
     if (!this.doorsOpen()) {
       const wait = this.state === 'stopped' ? 1 : Math.max(1, Math.round(this.state === 'away' ? this.t : 4));
-      return game.events.emit('toast', { icon: '🚇', title: 'Train coming', text: `Next train in about ${wait} s. Stand back from the edge!`, kind: 'info' });
+      return game.events.emit('toast', { icon: '🚇', title: '열차 진입', text: `다음 열차가 약 ${wait}초 후 도착합니다. 선 뒤로 물러서세요!`, kind: 'info' });
     }
     const station = game.inside.place;
     openStation(game, station, (dest, q) => this.startRide(station, dest, q));
@@ -201,7 +201,7 @@ export class SubwayLife {
         r.t += dt;
         if (!r.announced && r.t > r.dur - 3) {
           r.announced = true;
-          game.events.emit('toast', { icon: '🔔', title: `Next stop: ${r.dest.district.name}`, text: 'Stand clear of the closing doors, please.', kind: 'info' });
+          game.events.emit('toast', { icon: '🔔', title: `다음 정류장: ${r.dest.district.name}`, text: '문이 닫힙니다. 물러서 주세요.', kind: 'info' });
         }
         if (r.t >= r.dur && !game.fading) this.arrive();
       }

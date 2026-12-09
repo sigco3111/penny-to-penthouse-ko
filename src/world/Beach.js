@@ -23,7 +23,7 @@ export function beachSpec(cfg, ctx) {
   const [ox, oz] = { east: [1, 0], west: [-1, 0], north: [0, -1], south: [0, 1] }[b.side];
   const len = b.length || 200;
   const ac = -ctx.half + (b.at ?? 0.5) * (ctx.half * 2);
-  return { ...b, ox, oz, a0: ac - len / 2, a1: ac + len / 2, ac, edge: ctx.half + ctx.K.PROM, name: b.name || 'City Beach' };
+  return { ...b, ox, oz, a0: ac - len / 2, a1: ac + len / 2, ac, edge: ctx.half + ctx.K.PROM, name: b.name || '시티 비치' };
 }
 
 const smooth = (e0, e1, x) => {

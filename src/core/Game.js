@@ -508,7 +508,7 @@ export class Game {
     card.remove();
     const host = this.sim.trips.arrive(cityId);
     if (host) this.events.emit('toast', { icon: '🤗', title: `${host.first} meets you at arrivals`, text: `Your first ${BALANCE.social.hostNights} hotel nights are on ${host.first}. Hang out from Contacts while you're here.`, kind: 'good', long: true });
-    else this.events.emit('toast', st.trip ? { icon: '🛬', title: `Welcome to ${dest.name}!`, text: `Your room is booked at ${this.city.placeById.hotel?.name}. Follow the waypoint. Fly home from the airport any time.`, kind: 'good', long: true } : { icon: '🏠', title: 'Home sweet home', text: `Back in ${dest.name}.`, kind: 'good' });
+    else this.events.emit('toast', st.trip ? { icon: '🛬', title: `${dest.name}에 오신 것을 환영합니다!`, text: `${this.city.placeById.hotel?.name}에 방이 예약됐습니다. 웨이포인트를 따라가세요. 귀가 비행기는 공항에서 언제든 탈 수 있습니다.`, kind: 'good', long: true } : { icon: '🏠', title: '집이 최고야', text: `${dest.name}(으)로 돌아왔습니다.`, kind: 'good' });
     this.saveNow(true);
   }
 
@@ -856,7 +856,7 @@ export class Game {
     this.tutorial.offer();
     // a perk inherited from a retired life (sim/LifeStory.js)
     const inherited = applyLegacy(this.sim);
-    if (inherited) this.events.emit('toast', { icon: '🎁', title: 'Inherited from your last life', text: inherited, kind: 'good', long: true });
+    if (inherited) this.events.emit('toast', { icon: '🎁', title: '지난 인생에서 상속받음', text: inherited, kind: 'good', long: true });
   }
 
   loadGame(slot) {
@@ -950,8 +950,8 @@ export class Game {
       c.kind === 'hospital'
         ? `Your health gave out. You spent ${c.hours} hours in hospital.`
         : c.kind === 'hunger'
-          ? 'You fainted from hunger and woke up in the ER.'
-          : 'You collapsed from exhaustion and woke up in the ER.';
+          ? '배고픔으로 기절해 응급실에서 깨어났습니다.'
+          : '과로로 쓰러져 응급실에서 깨어났습니다.';
     this.fade(() => {
       this.closeAllOverlays();
       this.vehicles.exit(true);
@@ -1079,7 +1079,7 @@ export class Game {
     this.player.sitLift = b.lift || 0;
     this.player.sitExit = b.exit || null;
     this.player.teleport(b.x + Math.sin(b.ry) * 0.06, b.z + Math.cos(b.ry) * 0.06, b.ry);
-    this.hud.hint('bench', 'Resting on a bench slowly restores Fun and Energy. Move (W A S D) or press E to stand up.', 8);
+    this.hud.hint('bench', '벤치에서 쉬면 재미와 에너지가 천천히 회복됩니다. 움직이거나(W A S D) E를 눌러 일어나세요.', 8);
   }
 
   /** Sit on a piece of furniture: the seat nearest you, facing out, at its height. */
@@ -1100,7 +1100,7 @@ export class Game {
     this.player.sitLift = seatH - 0.48;
     this.player.sitExit = null;
     this.player.teleport(it.x + rx * off - fx * back, it.z + rz * off - fz * back, a);
-    this.hud.hint('sitdown', 'Move (W A S D) to get up again.', 5);
+    this.hud.hint('sitdown', '다시 일어나려면 움직이세요 (W A S D).', 5);
   }
 
   standUp() {

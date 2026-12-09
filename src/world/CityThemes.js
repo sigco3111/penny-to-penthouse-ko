@@ -297,7 +297,7 @@ export class ThemeLife {
         a.needsUpdate = true;
         if (st.flags.batsDay !== dayOf(st.time.total) && (pos.x - bats.x) ** 2 + (pos.z - bats.z) ** 2 < 220 * 220) {
           st.flags.batsDay = dayOf(st.time.total);
-          this.game.events.emit('toast', { icon: '🦇', title: 'The bats are out!', text: 'A ribbon of bats pours out from under the bridge into the dusk. People on the bank cheer.', kind: 'info', long: true });
+          this.game.events.emit('toast', { icon: '🦇', title: '박쥐가 나왔습니다!', text: '박쥐 띠가 다리 아래에서 황혼 속으로 쏟아져 나옵니다. 강변의 사람들이 환호합니다.', kind: 'info', long: true });
         }
       }
     }

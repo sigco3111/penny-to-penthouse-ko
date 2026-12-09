@@ -72,7 +72,7 @@ export class Social {
       else if (k === 'home' && !st.flags.newHome && (st.home.styleScore || 0) < (st.flags.homePostStyle || 0) + 5) why = '먼저 집을 꾸미세요.';
       else if (k === 'work' && !st.flags.careerNews) why = '승진이나 새 직장 소식을 기다리세요.';
       else if (k === 'food' && !ctx.inFoodPlace) why = 'Post this from a café or restaurant.';
-      else if (k === 'photo' && !ctx.photo) why = 'Take one in photo mode (press H).';
+      else if (k === 'photo' && !ctx.photo) why = '사진 모드(H)에서 촬영하세요.';
       out[k] = why;
     }
     return out;

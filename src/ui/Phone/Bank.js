@@ -151,8 +151,8 @@ export const BankApp = {
     root.append(
       section(
         `${c.year}년 현재까지`,
-        kv('Salary (gross)', fmtMoney(c.salary)),
-        kv('Side & rental income (gross)', fmtMoney(c.side)),
+        kv('월급 (세전)', fmtMoney(c.salary)),
+        kv('부업 & 임대 수입 (세전)', fmtMoney(c.side)),
         kv('원천징수 세금', fmtMoney(c.withheld)),
         c.mortgage ? kv('주담대 이자', fmtMoney(c.mortgage)) : null,
         c.student ? kv('학자금 대출 이자', fmtMoney(c.student)) : null,

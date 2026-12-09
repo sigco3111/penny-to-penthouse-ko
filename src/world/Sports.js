@@ -351,7 +351,7 @@ export class SportsLife {
         if (f.shot) {
           if (f.you && f.made) {
             this.game.audio?.play('success');
-            this.game.events.emit('toast', { icon: g.kind === 'hoops' ? '🏀' : '⚽', title: g.kind === 'hoops' ? 'Swish!' : 'GOAL!', text: g.kind === 'hoops' ? 'Nothing but net. Your team erupts.' : 'Top corner. They will be talking about that one.', kind: 'good' });
+            this.game.events.emit('toast', { icon: g.kind === 'hoops' ? '🏀' : '⚽', title: g.kind === 'hoops' ? '스위시!' : '골!', text: g.kind === 'hoops' ? '깨끗하게 골망. 팀이 열광합니다.' : '골대 구석. 두고두고 이야기될 골입니다.', kind: 'good' });
             this.game.state.stats.pickupScores = (this.game.state.stats.pickupScores || 0) + 1;
           }
           // rebound / restart: someone near the basket or goal gets it

@@ -45,21 +45,21 @@ const cy = (r0, r1, hh, s = 12) => new THREE.CylinderGeometry(r0, r1, hh, s);
 const sp = (r, sx = 1, sy = 1, sz = 1, s = 12) => new THREE.SphereGeometry(r, s, Math.max(6, Math.round(s * 0.7))).scale(sx, sy, sz);
 
 const ENCLOSURES = [
-  { id: 'savanna', u: -64, v: 33, ground: '#cbb26a', label: 'Giraffes & Zebras', icon: '🦒', species: [['giraffe', 2], ['zebra', 3]], fact: 'A giraffe\'s tongue is about 50 cm long — and dark blue, so it does not sunburn.' },
-  { id: 'elephants', u: -24, v: 33, ground: '#9a7a55', label: 'Elephants', icon: '🐘', species: [['elephant', 2]], fact: 'Elephants recognise themselves in a mirror and mourn their dead.' },
-  { id: 'lions', u: 24, v: 33, ground: '#d6b878', label: 'Lions', icon: '🦁', species: [['lion', 3]], fact: 'A lion\'s roar can be heard 8 km away. They sleep up to 20 hours a day.' },
-  { id: 'tigers', u: 64, v: 33, ground: '#8a9a5a', label: 'Tigers', icon: '🐅', species: [['tiger', 2]], fact: 'No two tigers have the same stripes — and the stripes are on their skin too.' },
-  { id: 'bears', u: -64, v: 63, ground: '#7a6a4a', label: 'Brown Bears', icon: '🐻', species: [['bear', 2]], fact: 'A brown bear can smell food from more than 30 km away.' },
-  { id: 'hippos', u: -24, v: 63, ground: '#8a7a5a', label: 'Hippos', icon: '🦛', species: [['hippo', 2]], fact: 'Hippos cannot really swim. They walk and bounce along the bottom of the river.' },
-  { id: 'rhinos', u: 24, v: 63, ground: '#a08a64', label: 'Rhinos', icon: '🦏', species: [['rhino', 2]], fact: 'A rhino\'s horn is made of keratin, the same stuff as your fingernails.' },
-  { id: 'monkeys', u: 64, v: 63, ground: '#6a8a4a', label: 'Monkeys', icon: '🐒', species: [['monkey', 5]], fact: 'Some monkeys use stones as tools to crack open nuts.' },
-  { id: 'kangaroos', u: -64, v: 93, ground: '#b9a06a', label: 'Kangaroos', icon: '🦘', species: [['kangaroo', 4]], fact: 'Kangaroos cannot walk backwards. One hop can cover eight metres.' },
-  { id: 'penguins', u: -24, v: 93, ground: '#e4edf2', label: 'Penguins', icon: '🐧', species: [['penguin', 7]], fact: 'Penguins can drink sea water: a gland above their eyes filters out the salt.' },
-  { id: 'pandas', u: -64, v: 123, ground: '#7a9a4a', label: 'Giant Pandas', icon: '🐼', species: [['panda', 2]], fact: 'A giant panda eats up to 38 kg of bamboo a day — for about 14 hours.' },
-  { id: 'gorillas', u: -24, v: 123, ground: '#6a7a4a', label: 'Gorillas', icon: '🦍', species: [['gorilla', 3]], fact: 'Gorillas share about 98% of our DNA and can learn sign language.' },
-  { id: 'crocodiles', u: 24, v: 123, ground: '#a89a6a', label: 'Crocodiles', icon: '🐊', species: [['crocodile', 3]], fact: 'Crocodiles have been around for over 200 million years — since the dinosaurs.' },
-  { id: 'aviary', u: 64, v: 123, ground: '#6f9a4a', label: 'Tropical Aviary', icon: '🦜', species: [['parrot', 10]], fact: 'Some parrots live more than 80 years and can learn hundreds of words.' },
-  { id: 'flamingos', u: 64, v: 93, ground: '#9ab27a', label: 'Flamingo Lagoon', icon: '🦩', species: [['flamingo', 7]], fact: 'Flamingos are pink because of the shrimp and algae they eat.' },
+  { id: 'savanna', u: -64, v: 33, ground: '#cbb26a', label: '기린 & 얼룩말', icon: '🦒', species: [['giraffe', 2], ['zebra', 3]], fact: '기린의 혀는 약 50cm이고 진한 파란색이라 햇볕에 타지 않습니다.' },
+  { id: 'elephants', u: -24, v: 33, ground: '#9a7a55', label: '코끼리', icon: '🐘', species: [['elephant', 2]], fact: '코끼리는 거울 속 자신을 알아보고 죽은 동료를 애도합니다.' },
+  { id: 'lions', u: 24, v: 33, ground: '#d6b878', label: '사자', icon: '🦁', species: [['lion', 3]], fact: '사자의 포효는 8km 밖에서도 들립니다. 하루 최대 20시간을 잡니다.' },
+  { id: 'tigers', u: 64, v: 33, ground: '#8a9a5a', label: '호랑이', icon: '🐅', species: [['tiger', 2]], fact: '같은 줄무늬를 가진 호랑이는 없습니다. 무늬는 피부에도 새겨져 있습니다.' },
+  { id: 'bears', u: -64, v: 63, ground: '#7a6a4a', label: '불곰', icon: '🐻', species: [['bear', 2]], fact: '불곰은 30km 밖의 음식 냄새도 맡을 수 있습니다.' },
+  { id: 'hippos', u: -24, v: 63, ground: '#8a7a5a', label: '하마', icon: '🦛', species: [['hippo', 2]], fact: '하마는 사실 수영을 못 합니다. 강바닥을 걷고 튀며 이동합니다.' },
+  { id: 'rhinos', u: 24, v: 63, ground: '#a08a64', label: '코뿔소', icon: '🦏', species: [['rhino', 2]], fact: '코뿔소의 뿔은 손톱과 같은 케라틴으로 되어 있습니다.' },
+  { id: 'monkeys', u: 64, v: 63, ground: '#6a8a4a', label: '원숭이', icon: '🐒', species: [['monkey', 5]], fact: '어떤 원숭이는 돌을 도구로 써서 견과를 깹니다.' },
+  { id: 'kangaroos', u: -64, v: 93, ground: '#b9a06a', label: '캥거루', icon: '🦘', species: [['kangaroo', 4]], fact: '캥거루는 뒤로 걷지 못합니다. 한 번 점프에 8m를 갑니다.' },
+  { id: 'penguins', u: -24, v: 93, ground: '#e4edf2', label: '펭귄', icon: '🐧', species: [['penguin', 7]], fact: '펭귄은 바닷물을 마실 수 있습니다. 눈 위 샘이 소금을 걸러 냅니다.' },
+  { id: 'pandas', u: -64, v: 123, ground: '#7a9a4a', label: '자이언트 판다', icon: '🐼', species: [['panda', 2]], fact: '자이언트 판다는 하루 약 14시간 동안 최대 38kg의 대나무를 먹습니다.' },
+  { id: 'gorillas', u: -24, v: 123, ground: '#6a7a4a', label: '고릴라', icon: '🦍', species: [['gorilla', 3]], fact: '고릴라는 우리와 DNA의 약 98%를 공유하고 수화도 배울 수 있습니다.' },
+  { id: 'crocodiles', u: 24, v: 123, ground: '#a89a6a', label: '악어', icon: '🐊', species: [['crocodile', 3]], fact: '악어는 공룡 시대부터 2억 년 넘게 살아남았습니다.' },
+  { id: 'aviary', u: 64, v: 123, ground: '#6f9a4a', label: '열대 조류원', icon: '🦜', species: [['parrot', 10]], fact: '어떤 앵무새는 80년 이상 살고 수백 개의 단어를 배웁니다.' },
+  { id: 'flamingos', u: 64, v: 93, ground: '#9ab27a', label: '플라밍고 호수', icon: '🦩', species: [['flamingo', 7]], fact: '플라밍고가 분홍색인 건 먹는 새우와 조류 때문입니다.' },
 ];
 const EU = 17; // enclosure half-size along the edge
 const EV = 11; // and outward

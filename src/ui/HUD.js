@@ -130,7 +130,7 @@ export class HUD {
 
   toast({ icon = 'ℹ️', title, text = '', kind = 'info', long = false, action = null }) {
     const life = (action ? 15000 : long ? 9000 : 5200) * (this.game.settings?.get('toastTime') || 1);
-    const t = h('div.toast.' + kind, { title: 'Click to dismiss', onclick: () => t.classList.add('out') }, h('div.toast-icon', icon), h('div', h('div.toast-title', title), text ? h('div.toast-text', text) : null, action ? h('button.btn.small.toast-act', { onclick: (e) => { e.stopPropagation(); t.classList.add('out'); action.run(); } }, action.label) : null), h('div.toast-timer', { style: { animationDuration: life + 'ms' } }));
+    const t = h('div.toast.' + kind, { title: '클릭해서 닫기', onclick: () => t.classList.add('out') }, h('div.toast-icon', icon), h('div', h('div.toast-title', title), text ? h('div.toast-text', text) : null, action ? h('button.btn.small.toast-act', { onclick: (e) => { e.stopPropagation(); t.classList.add('out'); action.run(); } }, action.label) : null), h('div.toast-timer', { style: { animationDuration: life + 'ms' } }));
     this.toastEl.prepend(t);
     this.game.audio?.play(kind === 'bad' ? 'error' : kind === 'good' ? 'success' : 'notify');
     while (this.toastEl.children.length > 5) this.toastEl.lastChild.remove();

@@ -246,7 +246,7 @@ export class VehicleManager {
     const game = this.game;
     const car = this.driving;
     if (!car) return;
-    if (!silent && Math.abs(car.speed) > 2.5) return game.events.emit('toast', { icon: '🚗', title: 'Slow down first', text: 'Stop the car before getting out.', kind: 'info' });
+    if (!silent && Math.abs(car.speed) > 2.5) return game.events.emit('toast', { icon: '🚗', title: '먼저 속도를 줄이세요', text: '내리기 전에 차를 세우세요.', kind: 'info' });
     // park at the kerb when on a street, otherwise leave it where it stands
     const g = car.group;
     const spot = this.freeKerbSpot(g.position.x, g.position.z);

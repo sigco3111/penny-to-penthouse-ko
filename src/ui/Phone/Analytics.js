@@ -139,7 +139,7 @@ export const AnalyticsApp = {
     } else {
       const fc = forecast(sim, 12);
       root.append(
-        h('div.card.hero', h('div.muted.small', 'In 12 months (3 game years)'), h('div.big' + (fc.end < 0 ? '.bad' : '.good'), fmtMoney(fc.end)), lineChart(fc.points, { color: '#5ab0ff', zero: true })),
+        h('div.card.hero', h('div.muted.small', '12개월 후 (게임 내 3년)'), h('div.big' + (fc.end < 0 ? '.bad' : '.good'), fmtMoney(fc.end)), lineChart(fc.points, { color: '#5ab0ff', zero: true })),
         section(
           '가정',
           h('div.row.between', h('span.muted', '계속 저축'), h('span' + (fc.net < 0 ? '.bad' : '.good'), `월 ${fmtMoney(fc.net)}`)),

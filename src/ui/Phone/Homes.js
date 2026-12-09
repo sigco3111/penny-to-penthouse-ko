@@ -232,7 +232,7 @@ export const HomesApp = {
     const buy = async (use) => {
       if (!(await confirmBox(game, { title: use === 'live' ? '사서 입주할까요?' : '임대용으로 살까요?', text: `오늘 계좌에서 ${fmtMoney(q.cash)}이(가) 빠져나갑니다. 이후 매달 약 ${fmtMoney(monthly)}.`, yes: '구매' }))) return;
       const r = re.buy(l.id, { downPct: this.down, years: this.years, use });
-      if (r && !r.ok) game.events.emit('toast', { icon: '🏦', title: 'Purchase declined', text: r.reason, kind: 'bad', long: true });
+      if (r && !r.ok) game.events.emit('toast', { icon: '🏦', title: '구매가 거절됐습니다', text: r.reason, kind: 'bad', long: true });
       else {
         this.open = null;
         this.tab = 'own';
@@ -240,22 +240,22 @@ export const HomesApp = {
       refresh();
     };
     root.append(
-      btn('‹ Listings', () => ((this.open = null), refresh()), 'small'),
+      btn('‹ 매물 목록', () => ((this.open = null), refresh()), 'small'),
       h('div.card.hero', h('div.muted.small', `${re.district(l.district).name} · ${l.address}`), h('div.big', `${t.icon} ${t.name}`), h('div.big.good', fmtMoney(l.price)), h('div.small', t.desc)),
       section(
-        'Mortgage calculator',
-        h('div.muted.small', `Down payment: ${Math.round(this.down * 100)}% = ${fmtMoney(q.down)}`),
+        '모기지 계산기',
+        h('div.muted.small', `계약금: ${Math.round(this.down * 100)}% = ${fmtMoney(q.down)}`),
         h('input.slider', { type: 'range', min: 0.1, max: 1, step: 0.05, value: this.down, onchange: (e) => ((this.down = +e.target.value), refresh()) }),
-        h('div.seg', [15, 30].map((y) => h('button.seg-btn' + (this.years === y ? '.active' : ''), { onclick: () => ((this.years = y), refresh()) }, `${y}-year`))),
+        h('div.seg', [15, 30].map((y) => h('button.seg-btn' + (this.years === y ? '.active' : ''), { onclick: () => ((this.years = y), refresh()) }, `${y}년`))),
         h(
           'div.card',
-          kv('Cash needed today', fmtMoney(q.cash), afford ? 'good' : 'bad'),
-          kv('Loan', q.principal > 0 ? `${fmtMoney(q.principal)} at ${(q.apr * 100).toFixed(2)}%` : 'None — paid in cash'),
-          kv('Mortgage payment', `${fmtMoney(q.payment)}/mo`),
-          q.pmi ? kv('Mortgage insurance (under 20% down)', `${fmtMoney(q.pmi)}/mo`, 'bad') : null,
-          kv('Property tax + upkeep', `${fmtMoney(q.tax + q.upkeep)}/mo`),
-          kv('Total monthly cost', `${fmtMoney(monthly)}/mo`),
-          kv('If rented out', `≈ ${fmtMoney(q.rentEstimate)}/mo income`, 'good'),
+          kv('오늘 필요한 현금', fmtMoney(q.cash), afford ? 'good' : 'bad'),
+          kv('대출', q.principal > 0 ? `${fmtMoney(q.principal)} · 연이율 ${(q.apr * 100).toFixed(2)}%` : '없음 — 전액 현금'),
+          kv('모기지 상환', `${fmtMoney(q.payment)}/월`),
+          q.pmi ? kv('모기지 보험 (계약금 20% 미만)', `${fmtMoney(q.pmi)}/월`, 'bad') : null,
+          kv('재산세 + 관리비', `${fmtMoney(q.tax + q.upkeep)}/월`),
+          kv('월 총비용', `${fmtMoney(monthly)}/월`),
+          kv('임대 시', `월 수입 ≈ ${fmtMoney(q.rentEstimate)}`, 'good'),
         ),
         q.approved ? null : h('div.bad.small', q.reason),
         afford ? null : h('div.bad.small', `You have ${fmtMoney(state.money.checking)} in checking — move savings over or keep saving.`),

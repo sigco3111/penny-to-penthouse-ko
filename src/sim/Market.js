@@ -204,7 +204,7 @@ export class Market {
         total += st.portfolio.holdings[sym].qty * this.m.prices[sym] * (a.div / 4);
       }
       if (total >= 0.01) {
-        sim.finance.earn(Math.round(total * 100) / 100, 'investment', 'Dividends & interest');
+        sim.finance.earn(Math.round(total * 100) / 100, 'investment', '배당 & 이자');
         st.portfolio.dividends += total;
         sim.bus.emit('toast', { icon: '💰', title: '배당금 지급', text: `투자에서 ${fmtMoney(total)} 수령.`, kind: 'good' });
       }

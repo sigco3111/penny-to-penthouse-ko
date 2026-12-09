@@ -9,18 +9,18 @@ import { animateRig } from '../characters/Animation.js';
 import { roleAppearance } from '../characters/Customization.js';
 
 const ADS = [
-  ['VOLTIX X1', 'Think ahead.', '📱', ['#2a1a6a', '#5a4fd0']],
-  ['BREWLY COFFEE', 'Wake up the city', '☕', ['#0f3b2a', '#1e7a4a']],
-  ['APEX STINGER', 'Zero to wow in 3.2 s', '🏎️', ['#3a0a0a', '#c53a3a']],
-  ['THE LANTERN KING', 'Now on Broadway', '👑', ['#1a1408', '#c9a227']],
-  ['MOONLIGHT AVENUE', 'The hit musical', '🌙', ['#120a2a', '#7a3fd0']],
-  ['PULSEFIT', 'No excuses. Open 24/7', '🏋️', ['#1a1a1a', '#ff5a3c']],
-  ['THREADLINE', 'The fall collection', '👗', ['#f2efe8', '#c9b9a0'], '#1d1f24'],
+  ['볼틱스 X1', '한 발 앞서 생각하세요.', '📱', ['#2a1a6a', '#5a4fd0']],
+  ['브루리 커피', '도시를 깨우는 커피', '☕', ['#0f3b2a', '#1e7a4a']],
+  ['에이펙스 스팅어', '제로백 3.2초의 감탄', '🏎️', ['#3a0a0a', '#c53a3a']],
+  ['랜턴 킹', '브로드웨이 상영 중', '👑', ['#1a1408', '#c9a227']],
+  ['문라이트 애비뉴', '화제의 뮤지컬', '🌙', ['#120a2a', '#7a3fd0']],
+  ['펄스핏', '핑계는 없다. 24시간', '🏋️', ['#1a1a1a', '#ff5a3c']],
+  ['스레드라인', '가을 컬렉션', '👗', ['#f2efe8', '#c9b9a0'], '#1d1f24'],
   ['MIDNIGHT RUN 3', 'Starlight Cinema · Friday', '🎬', ['#0a0a12', '#b5343c']],
   ['SKYLINE AIR', 'Fly to LA from $199', '✈️', ['#0a3a6a', '#3fa0e0']],
-  ['FRESHCART', 'Groceries in 20 minutes', '🛒', ['#0f4a1a', '#4fd18b']],
-  ['SUMMIT BANK', 'Your money, higher', '🏦', ['#0a1a3a', '#2f5aa3']],
-  ['PIXEL PALACE', 'Game on, all night', '🕹️', ['#1a0a3a', '#ff4fd8']],
+  ['프레시카트', '장보기 20분 배달', '🛒', ['#0f4a1a', '#4fd18b']],
+  ['서밋 은행', '더 높은 곳으로, 당신의 돈', '🏦', ['#0a1a3a', '#2f5aa3']],
+  ['픽셀 팰리스', '밤새 게임 온', '🕹️', ['#1a0a3a', '#ff4fd8']],
 ];
 const TICKER = '  ★ CITY500 CLOSES AT A RECORD HIGH  ★  "THE LANTERN KING" BREAKS BROADWAY BOX OFFICE RECORD  ★  SUBWAY: GOOD SERVICE ON ALL LINES  ★  WEATHER: CLEAR SKIES TONIGHT  ★  NEW YEAR COUNTDOWN TICKETS ON SALE  ★  VOLTIX X1 SELLS OUT IN 4 MINUTES  ';
 

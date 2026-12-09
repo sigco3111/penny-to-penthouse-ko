@@ -371,7 +371,7 @@ export function buildHills(ctx, S) {
   const [ax, az] = toXZ(S, ut + 3.5, 1.5);
   const [ox, oz] = toXZ(S, ut + 3.5, 6);
   const near = ctx.blocks.slice().sort((a, b) => (a.cx - ax) ** 2 + (a.cz - az) ** 2 - ((b.cx - ax) ** 2 + (b.cz - az) ** 2))[0].district;
-  places.push({ id: 'hills', type: 'hills', name: S.name, district: near, icon: '⛰️', color: '#5f7f3f', label: 'Hiking trail', outdoor: true, walk: true, nx: Math.sign(ox - ax), nz: Math.sign(oz - az), doorX: ax, doorZ: az, x: ax, z: az });
+  places.push({ id: 'hills', type: 'hills', name: S.name, district: near, icon: '⛰️', color: '#5f7f3f', label: '하이킹 트레일', outdoor: true, walk: true, nx: Math.sign(ox - ax), nz: Math.sign(oz - az), doorX: ax, doorZ: az, x: ax, z: az });
   S.trailhead = { x: hx, z: hz };
   ctx.hills = S;
 }

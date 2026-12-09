@@ -106,7 +106,7 @@ export class Fireworks {
       const day = Math.floor(this.game.state.time.total / 1440);
       if (this.announcedDay !== day) {
         this.announcedDay = day;
-        this.game.events.emit('toast', { icon: '🎆', title: 'Fireworks tonight!', text: this.city.bridge ? 'Over the harbor by the bridge, 9 to 10 PM. Find a spot by the water.' : 'Above the park in the middle of town, 9 to 10 PM.', kind: 'good' });
+        this.game.events.emit('toast', { icon: '🎆', title: '오늘 밤 불꽃놀이!', text: this.city.bridge ? '다리 옆 항구 위, 밤 9시~10시. 물가에 자리 잡으세요.' : '시내 중심 공원 위, 밤 9시~10시.', kind: 'good' });
       }
       this.nextT -= dt;
       if (this.nextT <= 0) {

@@ -148,7 +148,7 @@ export const SERVICES = {
     body.append(
       h('div.muted', '아무 기구나 써서 운동 스킬을 기르세요. 샤워는 회원과 일일 이용권 소지자 무료.'),
       item('🎟️', '일일 이용권', '오늘 무제한 운동', Math.round(BALANCE.prices.gymDay * pi), () => {
-        if (!game.sim.finance.spend(Math.round(BALANCE.prices.gymDay * pi), 'health', 'Gym day pass')) return;
+        if (!game.sim.finance.spend(Math.round(BALANCE.prices.gymDay * pi), 'health', '헬스장 일일권')) return;
         st.flags.gymPassUntil = day;
         refresh();
       }, { owned: member ? '회원' : st.flags.gymPassUntil >= day ? '오늘 이용 가능' : null }),
@@ -159,7 +159,7 @@ export const SERVICES = {
             refresh();
           }, { label: '해지' })
         : item('💳', '월 회원권', '한 달에 4번부터는 이게 더 저렴', Math.round(BALANCE.prices.gymMonth * pi), () => {
-            if (!game.sim.finance.spend(Math.round(BALANCE.prices.gymMonth * pi), 'health', 'Gym membership (first month)')) return;
+            if (!game.sim.finance.spend(Math.round(BALANCE.prices.gymMonth * pi), 'health', '헬스장 멤버십 (첫 달)')) return;
             st.bills.subscriptions.push({ id: 'gym', label: '헬스장 회원권', amount: Math.round(BALANCE.prices.gymMonth * pi), cat: 'health' });
             st.flags.gymPassUntil = 1e9;
             refresh();
@@ -200,7 +200,7 @@ export const SERVICES = {
     SERVICES._furnCat ||= 'bed';
     body.append(
       discNote(game, place),
-      h('div.muted', 'Bought pieces are delivered to your storage. Place them at home in build mode (press B inside).'),
+      h('div.muted', '구매한 가구는 보관함으로 배송됩니다. 집 안에서 빌드 모드(B)로 배치하세요.'),
       h('div.chips', FURNITURE_CATS.map(([id, label, icon]) => h('button.chip' + (SERVICES._furnCat === id ? '.active' : ''), { onclick: () => ((SERVICES._furnCat = id), refresh()) }, `${icon} ${label}`))),
       FURNITURE.filter((f) => f.cat === SERVICES._furnCat && !f.shop).map((f) =>
         item('📦', `${f.name}${stash[f.id] ? ` (창고에 ${stash[f.id]}개)` : ''}`, furnitureBlurb(f), furniturePrice(game, f, d), () => {
@@ -238,7 +238,7 @@ export const SERVICES = {
         const q = garage.quote(d.id, CAR.minDown);
         const buy = (pay) => {
           const r = garage.buy(d.id, color, pay);
-          if (!r.ok) return game.events.emit('toast', { icon: '🚗', title: 'Could not buy', text: r.reason, kind: 'bad', long: true });
+          if (!r.ok) return game.events.emit('toast', { icon: '🚗', title: '구매할 수 없습니다', text: r.reason, kind: 'bad', long: true });
           game.audio?.play('cash');
           game.closeTop();
         };
