@@ -4,10 +4,10 @@
 export const MIN_PER_DAY = 1440;
 export const DAYS_PER_SEASON = 28;
 export const DAYS_PER_YEAR = 112;
-export const SEASONS = ['Spring', 'Summer', 'Fall', 'Winter'];
+export const SEASONS = ['봄', '여름', '가을', '겨울'];
 export const SEASON_IDS = ['spring', 'summer', 'fall', 'winter'];
-export const DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-export const DOW_LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+export const DOW = ['월', '화', '수', '목', '금', '토', '일'];
+export const DOW_LONG = ['월요일', '화요일', '수요일', '목요일', '금요일', '토요일', '일요일'];
 
 export const dayOf = (total) => Math.floor(total / MIN_PER_DAY); // 0-based absolute day
 export const hourOf = (total) => (total % MIN_PER_DAY) / 60; // 0..24 float
@@ -37,21 +37,21 @@ export function fmtClock(total) {
   const m = Math.floor(total % MIN_PER_DAY);
   const h = Math.floor(m / 60);
   const mm = String(m % 60).padStart(2, '0');
-  return `${((h + 11) % 12) + 1}:${mm} ${h < 12 ? 'AM' : 'PM'}`;
+  return `${h < 12 ? '오전' : '오후'} ${((h + 11) % 12) + 1}:${mm}`;
 }
 
 export function fmtHour(h) {
   const hh = Math.floor(h) % 24;
   const mm = Math.round((h - Math.floor(h)) * 60);
-  return `${((hh + 11) % 12) + 1}${mm ? ':' + String(mm).padStart(2, '0') : ''} ${hh < 12 ? 'AM' : 'PM'}`;
+  return `${hh < 12 ? '오전' : '오후'} ${((hh + 11) % 12) + 1}${mm ? ':' + String(mm).padStart(2, '0') : ''}`;
 }
 
 export function fmtDate(total, long = false) {
   const c = calendar(total);
-  return long ? `${DOW_LONG[c.dow]}, ${c.seasonName} ${c.dayOfSeason}, Year ${c.year}` : `${DOW[c.dow]} · ${c.seasonName} ${c.dayOfSeason} · Y${c.year}`;
+  return long ? `${c.year}년차 ${c.seasonName} ${c.dayOfSeason}일 (${DOW_LONG[c.dow]})` : `${DOW[c.dow]} · ${c.seasonName} ${c.dayOfSeason}일 · ${c.year}년차`;
 }
 
 /** Short date for an absolute day index. */
 export function fmtDay(day) {
-  return fmtDate(day * MIN_PER_DAY).replace(/ · Y\d+$/, '');
+  return fmtDate(day * MIN_PER_DAY).replace(/ · \d+년차$/, '');
 }

@@ -12,12 +12,12 @@ const SNOW = 1100;
 const BOX = 34; // particles live in a box this wide around the camera
 
 export const WEATHER_INFO = {
-  clear: { icon: '☀️', label: 'Clear', overcast: 0, fog: 0, crowd: 1 },
-  cloudy: { icon: '⛅', label: 'Cloudy', overcast: 0.45, fog: 0.05, crowd: 1 },
-  rain: { icon: '🌧️', label: 'Rain', overcast: 0.85, fog: 0.4, crowd: 0.72 },
-  storm: { icon: '⛈️', label: 'Thunderstorm', overcast: 0.97, fog: 0.55, crowd: 0.5 },
-  snow: { icon: '🌨️', label: 'Snow', overcast: 0.7, fog: 0.55, crowd: 0.66 },
-  haze: { icon: '🥵', label: 'Heat haze', overcast: 0.1, fog: 0.35, crowd: 0.85 },
+  clear: { icon: '☀️', label: '맑음', overcast: 0, fog: 0, crowd: 1 },
+  cloudy: { icon: '⛅', label: '흐림', overcast: 0.45, fog: 0.05, crowd: 1 },
+  rain: { icon: '🌧️', label: '비', overcast: 0.85, fog: 0.4, crowd: 0.72 },
+  storm: { icon: '⛈️', label: '뇌우', overcast: 0.97, fog: 0.55, crowd: 0.5 },
+  snow: { icon: '🌨️', label: '눈', overcast: 0.7, fog: 0.55, crowd: 0.66 },
+  haze: { icon: '🥵', label: '폭염', overcast: 0.1, fog: 0.35, crowd: 0.85 },
 };
 
 /** Weather kind for a city at a given time (changes in 6-hour blocks). */
