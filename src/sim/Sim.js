@@ -70,7 +70,7 @@ export class Sim {
     if (day > 0 && day % 112 === 0) {
       st.profile.age++;
       const retire = st.profile.age === BALANCE.life.retireAge;
-      this.bus.emit('toast', { icon: '🎂', title: `Happy birthday — you are ${st.profile.age}!`, text: retire ? 'Retirement age! Read your Life Story (Menu) whenever you are ready to hand over to a New Life.' : 'Another year in the city.', kind: 'good', long: retire });
+      this.bus.emit('toast', { icon: '🎂', title: `생일 축하해요 — ${st.profile.age}세!`, text: retire ? '은퇴 연령입니다! 새 인생에게 바통을 넘길 준비가 되면 인생 이야기(메뉴)를 읽어 보세요.' : '도시에서의 또 한 해.', kind: 'good', long: retire });
     }
     for (const s of this.systems) s.daily?.(this, day);
     this.finance.daily();

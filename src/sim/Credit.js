@@ -4,7 +4,7 @@ import { clamp, fmtMoney } from '../core/utils.js';
 
 const C = BALANCE.credit;
 
-export const creditLabel = (s) => (s >= 800 ? 'Exceptional' : s >= 740 ? 'Very good' : s >= 670 ? 'Good' : s >= 580 ? 'Fair' : 'Poor');
+export const creditLabel = (s) => (s >= 800 ? '최고' : s >= 740 ? '매우 좋음' : s >= 670 ? '좋음' : s >= 580 ? '보통' : '나쁨');
 export const creditColor = (s) => (s >= 740 ? '#4fd18b' : s >= 670 ? '#a8d84f' : s >= 580 ? '#ffb347' : '#ff6b6b');
 
 export function adjustScore(sim, delta) {
@@ -51,7 +51,7 @@ export function openCard(sim) {
   if (!offer) return false;
   creditEvent(sim, 'inquiry');
   st.credit.card = { limit: offer.limit, apr: offer.apr, balance: 0, opened: Math.floor(st.time.total), minDue: 0 };
-  sim.bus.emit('toast', { icon: '💳', title: 'Credit card approved', text: `Limit ${fmtMoney(offer.limit)} at ${(offer.apr * 100).toFixed(1)}% APR. Pay it in full to build credit for free.`, kind: 'good', long: true });
+  sim.bus.emit('toast', { icon: '💳', title: '신용카드 승인', text: `한도 ${fmtMoney(offer.limit)}, 연이율 ${(offer.apr * 100).toFixed(1)}%. 전액 상환하면 무료로 신용을 쌓을 수 있습니다.`, kind: 'good', long: true });
   return true;
 }
 
@@ -64,7 +64,7 @@ export function payCard(sim, amount) {
   st.money.checking -= amount;
   card.balance -= amount;
   card.paidThisMonth = (card.paidThisMonth || 0) + amount;
-  st.money.txs.unshift({ id: st.money.nextTx++, t: Math.floor(st.time.total), amount: 0, cat: 'transfer', label: `Card payment ${fmtMoney(amount)}`, account: 'card' });
+  st.money.txs.unshift({ id: st.money.nextTx++, t: Math.floor(st.time.total), amount: 0, cat: 'transfer', label: `카드 대금 ${fmtMoney(amount)}`, account: 'card' });
   sim.bus.emit('money', {});
   return true;
 }
@@ -83,21 +83,21 @@ export function creditMonthly(sim) {
         creditEvent(sim, 'missed');
         const fee = 29;
         card.balance += fee;
-        sim.finance.record(-fee, 'fees', 'Card late fee', 'card');
-        sim.bus.emit('toast', { icon: '💳', title: 'Card payment missed', text: 'A late fee was added and your credit score dropped.', kind: 'bad' });
+        sim.finance.record(-fee, 'fees', '카드 연체료', 'card');
+        sim.bus.emit('toast', { icon: '💳', title: '카드 대금 미납', text: '연체료가 붙고 신용점수가 떨어졌습니다.', kind: 'bad' });
       }
     }
     if (card.balance > 0) {
       const interest = Math.round(card.balance * (card.apr / 12) * 100) / 100;
       card.balance += interest;
-      sim.finance.record(-interest, 'fees', 'Credit card interest', 'card');
+      sim.finance.record(-interest, 'fees', '신용카드 이자', 'card');
     }
     card.minDue = card.balance > 0 ? Math.max(25, Math.round(card.balance * C.cardMinPayment)) : 0;
     card.paidThisMonth = 0;
     if (util < C.utilizationGood) adjustScore(sim, 3);
     else if (util > C.utilizationBad) adjustScore(sim, -9);
     else if (util > 0.5) adjustScore(sim, -3);
-    if (card.minDue > 0) sim.bus.emit('toast', { icon: '💳', title: 'Card statement', text: `Balance ${fmtMoney(card.balance)} · minimum ${fmtMoney(card.minDue)} due this month.`, kind: 'info' });
+    if (card.minDue > 0) sim.bus.emit('toast', { icon: '💳', title: '카드 명세서', text: `잔액 ${fmtMoney(card.balance)} · 이번 달 최소 납부액 ${fmtMoney(card.minDue)}.`, kind: 'info' });
     // limit grows with good history
     if (c.score >= 700 && c.months % 4 === 0) card.limit = Math.round((card.limit * 1.15) / 100) * 100;
   }

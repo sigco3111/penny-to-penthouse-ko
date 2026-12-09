@@ -31,7 +31,7 @@ export class Goals {
       if (g.done || g.failed || g.cur < g.target) continue;
       st.goals.push({ id: g.def.id, day: sim.day });
       st.flags.moodBoost = Math.min(12, (st.flags.moodBoost || 0) + 3);
-      sim.bus.emit('toast', { icon: '🏆', title: `Life goal achieved: ${g.def.name}!`, text: 'This is what you came to the city for.', kind: 'good', long: true });
+      sim.bus.emit('toast', { icon: '🏆', title: `인생 목표 달성: ${g.def.name}!`, text: '이걸 위해 도시에 온 겁니다.', kind: 'good', long: true });
       sim.bus.emit('goalDone', { id: g.def.id });
     }
   }
@@ -60,7 +60,7 @@ export class Achievements {
       }
       if (!ok) continue;
       st.achievements[a.id] = sim.day;
-      sim.bus.emit('toast', { icon: a.icon, title: `Achievement: ${a.name}`, text: a.desc, kind: 'good', long: true });
+      sim.bus.emit('toast', { icon: a.icon, title: `업적: ${a.name}`, text: a.desc, kind: 'good', long: true });
       sim.bus.emit('achievement', { id: a.id });
       sim.bus.emit('badge', { app: 'goals' });
     }

@@ -9,31 +9,31 @@ import { VEHICLE_BY_ID } from '../data/vehicles.js';
 
 export const CATEGORIES = {
   // income
-  salary: { name: 'Salary', icon: '💼', income: true },
-  tips: { name: 'Tips & bonuses', icon: '💵', income: true },
-  hustle: { name: 'Side hustles', icon: '🛵', income: true },
-  business: { name: 'Business', icon: '🏪', income: true },
-  rent_income: { name: 'Rent collected', icon: '🔑', income: true },
-  investment: { name: 'Investments', icon: '📈', income: true },
-  gift: { name: 'Gifts & windfalls', icon: '🎁', income: true },
-  household: { name: 'Household share', icon: '🏡', income: true },
-  other_in: { name: 'Other income', icon: '➕', income: true },
+  salary: { name: '급여', icon: '💼', income: true },
+  tips: { name: '팁·상여금', icon: '💵', income: true },
+  hustle: { name: '부업', icon: '🛵', income: true },
+  business: { name: '사업', icon: '🏪', income: true },
+  rent_income: { name: '임대 수입', icon: '🔑', income: true },
+  investment: { name: '투자', icon: '📈', income: true },
+  gift: { name: '선물·횡재', icon: '🎁', income: true },
+  household: { name: '생활비 분담', icon: '🏡', income: true },
+  other_in: { name: '기타 수입', icon: '➕', income: true },
   // expenses
-  rent: { name: 'Rent & mortgage', icon: '🏠' },
-  utilities: { name: 'Utilities', icon: '💡' },
-  phone: { name: 'Phone & subscriptions', icon: '📱' },
-  food: { name: 'Food', icon: '🍔' },
-  transit: { name: 'Transit & car', icon: '🚇' },
-  shopping: { name: 'Shopping', icon: '🛍️' },
-  health: { name: 'Health', icon: '🏥' },
-  education: { name: 'Education', icon: '🎓' },
-  insurance: { name: 'Insurance', icon: '🛡️' },
-  loan: { name: 'Loan payments', icon: '🏦' },
-  fun: { name: 'Fun & social', icon: '🎉' },
-  housing: { name: 'Home & property', icon: '🔧' },
-  biz_cost: { name: 'Business costs', icon: '📦' },
-  fees: { name: 'Fees & interest', icon: '⚠️' },
-  other: { name: 'Other', icon: '➖' },
+  rent: { name: '월세·주택담보', icon: '🏠' },
+  utilities: { name: '공과금', icon: '💡' },
+  phone: { name: '휴대폰·구독', icon: '📱' },
+  food: { name: '식비', icon: '🍔' },
+  transit: { name: '교통·차량', icon: '🚇' },
+  shopping: { name: '쇼핑', icon: '🛍️' },
+  health: { name: '의료', icon: '🏥' },
+  education: { name: '교육', icon: '🎓' },
+  insurance: { name: '보험', icon: '🛡️' },
+  loan: { name: '대출 상환', icon: '🏦' },
+  fun: { name: '여가·교제', icon: '🎉' },
+  housing: { name: '주거·부동산', icon: '🔧' },
+  biz_cost: { name: '사업 비용', icon: '📦' },
+  fees: { name: '수수료·이자', icon: '⚠️' },
+  other: { name: '기타', icon: '➖' },
 };
 
 export const isPayday = (day) => day % 14 === 4; // every other Friday
@@ -118,10 +118,10 @@ export class Finance {
     const card = this.sim.state.credit.card;
     if (opts.credit !== false && card && card.limit - card.balance >= amount) {
       card.balance += amount;
-      this.record(-amount, cat, label + ' (card)', 'card');
+      this.record(-amount, cat, label + ' (카드)', 'card');
       return true;
     }
-    if (!opts.silent) this.sim.bus.emit('toast', { icon: '💸', title: 'Not enough money', text: `${label} costs ${fmtMoney(amount)}.`, kind: 'bad' });
+    if (!opts.silent) this.sim.bus.emit('toast', { icon: '💸', title: '돈이 부족합니다', text: `${label}: ${fmtMoney(amount)} 필요.`, kind: 'bad' });
     return false;
   }
 
@@ -138,7 +138,7 @@ export class Finance {
       const need = amount - Math.max(0, m.checking) - m.savings;
       if (!card || card.limit - card.balance < need) return false;
       card.balance += need;
-      this.record(-need, cat, label + ' (card)', 'card');
+      this.record(-need, cat, label + ' (카드)', 'card');
       amount -= need;
       if (amount <= 0) return true;
     }
@@ -146,7 +146,7 @@ export class Finance {
       const pull = amount - Math.max(0, m.checking);
       m.savings -= pull;
       m.checking += pull;
-      this.sim.bus.emit('toast', { icon: '🏦', title: 'Savings tapped', text: `${fmtMoney(pull)} moved from savings to cover ${label}.`, kind: 'warn' });
+      this.sim.bus.emit('toast', { icon: '🏦', title: '저축에서 인출', text: `${label}을(를) 충당하기 위해 저축에서 ${fmtMoney(pull)}을(를) 가져왔습니다.`, kind: 'warn' });
     }
     m.checking -= amount;
     this.record(-amount, cat, label);
@@ -161,8 +161,8 @@ export class Finance {
     this.record(-amount, cat, label);
     if (m.checking < 0) {
       m.checking -= BALANCE.bank.overdraftFee;
-      this.record(-BALANCE.bank.overdraftFee, 'fees', 'Overdraft fee');
-      this.sim.bus.emit('toast', { icon: '⚠️', title: 'Overdrawn', text: `Your account is negative. A ${fmtMoney(BALANCE.bank.overdraftFee)} fee was added.`, kind: 'bad' });
+      this.record(-BALANCE.bank.overdraftFee, 'fees', '초과 인출 수수료');
+      this.sim.bus.emit('toast', { icon: '⚠️', title: '마이너스 통장', text: `계좌가 마이너스입니다. ${fmtMoney(BALANCE.bank.overdraftFee)} 수수료가 붙었습니다.`, kind: 'bad' });
     }
   }
 
@@ -175,7 +175,7 @@ export class Finance {
     const m = this.m;
     amount = Math.round(amount * 100) / 100;
     if (amount < 0 && m.checking < -amount - 0.005) {
-      this.sim.bus.emit('toast', { icon: '💸', title: 'Not enough money', text: `${label} needs ${fmtMoney(-amount)} in checking.`, kind: 'bad' });
+      this.sim.bus.emit('toast', { icon: '💸', title: '돈이 부족합니다', text: `${label}: 입출금 계좌에 ${fmtMoney(-amount)} 필요.`, kind: 'bad' });
       return false;
     }
     m.checking += amount;
@@ -191,7 +191,7 @@ export class Finance {
     if (amount <= 0) return false;
     m[from] -= amount;
     m[to] += amount;
-    m.txs.unshift({ id: m.nextTx++, t: Math.floor(this.sim.state.time.total), amount: 0, cat: 'transfer', label: `Transfer ${fmtMoney(amount)} → ${to}`, account: to });
+    m.txs.unshift({ id: m.nextTx++, t: Math.floor(this.sim.state.time.total), amount: 0, cat: 'transfer', label: `이체 ${fmtMoney(amount)} → ${to === 'savings' ? '저축' : to === 'checking' ? '입출금' : to}`, account: to });
     this.sim.bus.emit('money', {});
     return true;
   }
@@ -234,14 +234,14 @@ export class Finance {
     const ht = HOME_BY_ID[home.type];
     // a roommate covers 45% of the rent; a partner you live with splits rent and utilities
     const pay = this.rentShare();
-    if (!home.owned && home.rent > 0) out.push({ label: `Rent — ${ht.name}${pay < 1 ? ' (your share)' : ''}`, amount: Math.round(home.rent * pay), cat: 'rent', when: 'first', rent: true });
+    if (!home.owned && home.rent > 0) out.push({ label: `월세 — ${ht.name}${pay < 1 ? ' (본인 부담분)' : ''}`, amount: Math.round(home.rent * pay), cat: 'rent', when: 'first', rent: true });
     const shared = this.sim.rel?.livesWith() ? 1 - HOUSEHOLD.share : 1;
-    out.push({ label: `Utilities${shared < 1 ? ' (your share)' : ''}`, amount: Math.round(BALANCE.housing.utilitiesPerRoom * Math.max(1, ht.tier) * pi * (home.type === 'couch' ? 0.4 : 1) * shared), cat: 'utilities', when: 'first' });
-    out.push({ label: 'Phone plan', amount: Math.round(B.phone * pi), cat: 'phone', when: 'mid' });
+    out.push({ label: `공과금${shared < 1 ? ' (본인 부담분)' : ''}`, amount: Math.round(BALANCE.housing.utilitiesPerRoom * Math.max(1, ht.tier) * pi * (home.type === 'couch' ? 0.4 : 1) * shared), cat: 'utilities', when: 'first' });
+    out.push({ label: '휴대폰 요금제', amount: Math.round(B.phone * pi), cat: 'phone', when: 'mid' });
     const insured = st.job && st.job.level >= 2;
-    if (!insured) out.push({ label: 'Health insurance', amount: Math.round(B.healthInsurance * pi), cat: 'insurance', when: 'mid' });
-    if (!home.owned && home.type !== 'couch') out.push({ label: "Renter's insurance", amount: B.rentersInsurance, cat: 'insurance', when: 'mid' });
-    for (const v of st.vehicles) out.push({ label: `Car insurance & fuel — ${VEHICLE_BY_ID[v.model]?.name || 'car'}`, amount: Math.round((VEHICLE_BY_ID[v.model]?.upkeep || 150) * pi), cat: 'transit', when: 'mid' });
+    if (!insured) out.push({ label: '건강보험', amount: Math.round(B.healthInsurance * pi), cat: 'insurance', when: 'mid' });
+    if (!home.owned && home.type !== 'couch') out.push({ label: '임차인 보험', amount: B.rentersInsurance, cat: 'insurance', when: 'mid' });
+    for (const v of st.vehicles) out.push({ label: `차량 보험·유류비 — ${VEHICLE_BY_ID[v.model]?.name || '차'}`, amount: Math.round((VEHICLE_BY_ID[v.model]?.upkeep || 150) * pi), cat: 'transit', when: 'mid' });
     for (const e of st.bills.extras) out.push({ label: e.label, amount: e.amount, cat: e.cat || 'other', when: 'first', extra: e });
     for (const s of st.bills.subscriptions) out.push({ label: s.label, amount: s.amount, cat: s.cat || 'phone', when: 'mid' });
     return out;
@@ -267,15 +267,15 @@ export class Finance {
         if (b.rent) {
           st.bills.missedRent++;
           const fee = Math.round(b.amount * BALANCE.housing.lateFee);
-          st.bills.extras.push({ label: 'Late rent + fee', amount: b.amount + fee, cat: 'rent', once: true });
-          bus.emit('toast', { icon: '🚨', title: 'Rent missed!', text: `You could not pay ${fmtMoney(b.amount)}. It is added to next month with a ${fmtMoney(fee)} late fee, and your credit took a hit.`, kind: 'bad', long: true });
+          st.bills.extras.push({ label: '연체 월세 + 수수료', amount: b.amount + fee, cat: 'rent', once: true });
+          bus.emit('toast', { icon: '🚨', title: '월세 미납!', text: `${fmtMoney(b.amount)}을(를) 내지 못했습니다. ${fmtMoney(fee)} 연체료와 함께 다음 달로 이월되고 신용점수가 떨어졌습니다.`, kind: 'bad', long: true });
           if (st.bills.missedRent >= BALANCE.housing.evictAfterMissed) this.evict();
-        } else bus.emit('toast', { icon: '⚠️', title: `${b.label} missed`, text: 'Not enough money. Your credit score dropped.', kind: 'bad' });
+        } else bus.emit('toast', { icon: '⚠️', title: `${b.label} 미납`, text: '돈이 부족했습니다. 신용점수가 떨어졌습니다.', kind: 'bad' });
       }
     }
     // one-off extras are cleared once charged
     st.bills.extras = st.bills.extras.filter((e) => !(e.once && e.paid));
-    if (total > 0) bus.emit('toast', { icon: '🧾', title: when === 'first' ? 'Rent & bills paid' : 'Monthly bills paid', text: `${fmtMoney(total)} left your account.`, kind: missed ? 'warn' : 'info' });
+    if (total > 0) bus.emit('toast', { icon: '🧾', title: when === 'first' ? '월세·공과금 납부 완료' : '월간 청구서 납부 완료', text: `계좌에서 ${fmtMoney(total)}이(가) 빠져나갔습니다.`, kind: missed ? 'warn' : 'info' });
   }
   evict() {
     const st = this.sim.state;
@@ -284,7 +284,7 @@ export class Finance {
     st.home = { type: 'couch', districtId: d.id, rent: rentFor('couch', city, d), owned: false, propertyId: null, layout: null, furniture: null, styleScore: 0 };
     st.bills.missedRent = 0;
     st.bills.extras = st.bills.extras.filter((e) => !e.once);
-    this.sim.bus.emit('toast', { icon: '📦', title: 'Evicted', text: 'Two missed rents. A friend lets you crash on their couch while you get back on your feet.', kind: 'bad', long: true });
+    this.sim.bus.emit('toast', { icon: '📦', title: '퇴거', text: '월세를 두 번 못 냈습니다. 다시 일어설 때까지 친구 집 소파에서 지냅니다.', kind: 'bad', long: true });
     this.sim.bus.emit('homeChanged', {});
   }
 
@@ -304,7 +304,7 @@ export class Finance {
     if (isBillDay(day + 1)) {
       const due = this.monthlyBills().filter((b) => b.when === 'first').reduce((s, b) => s + b.amount, 0);
       const have = st.money.checking + st.money.savings;
-      this.sim.bus.emit('toast', { icon: '📅', title: 'Rent is due tomorrow', text: `${fmtMoney(due)} will be charged. You have ${fmtMoney(have)}.`, kind: have >= due ? 'info' : 'bad', long: true });
+      this.sim.bus.emit('toast', { icon: '📅', title: '내일이 월세 납부일', text: `${fmtMoney(due)}이(가) 청구됩니다. 현재 보유 ${fmtMoney(have)}.`, kind: have >= due ? 'info' : 'bad', long: true });
     }
   }
 
@@ -314,7 +314,7 @@ export class Finance {
       const interest = Math.round(m.savings * (BALANCE.bank.savingsAPY / 12) * 100) / 100;
       if (interest >= 0.01) {
         m.savings += interest;
-        this.record(interest, 'investment', 'Savings interest', 'savings');
+        this.record(interest, 'investment', '저축 이자', 'savings');
       }
     }
   }

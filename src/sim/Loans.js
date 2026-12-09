@@ -6,10 +6,10 @@ import { creditEvent } from './Credit.js';
 
 const L = BALANCE.loans;
 export const LOAN_META = {
-  student: { icon: '🎓', name: 'Student loan' },
-  auto: { icon: '🚗', name: 'Auto loan' },
-  personal: { icon: '🤝', name: 'Personal loan' },
-  mortgage: { icon: '🏠', name: 'Mortgage' },
+  student: { icon: '🎓', name: '학자금 대출' },
+  auto: { icon: '🚗', name: '자동차 대출' },
+  personal: { icon: '🤝', name: '개인 대출' },
+  mortgage: { icon: '🏠', name: '주택담보대출' },
 };
 
 /** Fixed monthly payment for principal P at annual rate apr over n months. */
@@ -57,9 +57,9 @@ export class Loans {
     if (kind !== 'student') {
       const min = L.minScore[kind] || 0;
       const income = this.monthlyIncome();
-      if (st.credit.score < min) (approved = false), (reason = `Credit score ${st.credit.score} is below the ${min} this loan needs.`);
-      else if (income <= 0) (approved = false), (reason = 'Lenders want to see steady income first.');
-      else if ((this.monthlyDebt() + payment) / income > L.maxDTI) (approved = false), (reason = `The payment (${fmtMoney(payment)}/mo) is too large for your income.`);
+      if (st.credit.score < min) (approved = false), (reason = `신용점수 ${st.credit.score} — 이 대출에 필요한 ${min} 미만입니다.`);
+      else if (income <= 0) (approved = false), (reason = '대출 심사에는 안정적인 소득이 먼저 필요합니다.');
+      else if ((this.monthlyDebt() + payment) / income > L.maxDTI) (approved = false), (reason = `소득 대비 월 상환액(${fmtMoney(payment)}/월)이 너무 큽니다.`);
     }
     return { approved, reason, apr, months, payment };
   }
@@ -74,7 +74,7 @@ export class Loans {
       principal: amount, balance: amount, apr: opts.apr ?? q.apr, payment: Math.round(q.payment * 100) / 100, monthsLeft: q.months, propertyId: opts.propertyId || null, vehicleId: opts.vehicleId || null,
     };
     st.loans.push(loan);
-    if (opts.cash) this.sim.finance.earn(amount, 'other_in', `${loan.label} funds`);
+    if (opts.cash) this.sim.finance.earn(amount, 'other_in', `${loan.label} 입금`);
     if (!opts.existing && kind !== 'student') creditEvent(this.sim, 'inquiry');
     return loan;
   }
@@ -87,7 +87,7 @@ export class Loans {
     amount = Math.min(amount, l.balance, Math.max(0, st.money.checking));
     if (amount <= 0) return 0;
     st.money.checking -= amount;
-    this.sim.finance.record(-amount, 'loan', `${l.label} — extra payment`);
+    this.sim.finance.record(-amount, 'loan', `${l.label} — 추가 상환`);
     l.balance -= amount;
     if (l.balance <= 0.5) this.close(l);
     else l.monthsLeft = Math.max(1, Math.ceil(Math.log(l.payment / (l.payment - (l.balance * l.apr) / 12)) / Math.log(1 + l.apr / 12)) || l.monthsLeft);
@@ -97,7 +97,7 @@ export class Loans {
   close(l) {
     const st = this.sim.state;
     st.loans = st.loans.filter((x) => x !== l);
-    this.sim.bus.emit('toast', { icon: '🎉', title: `${l.label} paid off!`, text: 'One less payment every month.', kind: 'good', long: true });
+    this.sim.bus.emit('toast', { icon: '🎉', title: `${l.label} 완납!`, text: '매달 나갈 돈이 하나 줄었습니다.', kind: 'good', long: true });
     this.sim.bus.emit('loanPaid', { kind: l.kind });
   }
 
@@ -107,7 +107,7 @@ export class Loans {
     for (const l of [...this.list]) {
       const interest = (l.balance * l.apr) / 12;
       const due = Math.min(l.payment, l.balance + interest);
-      if (sim.finance.payBill(due, 'loan', `${l.label} payment`)) {
+      if (sim.finance.payBill(due, 'loan', `${l.label} 상환`)) {
         l.balance = Math.max(0, l.balance + interest - due);
         if (l.kind === 'mortgage' || l.kind === 'student') sim.taxes?.deduct(l.kind, interest);
         l.monthsLeft = Math.max(0, l.monthsLeft - 1);
@@ -118,7 +118,7 @@ export class Loans {
         l.balance += interest + 35;
         l.missed = (l.missed || 0) + 1;
         creditEvent(sim, 'missed');
-        sim.bus.emit('toast', { icon: '🏦', title: `${l.label}: payment missed`, text: `Interest and a late fee were added. Your credit score dropped.`, kind: 'bad', long: true });
+        sim.bus.emit('toast', { icon: '🏦', title: `${l.label}: 상환 연체`, text: `이자와 연체료가 붙었습니다. 신용점수가 떨어졌습니다.`, kind: 'bad', long: true });
         sim.bus.emit('loanMissed', { loan: l });
       }
     }
@@ -132,6 +132,6 @@ export class Loans {
     delete st.flags.pendingDebt;
     if (d.type === 'card') {
       st.credit.card = { limit: Math.max(2000, Math.ceil((d.amount * 1.6) / 500) * 500), apr: BALANCE.credit.cardAPR, balance: d.amount, opened: 0, minDue: Math.max(25, Math.round(d.amount * BALANCE.credit.cardMinPayment)), paidThisMonth: 0 };
-    } else this.take(d.type, d.amount, d.type === 'student' ? 'Student loan' : 'Personal loan', { existing: true });
+    } else this.take(d.type, d.amount, d.type === 'student' ? '학자금 대출' : '개인 대출', { existing: true });
   }
 }

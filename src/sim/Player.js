@@ -39,7 +39,7 @@ export function addSkill(sim, id, xp) {
   st.skills[id] = after;
   if (Math.floor(after + 1e-6) > Math.floor(before + 1e-6)) {
     const s = SKILL_BY_ID[id];
-    sim.bus.emit('toast', { icon: s.icon, title: `${s.name} level ${Math.floor(after + 1e-6)}`, text: 'Skill up! New doors are opening.', kind: 'good' });
+    sim.bus.emit('toast', { icon: s.icon, title: `${s.name} 레벨 ${Math.floor(after + 1e-6)}`, text: '스킬 상승! 새로운 문이 열립니다.', kind: 'good' });
     sim.bus.emit('skillup', { id, level: Math.floor(after + 1e-6) });
   }
   return after - before;

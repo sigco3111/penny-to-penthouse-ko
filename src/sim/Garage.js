@@ -35,13 +35,13 @@ export class Garage {
     if (pay === 'loan') {
       const q = this.quote(id, downPct);
       if (!q.approved) return { ok: false, reason: q.reason };
-      if (st.money.checking < q.down) return { ok: false, reason: `You need ${fmtMoney(q.down)} for the down payment.` };
-      sim.finance.assetTx(-q.down, `Down payment — ${def.name}`);
-      sim.loans.take('auto', price - q.down, `Auto loan — ${def.name}`, { vehicleId: v.id });
-    } else if (!sim.finance.assetTx(-price, def.name)) return { ok: false, reason: 'Not enough money in checking.' };
+      if (st.money.checking < q.down) return { ok: false, reason: `계약금 ${fmtMoney(q.down)}이(가) 필요합니다.` };
+      sim.finance.assetTx(-q.down, `계약금 — ${def.name}`);
+      sim.loans.take('auto', price - q.down, `자동차 대출 — ${def.name}`, { vehicleId: v.id });
+    } else if (!sim.finance.assetTx(-price, def.name)) return { ok: false, reason: '입출금 계좌 잔액이 부족합니다.' };
     st.vehicles.push(v);
     st.activeVehicle = v.id;
-    sim.bus.emit('toast', { icon: def.icon, title: `You bought the ${def.name}`, text: 'It is parked outside. Walk up and press F to drive. Upkeep is billed monthly.', kind: 'good', long: true });
+    sim.bus.emit('toast', { icon: def.icon, title: `${def.name} 구입 완료`, text: '밖에 주차돼 있습니다. 다가가서 F를 눌러 운전하세요. 유지비는 매달 청구됩니다.', kind: 'good', long: true });
     sim.bus.emit('carBought', { id: v.id });
     return { ok: true, vehicle: v };
   }
@@ -65,7 +65,7 @@ export class Garage {
       if (loan.balance <= 0.5) st.loans = st.loans.filter((l) => l !== loan);
       else loan.vehicleId = null;
     }
-    sim.finance.assetTx(got, `Sold ${VEHICLE_BY_ID[v.model].name}`);
+    sim.finance.assetTx(got, `${VEHICLE_BY_ID[v.model].name} 판매`);
     sim.bus.emit('carSold', { id: vid });
     return got;
   }

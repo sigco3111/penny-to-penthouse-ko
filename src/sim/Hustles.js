@@ -6,11 +6,11 @@ import { addSkill, skillLevel } from './Player.js';
 import { moodFactor } from './Needs.js';
 
 export const HUSTLES = {
-  delivery: { name: 'Delivery run', icon: '🛵', minutes: 120, pay: [26, 48], needs: { energy: -15, hunger: -4, fun: -3 }, xp: { fitness: 0.12 }, desc: 'On foot or by bike. No requirements.' },
-  rideshare: { name: 'Rideshare shift', icon: '🚕', minutes: 150, pay: [48, 90], needs: { energy: -11, fun: -4, social: 7 }, xp: { charisma: 0.06 }, vehicle: true, desc: 'Needs your own car.' },
-  freelance: { name: 'Freelance gig', icon: '💻', minutes: 180, needs: { energy: -13, fun: -6 }, computer: true, skillAny: ['coding', 'creativity'], min: 3, desc: 'Needs a computer and Coding or Creativity 3+. Pays more as you improve.' },
-  stream: { name: 'Go live', icon: '🎥', minutes: 120, needs: { fun: 14, energy: -10, social: 6 }, computer: true, xp: { charisma: 0.08, creativity: 0.08 }, desc: 'Needs a computer. Grows your followers; tips grow with your audience.' },
-  tutor: { name: 'Tutoring session', icon: '📚', minutes: 120, needs: { energy: -9, social: 10 }, xp: { charisma: 0.12 }, top: 5, desc: 'Needs any skill at 5+. Teach what you know.' },
+  delivery: { name: '배달 알바', icon: '🛵', minutes: 120, pay: [26, 48], needs: { energy: -15, hunger: -4, fun: -3 }, xp: { fitness: 0.12 }, desc: '도보나 자전거로. 조건 없음.' },
+  rideshare: { name: '차량 공유 운행', icon: '🚕', minutes: 150, pay: [48, 90], needs: { energy: -11, fun: -4, social: 7 }, xp: { charisma: 0.06 }, vehicle: true, desc: '본인 차가 필요합니다.' },
+  freelance: { name: '프리랜스 작업', icon: '💻', minutes: 180, needs: { energy: -13, fun: -6 }, computer: true, skillAny: ['coding', 'creativity'], min: 3, desc: '컴퓨터와 코딩 또는 창의력 3+ 필요. 실력이 오를수록 수입 증가.' },
+  stream: { name: '라이브 방송', icon: '🎥', minutes: 120, needs: { fun: 14, energy: -10, social: 6 }, computer: true, xp: { charisma: 0.08, creativity: 0.08 }, desc: '컴퓨터 필요. 팔로워가 늘고 시청자가 많을수록 팁 증가.' },
+  tutor: { name: '과외 수업', icon: '📚', minutes: 120, needs: { energy: -9, social: 10 }, xp: { charisma: 0.12 }, top: 5, desc: '아무 스킬 5+ 필요. 아는 것을 가르치세요.' },
 };
 
 export class Hustles {
@@ -22,12 +22,12 @@ export class Hustles {
   blocked(id) {
     const st = this.sim.state;
     const h = HUSTLES[id];
-    if (st.hustles.lastDay[id] === this.sim.day) return 'Done for today — come back tomorrow.';
-    if (h.vehicle && !st.vehicles.length) return 'You need a car (visit the dealer).';
-    if (h.computer && !hasComputer(st)) return 'You need a laptop or PC (electronics store).';
-    if (h.skillAny && !h.skillAny.some((s) => skillLevel(st, s) >= h.min)) return `Needs ${h.skillAny.join(' or ')} ${h.min}+.`;
-    if (h.top && Math.max(...Object.values(st.skills)) < h.top) return `Needs any skill at ${h.top}+.`;
-    if (st.needs.energy < 15) return 'You are too tired.';
+    if (st.hustles.lastDay[id] === this.sim.day) return '오늘은 완료 — 내일 다시 오세요.';
+    if (h.vehicle && !st.vehicles.length) return '차가 필요합니다 (딜러 방문).';
+    if (h.computer && !hasComputer(st)) return '노트북이나 PC가 필요합니다 (전자제품 매장).';
+    if (h.skillAny && !h.skillAny.some((s) => skillLevel(st, s) >= h.min)) return `${h.skillAny.map(s=>s==='coding'?'코딩':s==='creativity'?'창의력':s).join(' 또는 ')} ${h.min}+ 필요.`;
+    if (h.top && Math.max(...Object.values(st.skills)) < h.top) return `아무 스킬이나 ${h.top}+ 필요.`;
+    if (st.needs.energy < 15) return '너무 피곤합니다.';
     return null;
   }
 

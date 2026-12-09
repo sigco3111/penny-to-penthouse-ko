@@ -49,12 +49,12 @@ export class Jobs {
     const hasCert = !req.cert || req.cert.some((d) => st.education.certs.includes(d));
     // "either" = a degree OR a certification is enough
     if (req.either && req.degree && req.cert) {
-      if (!(req.degree.some((d) => st.education.degrees.includes(d)) || req.cert.some((d) => st.education.certs.includes(d)))) missing.push('a degree or licence (see Learn)');
+      if (!(req.degree.some((d) => st.education.degrees.includes(d)) || req.cert.some((d) => st.education.certs.includes(d)))) missing.push('학위 또는 자격증 필요 (배우기 참조)');
     } else {
-      if (!hasDeg) missing.push('a relevant degree (see Learn)');
-      if (!hasCert) missing.push('a certification (see Learn)');
+      if (!hasDeg) missing.push('관련 학위 필요 (배우기 참조)');
+      if (!hasCert) missing.push('자격증 필요 (배우기 참조)');
     }
-    if (req.popularity && st.social.popularity < req.popularity) missing.push(`Popularity ${req.popularity}`);
+    if (req.popularity && st.social.popularity < req.popularity) missing.push(`인기도 ${req.popularity}`);
     return { ok: missing.length === 0, missing };
   }
 
@@ -138,7 +138,7 @@ export class Jobs {
     if (st.flags.referrals) delete st.flags.referrals[careerId];
     st.flags.careerNews = true;
     const def = this.levelDef();
-    this.sim.bus.emit('toast', { icon: '🎉', title: `Hired: ${def.title}`, text: `${fmtMoney(this.annualSalary())}/yr · weekdays ${fmtHour(def.hours[0])}–${fmtHour(def.hours[1])}. Do not be late!`, kind: 'good', long: true });
+    this.sim.bus.emit('toast', { icon: '🎉', title: `합격: ${def.title}`, text: `연봉 ${fmtMoney(this.annualSalary())} · 평일 ${fmtHour(def.hours[0])}–${fmtHour(def.hours[1])}. 지각은 금물!`, kind: 'good', long: true });
     this.sim.bus.emit('hired', { career: careerId, level });
   }
 
@@ -152,7 +152,7 @@ export class Jobs {
     st.jobLog.history.push({ career: j.career, level: j.level, start: j.startLevel ?? j.level, from: j.hiredDay, to: this.sim.day, reason });
     if (reason === 'quit') st.jobLog.lastQuitDay = this.sim.day;
     st.job = null;
-    if (!silent) this.sim.bus.emit('toast', reason === 'fired' ? { icon: '📦', title: 'You were let go', text: `Your time as ${title} is over. Check the Jobs app for a fresh start.`, kind: 'bad', long: true } : { icon: '👋', title: `You quit as ${title}`, text: 'Final paycheck sent.', kind: 'info' });
+    if (!silent) this.sim.bus.emit('toast', reason === 'fired' ? { icon: '📦', title: '해고됐습니다', text: `${title}(으)로의 시간이 끝났습니다. 구직 앱에서 새 출발을 찾아보세요.`, kind: 'bad', long: true } : { icon: '👋', title: `${title}에서 퇴사했습니다`, text: '마지막 급여가 입금됐습니다.', kind: 'info' });
     this.sim.bus.emit('jobLost', { reason });
   }
 
@@ -184,12 +184,12 @@ export class Jobs {
     if (i.status === 'none') return '';
     const range = `${fmtHour(i.start)}–${fmtHour(i.end)}`;
     switch (i.status) {
-      case 'off': return `Weekend — next shift Monday ${fmtHour(i.start)}`;
-      case 'done': return 'Shift done for today';
-      case 'early': return `Shift today ${range}`;
-      case 'ready': return `Shift starting now (${range})`;
-      case 'late': return `You are late! Shift ${range}`;
-      default: return 'You missed today’s shift';
+      case 'off': return `주말 — 다음 근무는 월요일 ${fmtHour(i.start)}`;
+      case 'done': return '오늘 근무 완료';
+      case 'early': return `오늘 근무 ${range}`;
+      case 'ready': return `지금 근무 시작 (${range})`;
+      case 'late': return `지각입니다! 근무 ${range}`;
+      default: return '오늘 근무를 빠졌습니다';
     }
   }
 
@@ -217,7 +217,7 @@ export class Jobs {
     const early = stay < left - 0.05;
     sim.advance(stay * 60, { rates: { energy: -J.energyPerHour, fun: -J.funPerHour, hunger: J.lunchPerHour, social: J.socialPerHour } });
     const hours = Math.max(0, Math.min(info.end - from, stay - Math.max(0, from - info.now)));
-    if (early) sim.bus.emit('toast', { icon: '🥱', title: 'Sent home early', text: `You were running on empty, so your manager sent you home after ${hours.toFixed(1)} hours. Get some sleep.`, kind: 'bad', long: true });
+    if (early) sim.bus.emit('toast', { icon: '🥱', title: '조퇴 처리', text: `기운이 없어서 관리자가 ${hours.toFixed(1)}시간 만에 집에 보냈습니다. 잠을 자세요.`, kind: 'bad', long: true });
 
     const gross = (this.annualSalary() / J.paychecksPerYear / J.shiftsPerPeriod) * (hours / full);
     j.accrued += gross;
@@ -236,7 +236,7 @@ export class Jobs {
       tips = lerp(def.tips[0], def.tips[1], sim.rng()) * (0.7 + 0.06 * skillLevel(st, 'charisma')) * mf * (sim.city.priceIndex || 1) * (hours / full);
       if (score != null) tips *= 1 + J.miniGameTipBonus * score;
       tips = Math.round(tips);
-      sim.finance.earn(tips, 'tips', 'Tips');
+      sim.finance.earn(tips, 'tips', '팁');
     }
     addSkill(sim, c.skill, 0.13 * (score != null ? 1 + 0.6 * score : 1));
     addSkill(sim, 'charisma', 0.025);
@@ -271,7 +271,7 @@ export class Jobs {
       const wait = next ? this.tenureLeft() : 0;
       if (wait > 0) {
         check.ok = false;
-        check.missing.push(`${wait} more days as ${c.levels[j.level].title}`);
+        check.missing.push(`${c.levels[j.level].title}(으)로 ${wait}일 더 근무`);
       }
       if (next && check.ok) {
         j.level++;
@@ -285,15 +285,15 @@ export class Jobs {
         if (log.length > 20) log.shift();
         st.flags.careerNews = true;
         const bonusPay = Math.round(this.annualSalary() * 0.02);
-        sim.finance.earn(bonusPay, 'tips', 'Promotion bonus');
-        sim.bus.emit('toast', { icon: '🚀', title: `Promoted to ${next.title}!`, text: `New salary ${fmtMoney(this.annualSalary())}/yr plus a ${fmtMoney(bonusPay)} bonus.`, kind: 'good', long: true });
+        sim.finance.earn(bonusPay, 'tips', '승진 보너스');
+        sim.bus.emit('toast', { icon: '🚀', title: `${next.title}(으)로 승진!`, text: `새 연봉 ${fmtMoney(this.annualSalary())}에 보너스 ${fmtMoney(bonusPay)}.`, kind: 'good', long: true });
         sim.bus.emit('promoted', { career: c.id, level: j.level, exec: !!next.exec, ceo: !!next.ceo });
         return { promoted: next.title };
       }
       j.raise = Math.min(J.maxRaise, j.raise * (1 + J.raiseOnReview));
       j.perf = 55;
-      const why = next ? `Promotion to ${next.title} needs ${check.missing.join(', ')}.` : 'You are at the top of this ladder.';
-      sim.bus.emit('toast', { icon: '💰', title: `Raise: now ${fmtMoney(this.annualSalary())}/yr`, text: `Great review. ${why}`, kind: 'good', long: true });
+      const why = next ? `${next.title}(으)로의 승진에는 ${check.missing.join(', ')} 필요.` : '이 사다리의 꼭대기에 도달했습니다.';
+      sim.bus.emit('toast', { icon: '💰', title: `연봉 인상: ${fmtMoney(this.annualSalary())}/yr`, text: `좋은 평가를 받았습니다. ${why}`, kind: 'good', long: true });
       return { raise: true, blocked: next ? check.missing : null };
     }
     if (j.perf <= J.fireBelow) {
@@ -302,7 +302,7 @@ export class Jobs {
     }
     if (j.perf <= J.warnBelow && !j.warned) {
       j.warned = true;
-      sim.bus.emit('toast', { icon: '⚠️', title: 'Performance warning', text: 'Your manager is unhappy. Show up on time and do good work or you will be fired.', kind: 'bad', long: true });
+      sim.bus.emit('toast', { icon: '⚠️', title: '성과 경고', text: '관리자가 불만입니다. 제시간에 출근해 잘하지 않으면 해고됩니다.', kind: 'bad', long: true });
     }
     return {};
   }
@@ -327,8 +327,8 @@ export class Jobs {
     st.stats.taxesPaid += tax;
     sim.taxes?.income('salary', gross, tax);
     st.stats.paychecks = (st.stats.paychecks || 0) + 1;
-    sim.finance.earn(net, 'salary', `${final ? 'Final paycheck' : 'Paycheck'} — ${this.title()}`);
-    sim.bus.emit('toast', { icon: '💸', title: final ? 'Final paycheck' : 'Payday!', text: `${fmtMoney(net)} deposited (${fmtMoney(gross)} gross − ${fmtMoney(tax)} tax).`, kind: 'good', long: true });
+    sim.finance.earn(net, 'salary', `${final ? '마지막 급여' : '급여'} — ${this.title()}`);
+    sim.bus.emit('toast', { icon: '💸', title: final ? '마지막 급여' : '월급날!', text: `${fmtMoney(net)} 입금 (세전 ${fmtMoney(gross)} − 세금 ${fmtMoney(tax)}).`, kind: 'good', long: true });
     sim.bus.emit('payday', { net, gross, tax });
     return net;
   }
@@ -342,7 +342,7 @@ export class Jobs {
       const wasWorkday = y % 7 < 5;
       if (wasWorkday && j.hiredDay < y && j.lastShiftDay !== y) {
         j.perf -= J.missPerfPenalty;
-        sim.bus.emit('toast', { icon: '⏰', title: 'Missed shift', text: 'You did not show up for work yesterday. Your performance took a hit.', kind: 'bad' });
+        sim.bus.emit('toast', { icon: '⏰', title: '무단결근', text: '어제 출근하지 않았습니다. 성과가 깎였습니다.', kind: 'bad' });
         this.review();
       }
     }

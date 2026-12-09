@@ -48,6 +48,6 @@ export class Trips {
       sim.rel.add(t.host, 1.5);
       return;
     }
-    sim.finance.charge(hotelRate(t.cityId), 'housing', `Hotel night · ${hotelName(t.cityId)}`);
+    sim.finance.charge(hotelRate(t.cityId), 'housing', `호텔 숙박 · ${hotelName(t.cityId)}`);
   }
 }
