@@ -11,116 +11,116 @@ const F = (id, name, icon, price, needs, line) => ({ id, name, icon, price, need
 
 export const CART_KINDS = {
   halal: {
-    name: 'Halal cart', sign: 'HALAL FOOD', icon: '🥙', body: '#f4f1ea', band: '#c53a3a', umb: ['#e8c23a', '#c53a3a'], steam: true,
+    name: '할랄 카트', sign: '할랄 푸드', icon: '🥙', body: '#f4f1ea', band: '#c53a3a', umb: ['#e8c23a', '#c53a3a'], steam: true,
     menu: [
-      F('overrice', 'Chicken over rice', '🍛', 9, { hunger: 55, fun: 4 }, 'White sauce, hot sauce, extra napkins.'),
-      F('gyro', 'Lamb gyro', '🥙', 8, { hunger: 46, fun: 3 }, 'Wrapped tight and dripping.'),
-      F('falafel', 'Falafel wrap', '🧆', 7, { hunger: 40 }, 'Crunchy, herby, still hot.'),
-      F('soda', 'Can of soda', '🥤', 2, { energy: 4, fun: 3 }, 'Ice cold from the cooler.'),
+      F('overrice', '치킨 오버 라이스', '🍛', 9, { hunger: 55, fun: 4 }, '화이트 소스, 핫 소스, 냅킨 듬뿍.'),
+      F('gyro', '양고기 기로스', '🥙', 8, { hunger: 46, fun: 3 }, '꽉 말아서 육즙이 흐릅니다.'),
+      F('falafel', '팔라펠 랩', '🧆', 7, { hunger: 40 }, '바삭하고 허브 향 가득, 아직 뜨겁습니다.'),
+      F('soda', '캔 소다', '🥤', 2, { energy: 4, fun: 3 }, '쿨러에서 막 꺼낸 차가움.'),
     ],
   },
   hotdog: {
-    name: 'Hot dog cart', sign: 'HOT DOGS', icon: '🌭', body: '#f4f1ea', band: '#2f6db5', umb: ['#2f6db5', '#f2c230'], steam: true,
+    name: '핫도그 카트', sign: '핫도그', icon: '🌭', body: '#f4f1ea', band: '#2f6db5', umb: ['#2f6db5', '#f2c230'], steam: true,
     menu: [
-      F('hotdog', 'Hot dog', '🌭', 4, { hunger: 32, fun: 3 }, 'Mustard, onions, perfect.'),
-      F('chilidog', 'Chili cheese dog', '🌭', 5.5, { hunger: 40, fun: 5 }, 'Messy. Worth it.'),
-      F('knish', 'Potato knish', '🥟', 3.5, { hunger: 26 }, 'Hot, dense, very filling.'),
-      F('soda', 'Can of soda', '🥤', 2, { energy: 4, fun: 3 }, 'Ice cold from the cooler.'),
+      F('hotdog', '핫도그', '🌭', 4, { hunger: 32, fun: 3 }, '머스터드, 양파, 완벽합니다.'),
+      F('chilidog', '칠리 치즈 도그', '🌭', 5.5, { hunger: 40, fun: 5 }, '엉망이 됩니다. 그래도 값어치 있어요.'),
+      F('knish', '감자 크니시', '🥟', 3.5, { hunger: 26 }, '뜨겁고 묵직하고 든든합니다.'),
+      F('soda', '캔 소다', '🥤', 2, { energy: 4, fun: 3 }, '쿨러에서 막 꺼낸 차가움.'),
     ],
   },
   pretzel: {
-    name: 'Pretzel & nut cart', sign: 'PRETZELS · NUTS', icon: '🥨', body: '#e9e4d8', band: '#3f6e4a', umb: ['#3f6e4a', '#f4f1ea'], steam: false,
+    name: '프레첼 & 견과 카트', sign: '프레첼 · 견과', icon: '🥨', body: '#e9e4d8', band: '#3f6e4a', umb: ['#3f6e4a', '#f4f1ea'], steam: false,
     menu: [
-      F('pretzel', 'Soft pretzel', '🥨', 3.5, { hunger: 22 }, 'Warm, salty, gone in a minute.'),
-      F('nuts', 'Honey-roasted nuts', '🥜', 4, { hunger: 12, fun: 5 }, 'The smell carries half a block.'),
-      F('cocoa', 'Hot chocolate', '☕', 3.5, { fun: 7, energy: 4 }, 'Warms your hands too.'),
+      F('pretzel', '소프트 프레첼', '🥨', 3.5, { hunger: 22 }, '따뜻하고 짭짤, 1분이면 순삭.'),
+      F('nuts', '허니 로스트 견과', '🥜', 4, { hunger: 12, fun: 5 }, '냄새가 반 블록을 갑니다.'),
+      F('cocoa', '핫 초콜릿', '☕', 3.5, { fun: 7, energy: 4 }, '손까지 따뜻해집니다.'),
     ],
   },
   icecream: {
-    name: 'Ice cream cart', sign: 'ICE CREAM', icon: '🍦', body: '#fbf4f6', band: '#e86ab0', umb: ['#e86ab0', '#f4f1ea'], steam: false,
+    name: '아이스크림 카트', sign: '아이스크림', icon: '🍦', body: '#fbf4f6', band: '#e86ab0', umb: ['#e86ab0', '#f4f1ea'], steam: false,
     menu: [
-      F('icecream', 'Ice cream cone', '🍦', 4.5, { hunger: 10, fun: 14 }, 'It melts faster than you can eat it.'),
-      F('snowcone', 'Rainbow snow cone', '🍧', 3.5, { fun: 12, energy: 3 }, 'Your tongue turns blue.'),
-      F('sundae', 'Sundae cup', '🍨', 5.5, { hunger: 14, fun: 16 }, 'Sprinkles, sauce, a cherry on top.'),
-      F('lemonade', 'Fresh lemonade', '🍋', 3, { fun: 6, energy: 5 }, 'Cold and tart. Exactly right.'),
+      F('icecream', '아이스크림 콘', '🍦', 4.5, { hunger: 10, fun: 14 }, '먹는 속도보다 빨리 녹습니다.'),
+      F('snowcone', '무지개 빙수', '🍧', 3.5, { fun: 12, energy: 3 }, '혀가 파랗게 물듭니다.'),
+      F('sundae', '선데 컵', '🍨', 5.5, { hunger: 14, fun: 16 }, '스프링클, 소스, 위에 체리까지.'),
+      F('lemonade', '생 레모네이드', '🍋', 3, { fun: 6, energy: 5 }, '차갑고 새콤. 딱 좋습니다.'),
     ],
   },
   coffee: {
-    name: 'Coffee & bagel cart', sign: 'COFFEE · BAGELS', icon: '☕', body: '#f0ece4', band: '#7a4a2a', umb: ['#7a4a2a', '#e8d6b8'], steam: true,
+    name: '커피 & 베이글 카트', sign: '커피 · 베이글', icon: '☕', body: '#f0ece4', band: '#7a4a2a', umb: ['#7a4a2a', '#e8d6b8'], steam: true,
     menu: [
-      F('cartcoffee', 'Coffee, light & sweet', '☕', 2.5, { energy: 18 }, 'Blue paper cup, scalding hot.'),
-      F('bagel', 'Bagel with cream cheese', '🥯', 3.5, { hunger: 26 }, 'Toasted, schmeared, wrapped in foil.'),
-      F('roll', 'Buttered roll', '🍞', 2.5, { hunger: 18 }, 'Simple. Classic.'),
-      F('donut', 'Glazed donut', '🍩', 2, { hunger: 12, fun: 8 }, 'Sticky fingers for an hour.'),
+      F('cartcoffee', '연하고 달콤한 커피', '☕', 2.5, { energy: 18 }, '파란 종이컵, 뜨끈뜨끈.'),
+      F('bagel', '크림치즈 베이글', '🥯', 3.5, { hunger: 26 }, '토스트하고 발라서 호일에 쌌습니다.'),
+      F('roll', '버터 롤빵', '🍞', 2.5, { hunger: 18 }, '단순하고 클래식.'),
+      F('donut', '글레이즈 도넛', '🍩', 2, { hunger: 12, fun: 8 }, '한 시간은 손가락이 끈적입니다.'),
     ],
   },
   fruit: {
-    name: 'Fruit stand', sign: 'FRESH FRUIT', icon: '🍓', body: '#f4f1ea', band: '#2f8f4a', umb: ['#2f8f4a', '#f2b33d'], steam: false,
+    name: '과일 가판대', sign: '신선 과일', icon: '🍓', body: '#f4f1ea', band: '#2f8f4a', umb: ['#2f8f4a', '#f2b33d'], steam: false,
     menu: [
-      F('fruitcup', 'Fruit cup', '🍓', 4, { hunger: 14, health: 3 }, 'Melon, pineapple, strawberries.'),
-      F('mango', 'Mango on a stick', '🥭', 5, { hunger: 16, fun: 6 }, 'With chili and lime.'),
-      F('banana', 'Two bananas', '🍌', 1, { hunger: 12 }, 'A dollar. Unbeatable.'),
-      F('coconut', 'Coconut water', '🥥', 4, { energy: 6, fun: 4 }, 'Straw straight into the shell.'),
+      F('fruitcup', '과일 컵', '🍓', 4, { hunger: 14, health: 3 }, '멜론, 파인애플, 딸기.'),
+      F('mango', '꼬치 망고', '🥭', 5, { hunger: 16, fun: 6 }, '칠리와 라임을 곁들여.'),
+      F('banana', '바나나 두 개', '🍌', 1, { hunger: 12 }, '1달러. 가성비 최고.'),
+      F('coconut', '코코넛 워터', '🥥', 4, { energy: 6, fun: 4 }, '껍질에 빨대 바로 꽂아 줍니다.'),
     ],
   },
   churro: {
-    name: 'Churro & elote cart', sign: 'CHURROS · ELOTE', icon: '🌽', body: '#f7efe0', band: '#e07b39', umb: ['#e07b39', '#2f8f8f'], steam: true,
+    name: '츄러스 & 엘로테 카트', sign: '츄러스 · 엘로테', icon: '🌽', body: '#f7efe0', band: '#e07b39', umb: ['#e07b39', '#2f8f8f'], steam: true,
     menu: [
-      F('churros', 'Churros', '🥖', 4, { hunger: 14, fun: 10 }, 'Cinnamon sugar everywhere.'),
-      F('elote', 'Elote', '🌽', 4.5, { hunger: 24, fun: 6 }, 'Mayo, cotija, chili, lime.'),
-      F('aguafresca', 'Agua fresca', '🍹', 3.5, { fun: 6, energy: 6 }, 'Watermelon, over ice.'),
+      F('churros', '츄러스', '🥖', 4, { hunger: 14, fun: 10 }, '사방에 시나몬 슈가.'),
+      F('elote', '엘로테', '🌽', 4.5, { hunger: 24, fun: 6 }, '마요, 코티하, 칠리, 라임.'),
+      F('aguafresca', '아구아 프레스카', '🍹', 3.5, { fun: 6, energy: 6 }, '수박, 얼음 위에.'),
     ],
   },
   dumpling: {
-    name: 'Dumpling cart', sign: 'DUMPLINGS', icon: '🥟', body: '#f4f1ea', band: '#b5343c', umb: ['#b5343c', '#e9c04c'], steam: true,
+    name: '만두 카트', sign: '만두', icon: '🥟', body: '#f4f1ea', band: '#b5343c', umb: ['#b5343c', '#e9c04c'], steam: true,
     menu: [
-      F('dumplings', 'Pork dumplings (6)', '🥟', 5, { hunger: 32, fun: 4 }, 'Pan-fried, with chili oil.'),
-      F('scallion', 'Scallion pancake', '🫓', 4, { hunger: 24 }, 'Flaky and greasy in the best way.'),
-      F('bubbletea', 'Bubble tea', '🧋', 5.5, { fun: 10, energy: 5 }, 'Extra pearls.'),
+      F('dumplings', '돼지고기 만두 (6개)', '🥟', 5, { hunger: 32, fun: 4 }, '부쳐서 고추기름과 함께.'),
+      F('scallion', '파전', '🫓', 4, { hunger: 24 }, '바삭하고 기름진 게 최고의 맛.'),
+      F('bubbletea', '버블티', '🧋', 5.5, { fun: 10, energy: 5 }, '펄 추가.'),
     ],
   },
 };
 // the station newsstand sells from the same kind of menu (not a street cart)
 CART_KINDS.newsstand = {
-  name: 'Newsstand', sign: 'NEWS', icon: '📰', body: '#3f5a3a', band: '#2b3a28', umb: ['#3f5a3a', '#f4f1ea'], steam: false,
+  name: '신문 가판대', sign: '신문', icon: '📰', body: '#3f5a3a', band: '#2b3a28', umb: ['#3f5a3a', '#f4f1ea'], steam: false,
   menu: [
-    F('water', 'Bottle of water', '💧', 2, { energy: 4 }, 'Cold, from the fridge by the register.'),
-    F('candy', 'Candy bar', '🍫', 2, { hunger: 10, fun: 4 }, 'Gone before the train comes.'),
-    F('paper', 'Newspaper', '📰', 1.5, { fun: 7 }, 'Something to read on the ride.'),
-    F('gum', 'Pack of gum', '🍬', 1, { fun: 2 }, 'Minty.'),
+    F('water', '생수', '💧', 2, { energy: 4 }, '계산대 옆 냉장고에서 막 꺼낸 차가운 물.'),
+    F('candy', '초콜릿 바', '🍫', 2, { hunger: 10, fun: 4 }, '기차 오기 전에 다 먹게 됩니다.'),
+    F('paper', '신문', '📰', 1.5, { fun: 7 }, '타고 가며 읽을 거리.'),
+    F('gum', '껌 한 통', '🍬', 1, { fun: 2 }, '민트 향.'),
   ],
 };
 // food trucks parked at the kerb (not street carts)
 const TRUCKS = {
-  taco_truck: { name: 'Taco truck', sign: 'TACOS EL SOL', icon: '🌮', body: '#f2c230', band: '#c53a3a', umb: ['#c53a3a', '#3fbf7a'], menu: [
-    F('tacos3', 'Three tacos al pastor', '🌮', 9, { hunger: 42, fun: 6 }, 'Pineapple, cilantro, a squeeze of lime.'),
-    F('burrito', 'Loaded burrito', '🌯', 11, { hunger: 58, fun: 4 }, 'Heavy enough to count as a workout.'),
-    F('horchata', 'Horchata', '🥛', 4, { fun: 5, energy: 4 }, 'Cinnamon and ice.'),
+  taco_truck: { name: '타코 트럭', sign: 'TACOS EL SOL', icon: '🌮', body: '#f2c230', band: '#c53a3a', umb: ['#c53a3a', '#3fbf7a'], menu: [
+    F('tacos3', '알 파스토르 타코 3개', '🌮', 9, { hunger: 42, fun: 6 }, '파인애플, 고수, 라임 한 번 짜서.'),
+    F('burrito', '든든 부리토', '🌯', 11, { hunger: 58, fun: 4 }, '운동으로 쳐도 될 무게.'),
+    F('horchata', '오르차타', '🥛', 4, { fun: 5, energy: 4 }, '시나몬과 얼음.'),
   ] },
-  burger_truck: { name: 'Burger truck', sign: 'SMASH BROS BURGERS', icon: '🍔', body: '#1d1f24', band: '#e9c04c', umb: ['#e9c04c', '#1d1f24'], menu: [
-    F('smash', 'Double smash burger', '🍔', 12, { hunger: 55, fun: 7 }, 'Crispy edges, melty cheese, secret sauce.'),
-    F('fries', 'Loaded fries', '🍟', 7, { hunger: 30, fun: 5 }, 'Cheese, bacon bits, a lot of napkins.'),
-    F('shake', 'Milkshake', '🥤', 6, { fun: 10, hunger: 10 }, 'So thick the straw stands up.'),
+  burger_truck: { name: '버거 트럭', sign: 'SMASH BROS BURGERS', icon: '🍔', body: '#1d1f24', band: '#e9c04c', umb: ['#e9c04c', '#1d1f24'], menu: [
+    F('smash', '더블 스매시 버거', '🍔', 12, { hunger: 55, fun: 7 }, '바삭한 가장자리, 녹은 치즈, 비밀 소스.'),
+    F('fries', '로디드 프라이', '🍟', 7, { hunger: 30, fun: 5 }, '치즈, 베이컨 비트, 냅킨 잔뜩.'),
+    F('shake', '밀크셰이크', '🥤', 6, { fun: 10, hunger: 10 }, '빨대가 서 있을 만큼 걸쭉.'),
   ] },
-  kbbq_truck: { name: 'Korean BBQ truck', sign: 'SEOUL ON WHEELS', icon: '🥢', body: '#f4f1ea', band: '#2f6db5', umb: ['#2f6db5', '#c53a3a'], menu: [
-    F('bulgogi', 'Bulgogi rice bowl', '🍚', 12, { hunger: 52, fun: 5 }, 'Sweet, smoky, a fried egg on top.'),
-    F('kfc', 'Korean fried chicken', '🍗', 11, { hunger: 44, fun: 8 }, 'Double fried, gochujang glaze.'),
-    F('tteok', 'Spicy rice cakes', '🌶️', 8, { hunger: 30, fun: 6 }, 'Chewy and fiery.'),
+  kbbq_truck: { name: '한식 BBQ 트럭', sign: 'SEOUL ON WHEELS', icon: '🥢', body: '#f4f1ea', band: '#2f6db5', umb: ['#2f6db5', '#c53a3a'], menu: [
+    F('bulgogi', '불고기 덮밥', '🍚', 12, { hunger: 52, fun: 5 }, '달콤하고 훈연 향, 위에 계란 프라이.'),
+    F('kfc', '한국식 프라이드 치킨', '🍗', 11, { hunger: 44, fun: 8 }, '두 번 튀겨 고추장 글레이즈.'),
+    F('tteok', '매운 떡볶이', '🌶️', 8, { hunger: 30, fun: 6 }, '쫄깃하고 화끈.'),
   ] },
-  crepe_truck: { name: 'Crêpe truck', sign: 'LA PETITE CRÊPE', icon: '🥞', body: '#e8c6d8', band: '#7a3f6a', umb: ['#7a3f6a', '#f4f1ea'], menu: [
-    F('nutella', 'Chocolate-hazelnut crêpe', '🥞', 8, { hunger: 22, fun: 12 }, 'Folded in a paper cone. Messy, perfect.'),
-    F('savory', 'Ham and cheese galette', '🧀', 10, { hunger: 38 }, 'Buckwheat, crispy at the edges.'),
-    F('latte', 'Café au lait', '☕', 4, { energy: 14 }, 'In a bowl-sized cup.'),
+  crepe_truck: { name: '크레페 트럭', sign: 'LA PETITE CRÊPE', icon: '🥞', body: '#e8c6d8', band: '#7a3f6a', umb: ['#7a3f6a', '#f4f1ea'], menu: [
+    F('nutella', '초콜릿-헤이즐넛 크레페', '🥞', 8, { hunger: 22, fun: 12 }, '종이 콘에 접어 줍니다. 엉망, 완벽.'),
+    F('savory', '햄 치즈 갈레트', '🧀', 10, { hunger: 38 }, '메밀, 가장자리는 바삭.'),
+    F('latte', '카페 오 레', '☕', 4, { energy: 14 }, '그릇만 한 컵에.'),
   ] },
-  lobster_truck: { name: 'Lobster roll truck', sign: 'HARBOR LOBSTER CO.', icon: '🦞', body: '#c53a3a', band: '#f4f1ea', umb: ['#f4f1ea', '#2f6db5'], menu: [
-    F('lobroll', 'Lobster roll', '🦞', 24, { hunger: 40, fun: 14 }, 'Buttered, toasted, piled high. Worth every cent.'),
-    F('chowder', 'Clam chowder', '🥣', 9, { hunger: 34 }, 'Creamy, with oyster crackers.'),
-    F('lemonade2', 'Fresh lemonade', '🍋', 4, { fun: 6, energy: 5 }, 'Cold and tart.'),
+  lobster_truck: { name: '랍스터 롤 트럭', sign: 'HARBOR LOBSTER CO.', icon: '🦞', body: '#c53a3a', band: '#f4f1ea', umb: ['#f4f1ea', '#2f6db5'], menu: [
+    F('lobroll', '랍스터 롤', '🦞', 24, { hunger: 40, fun: 14 }, '버터 발라 토스트하고 수북이. 한 푼도 안 아깝습니다.'),
+    F('chowder', '클램 차우더', '🥣', 9, { hunger: 34 }, '크리미하고 오이스터 크래커와 함께.'),
+    F('lemonade2', '생 레모네이드', '🍋', 4, { fun: 6, energy: 5 }, '차갑고 새콤.'),
   ] },
-  greek_truck: { name: 'Greek truck', sign: 'OPA! STREET FOOD', icon: '🥙', body: '#f4f1ea', band: '#2f5aa3', umb: ['#2f5aa3', '#f4f1ea'], menu: [
-    F('souvlaki', 'Chicken souvlaki pita', '🥙', 10, { hunger: 46, fun: 5 }, 'Tzatziki, tomato, onion, fries tucked inside.'),
-    F('spanakopita', 'Spanakopita', '🥧', 6, { hunger: 24 }, 'Flaky and buttery.'),
-    F('baklava', 'Baklava', '🍯', 4, { hunger: 10, fun: 9 }, 'Honey all over your fingers.'),
+  greek_truck: { name: '그리스 트럭', sign: 'OPA! STREET FOOD', icon: '🥙', body: '#f4f1ea', band: '#2f5aa3', umb: ['#2f5aa3', '#f4f1ea'], menu: [
+    F('souvlaki', '치킨 수블라키 피타', '🥙', 10, { hunger: 46, fun: 5 }, '자지키, 토마토, 양파, 감자튀김까지 안에.'),
+    F('spanakopita', '스파나코피타', '🥧', 6, { hunger: 24 }, '겉바속버(터).'),
+    F('baklava', '바클라바', '🍯', 4, { hunger: 10, fun: 9 }, '손가락에 꿀이 다 묻습니다.'),
   ] },
 };
 Object.assign(CART_KINDS, TRUCKS);
