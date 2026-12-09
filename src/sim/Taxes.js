@@ -19,9 +19,9 @@ export const ANNUALIZE = (BALANCE.jobs.paychecksPerYear * 14) / DAYS_PER_YEAR;
 const blank = (year) => ({ year, salary: 0, side: 0, withheld: 0, mortgage: 0, student: 0, tuition: 0 });
 
 export const FILE_METHODS = {
-  self: { label: 'File it yourself', icon: '✍️', minutes: 120 },
-  pro: { label: 'Tax prep service', icon: '🧾', minutes: 45, fee: 180 },
-  friend: { label: 'Ask a friend who knows finance', icon: '🤝', minutes: 90 },
+  self: { label: '직접 신고', icon: '✍️', minutes: 120 },
+  pro: { label: '세무 대행 서비스', icon: '🧾', minutes: 45, fee: 180 },
+  friend: { label: '재테크 아는 친구에게 부탁', icon: '🤝', minutes: 90 },
 };
 
 /**
@@ -82,10 +82,10 @@ export class Taxes {
     const st = sim.state;
     const T = this.T;
     const d = T.due;
-    if (!d) return { ok: false, reason: 'Nothing to file right now.' };
+    if (!d) return { ok: false, reason: '지금 신고할 것이 없습니다.' };
     let friend = null;
-    if (method === 'friend' && !(friend = this.financeFriend())) return { ok: false, reason: 'None of your friends knows taxes.' };
-    if (method === 'pro' && !sim.finance.spend(this.fee(), 'fees', 'Tax prep service')) return { ok: false, reason: 'Not enough money for the prep fee.' };
+    if (method === 'friend' && !(friend = this.financeFriend())) return { ok: false, reason: '세금을 아는 친구가 없습니다.' };
+    if (method === 'pro' && !sim.finance.spend(this.fee(), 'fees', '세무 대행 서비스')) return { ok: false, reason: '대행 수수료가 부족합니다.' };
     const r = computeReturn(d.rec, auto ? 'auto' : method, skillLevel(st, 'finance'));
     if (!auto) sim.advance(FILE_METHODS[method].minutes, { rates: method === 'friend' ? { social: 10, fun: 2 } : { fun: -6 }, noCollapse: true });
     if (friend) sim.rel.add(friend.id, 3);
@@ -104,8 +104,8 @@ export class Taxes {
     T.due = null;
     st.stats.taxReturns = (st.stats.taxReturns || 0) + 1;
     if (!auto) st.stats.taxOnTime = (st.stats.taxOnTime || 0) + 1;
-    const text = r.balance > 0 ? `Refund of ${fmtMoney(r.balance)} deposited.` : r.balance < 0 ? `You owed ${fmtMoney(-r.balance)}${r.penalty ? ` plus a ${fmtMoney(r.penalty)} late penalty` : ''}.` : 'You owed nothing and get nothing back.';
-    sim.bus.emit('toast', { icon: '🧾', title: auto ? `The tax office filed for you (year ${r.year})` : `Taxes filed for year ${r.year}`, text, kind: r.balance >= 0 && !r.penalty ? 'good' : 'bad', long: true });
+    const text = r.balance > 0 ? `환급금 ${fmtMoney(r.balance)}이 입금됐습니다.` : r.balance < 0 ? `${fmtMoney(-r.balance)}을 납부했습니다${r.penalty ? ` (가산금 ${fmtMoney(r.penalty)} 포함)` : ''}.` : '낼 것도 받을 것도 없습니다.';
+    sim.bus.emit('toast', { icon: '🧾', title: auto ? `세무서가 대신 신고했습니다 (${r.year}년분)` : `${r.year}년분 세금 신고 완료`, text, kind: r.balance >= 0 && !r.penalty ? 'good' : 'bad', long: true });
     sim.achievements?.check();
     return { ok: true, ...r };
   }
@@ -120,7 +120,7 @@ export class Taxes {
         if (T.due) this.file('auto', true);
         T.due = { rec, dueDay: day + TX.fileWithinDays };
         const est = computeReturn(rec, 'self', skillLevel(sim.state, 'finance')).balance;
-        sim.bus.emit('toast', { icon: '🧾', title: 'Tax season', text: `File your year ${rec.year} return in the Bank app (Taxes) within ${TX.fileWithinDays} days. ${est >= 0 ? 'Looks like a refund.' : 'You may owe a little.'}`, kind: 'info', long: true });
+        sim.bus.emit('toast', { icon: '🧾', title: '세금 신고 기간', text: `${rec.year}년분 신고를 ${TX.fileWithinDays}일 안에 은행 앱(세금)에서 하세요. ${est >= 0 ? '환급이 예상됩니다.' : '조금 납부할 수도 있습니다.'}`, kind: 'info', long: true });
         sim.bus.emit('badge', { app: 'bank' });
       }
     }

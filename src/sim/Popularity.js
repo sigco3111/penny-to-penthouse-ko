@@ -10,13 +10,13 @@ const S = BALANCE.social;
 
 // kind: [label, icon, multiplier, caption]
 export const POST_KINDS = {
-  selfie: ['Selfie', '🤳', 0.6, 'Just me, living.'],
-  food: ['Food pic', '🍜', 0.8, 'Eating well today.'],
-  landmark: ['Landmark photo', '📸', 1.7, 'Tourist in my own city.'],
-  outfit: ['New outfit', '👗', 1.5, 'New fit, who is this?'],
-  home: ['Home tour', '🏠', 1.6, 'Welcome to my place.'],
-  work: ['Career update', '🚀', 1.6, 'Hard work pays off.'],
-  photo: ['Photo', '📷', 1.0, 'Snapped around the city.'],
+  selfie: ['셀카', '🤳', 0.6, '그냥 나, 살아가는 중.'],
+  food: ['음식 사진', '🍜', 0.8, '오늘도 잘 먹는 중.'],
+  landmark: ['랜드마크 사진', '📸', 1.7, '내 도시의 관광객.'],
+  outfit: ['새 옷', '👗', 1.5, '새 옷 입었는데, 이게 누구야?'],
+  home: ['집 소개', '🏠', 1.6, '우리 집에 온 걸 환영해.'],
+  work: ['커리어 소식', '🚀', 1.6, '노력은 배신하지 않아.'],
+  photo: ['사진', '📷', 1.0, '도시 곳곳을 담았어.'],
 };
 export const SPONSOR_MIN_FOLLOWERS = 5000;
 export const VIP_POPULARITY = 35;
@@ -62,15 +62,15 @@ export class Social {
     const out = {};
     for (const k in POST_KINDS) {
       let why = null;
-      if (today.length >= 3) why = 'You have posted enough today.';
-      else if (today.some((p) => p.kind === k)) why = 'Already posted today.';
+      if (today.length >= 3) why = '오늘은 충분히 올렸습니다.';
+      else if (today.some((p) => p.kind === k)) why = '오늘 이미 올렸습니다.';
       else if (k === 'landmark') {
         if (!ctx.landmark) why = 'Stand near a landmark (⭐ on the map).';
-        else if ((st.flags.landmarkPosts?.[ctx.landmark] ?? -99) > this.sim.day - 7) why = 'You posted this one recently.';
-      } else if (k === 'outfit' && !st.flags.newOutfit) why = 'Buy a new outfit first.';
-      else if (k === 'home' && !ctx.inHome) why = 'Post this from inside your home.';
-      else if (k === 'home' && !st.flags.newHome && (st.home.styleScore || 0) < (st.flags.homePostStyle || 0) + 5) why = 'Improve your home first.';
-      else if (k === 'work' && !st.flags.careerNews) why = 'Wait for a promotion or new job.';
+        else if ((st.flags.landmarkPosts?.[ctx.landmark] ?? -99) > this.sim.day - 7) why = '이 사진은 최근에 올렸습니다.';
+      } else if (k === 'outfit' && !st.flags.newOutfit) why = '먼저 새 옷을 사세요.';
+      else if (k === 'home' && !ctx.inHome) why = '집 안에서 올리세요.';
+      else if (k === 'home' && !st.flags.newHome && (st.home.styleScore || 0) < (st.flags.homePostStyle || 0) + 5) why = '먼저 집을 꾸미세요.';
+      else if (k === 'work' && !st.flags.careerNews) why = '승진이나 새 직장 소식을 기다리세요.';
       else if (k === 'food' && !ctx.inFoodPlace) why = 'Post this from a café or restaurant.';
       else if (k === 'photo' && !ctx.photo) why = 'Take one in photo mode (press H).';
       out[k] = why;
@@ -103,7 +103,7 @@ export class Social {
     sim.advance(5, { noCollapse: true });
     this.recompute();
     if (viral) {
-      sim.bus.emit('toast', { icon: '🔥', title: 'Your post went viral!', text: `+${fmtNum(gain)} followers overnight.`, kind: 'good', long: true });
+      sim.bus.emit('toast', { icon: '🔥', title: '게시물 대박!', text: `하룻밤 새 팔로워 +${fmtNum(gain)}.`, kind: 'good', long: true });
       sim.bus.emit('viral', { gain });
     }
     sim.bus.emit('posted', { kind, gain, viral });
@@ -121,7 +121,7 @@ export class Social {
     if (!info.unlocked || info.wait > 0) return 0;
     const s = this.s;
     s.lastSponsorDay = this.sim.day;
-    const net = this.sim.finance.earnTaxed(info.pay, 'hustle', 'Sponsored post');
+    const net = this.sim.finance.earnTaxed(info.pay, 'hustle', '협찬 게시물');
     s.followers = Math.round(s.followers * 0.995); // a few unfollow ads
     this.sim.advance(20, { noCollapse: true });
     return net;
@@ -136,7 +136,7 @@ export class Social {
     const sim = this.sim;
     const st = sim.state;
     const cost = this.partyCost(ids.length);
-    if (!sim.finance.spend(cost, 'fun', `House party (${ids.length} guests)`)) return null;
+    if (!sim.finance.spend(cost, 'fun', `홈파티 (손님 ${ids.length}명)`)) return null;
     sim.advance(240, { rates: { social: 14, fun: 10.5, energy: -3, hygiene: -3 }, noCollapse: true });
     const style = st.home.styleScore || 0;
     for (const id of ids) sim.rel.add(id, 8 * mod(st, 'relGain') * (1 + style / 150));

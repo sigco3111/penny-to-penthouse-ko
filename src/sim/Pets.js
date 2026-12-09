@@ -44,12 +44,12 @@ export class Pets {
     const sim = this.sim;
     if (this.pet) return false;
     name = String(name || offer.name).trim().slice(0, 16) || offer.name;
-    if (!free && !sim.finance.spend(this.fee(offer.breed), 'other', `Adoption fee · ${name}`)) return false;
+    if (!free && !sim.finance.spend(this.fee(offer.breed), 'other', `입양비 · ${name}`)) return false;
     sim.state.pet = { name, breed: offer.breed.id, age: offer.age, adopted: sim.day, happy: 80, walked: 0, lastCuddle: -999, sadDays: 0 };
     sim.state.stats.petsAdopted = (sim.state.stats.petsAdopted || 0) + 1;
     addNeed(sim, 'fun', 15);
     addNeed(sim, 'social', 10);
-    sim.bus.emit('toast', { icon: '🐕', title: `Welcome home, ${name}!`, text: `${name} will follow you everywhere. Walk them every day and they will love you for it.`, kind: 'good' });
+    sim.bus.emit('toast', { icon: '🐕', title: `어서 와, ${name}!`, text: `${name}(은)는 어디든 당신을 따라다닙니다. 매일 산책시켜 주면 사랑으로 보답할 겁니다.`, kind: 'good' });
     sim.bus.emit('petChanged', {});
     return true;
   }
@@ -61,7 +61,7 @@ export class Pets {
     if (!p) return;
     sim.state.pet = null;
     addNeed(sim, 'fun', -20);
-    sim.bus.emit('toast', { icon: '💔', title: `Goodbye, ${p.name}`, text: reason || `${p.name} went back to the rescue, where they will find a new family.`, kind: 'bad' });
+    sim.bus.emit('toast', { icon: '💔', title: `잘 가, ${p.name}`, text: reason || `${p.name}(은)는 보호소로 돌아갔습니다. 새 가족을 찾을 겁니다.`, kind: 'bad' });
     sim.bus.emit('petChanged', {});
   }
 
@@ -75,7 +75,7 @@ export class Pets {
       p.happy = clamp(p.happy + 25, 0, 100);
       addNeed(this.sim, 'fun', 8);
       addNeed(this.sim, 'health', 2);
-      this.sim.bus.emit('toast', { icon: '🦮', title: 'Good walk!', text: `${p.name} got their walk today. Tail wagging at full speed.`, kind: 'good' });
+      this.sim.bus.emit('toast', { icon: '🦮', title: '산책 완료!', text: `${p.name}(은)는 오늘 산책을 마쳤습니다. 꼬리가 쉴 새 없이 흔들립니다.`, kind: 'good' });
     }
   }
 
@@ -111,10 +111,10 @@ export class Pets {
     const p = this.pet;
     if (!p) return false;
     const def = {
-      treat: [PET.treat, 'food', 'Dog treat', 4],
-      vet: [PET.vet, 'health', 'Vet check-up', 12],
-      groom: [PET.groom, 'shopping', 'Dog grooming', 15],
-      toys: [PET.toys, 'shopping', 'Dog toys', 9],
+      treat: [PET.treat, 'food', '강아지 간식', 4],
+      vet: [PET.vet, 'health', '동물병원 검진', 12],
+      groom: [PET.groom, 'shopping', '강아지 미용', 15],
+      toys: [PET.toys, 'shopping', '강아지 장난감', 9],
     }[kind];
     if (!def || !sim.finance.spend(this.price(def[0]), def[1], `${def[2]} · ${p.name}`)) return false;
     p.happy = clamp(p.happy + def[3], 0, 100);
@@ -139,7 +139,7 @@ export class Pets {
     if (p.happy <= 0) p.sadDays++;
     else p.sadDays = 0;
     if (p.sadDays >= 4) return this.rehome(`${p.name} was neglected for too long. A neighbour called the rescue, and they came to take ${p.name} somewhere they will be loved.`);
-    if (p.happy < 25 && !sim.headless) sim.bus.emit('toast', { icon: '🐕', title: `${p.name} looks sad`, text: `${p.name} needs a walk (${PET.walkMinutes} minutes outside together) and some attention.`, kind: 'warn' });
+    if (p.happy < 25 && !sim.headless) sim.bus.emit('toast', { icon: '🐕', title: `${p.name}(이)가 슬퍼 보입니다`, text: `${p.name}에게 산책(함께 밖에서 ${PET.walkMinutes}분)과 관심이 필요합니다.`, kind: 'warn' });
   }
 
   monthly(sim) {

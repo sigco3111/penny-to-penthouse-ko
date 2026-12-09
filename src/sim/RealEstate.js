@@ -19,7 +19,7 @@ const STYLE_TYPES = {
   houses: ['apartment', 'townhouse', 'house', 'house', 'house'],
   campus: ['studio', 'apartment', 'condo', 'townhouse', 'penthouse'],
 };
-const STREETS = ['Maple', 'Harbor', 'Sunset', 'Cedar', 'Park', 'Union', 'Liberty', 'Orchard', 'Vine', 'Crescent', 'Lakeview', 'Summit'];
+const STREETS = ['메이플', '하버', '선셋', '시더', '파크', '유니언', '리버티', '오차드', '바인', '크레센트', '레이크뷰', '서밋'];
 
 export class RealEstate {
   constructor(sim) {
@@ -92,16 +92,16 @@ export class RealEstate {
     const st = sim.state;
     const c = this.moveInCost(typeId, districtId);
     if (st.money.checking < c.total) {
-      sim.bus.emit('toast', { icon: '🏠', title: 'Not enough to move', text: `You need ${fmtMoney(c.total)}: deposit, first month and movers.`, kind: 'bad' });
+      sim.bus.emit('toast', { icon: '🏠', title: '이사 비용 부족', text: `${fmtMoney(c.total)} 필요: 보증금, 첫 달 월세, 이사 비용.`, kind: 'bad' });
       return false;
     }
-    sim.finance.spend(c.first + c.movers, 'rent', `Move-in: first month — ${HOME_BY_ID[typeId].name}`, { credit: false });
-    sim.finance.assetTx(-(c.deposit - c.refund), c.refund ? 'Security deposit (net of refund)' : 'Security deposit');
+    sim.finance.spend(c.first + c.movers, 'rent', `입주: 첫 달 월세 — ${HOME_BY_ID[typeId].name}`, { credit: false });
+    sim.finance.assetTx(-(c.deposit - c.refund), c.refund ? '보증금 (환급분 차감)' : '보증금');
     this.stashFurniture();
     st.home = { type: typeId, districtId, rent: c.rent, owned: false, propertyId: null, layout: null, styleScore: 0, deposit: c.deposit };
     st.bills.missedRent = 0;
     st.flags.newHome = true;
-    sim.bus.emit('toast', { icon: HOME_BY_ID[typeId].icon, title: `Welcome home: ${HOME_BY_ID[typeId].name}`, text: `${this.district(districtId).name} · ${fmtMoney(c.rent)}/mo. Your own furniture is in storage — place it in build mode (B).`, kind: 'good', long: true });
+    sim.bus.emit('toast', { icon: HOME_BY_ID[typeId].icon, title: `새 집: ${HOME_BY_ID[typeId].name}`, text: `${this.district(districtId).name} · 월 ${fmtMoney(c.rent)}. 가구는 창고에 있습니다. 빌드 모드(B)에서 배치하세요.`, kind: 'good', long: true });
     sim.bus.emit('homeChanged', { moved: true });
     return true;
   }
@@ -121,7 +121,7 @@ export class RealEstate {
       for (let i = 0; i < RE.listingsPerDistrict; i++) {
         const type = types[i % types.length];
         const price = Math.round((this.price(type, d.id) * (0.9 + sim.rng() * 0.25)) / 1000) * 1000;
-        list.push({ id: 'ls' + sim.day + '_' + n++, type, district: d.id, price, address: `${10 + Math.floor(sim.rng() * 890)} ${pick(sim.rng, STREETS)} St` });
+        list.push({ id: 'ls' + sim.day + '_' + n++, type, district: d.id, price, address: `${pick(sim.rng, STREETS)} 스트리트 ${10 + Math.floor(sim.rng() * 890)}` });
       }
     }
     st.listings = list;
@@ -152,14 +152,14 @@ export class RealEstate {
     const q = this.mortgageQuote(ls.price, opts.downPct, opts.years);
     if (!q.approved) return { ok: false, reason: q.reason };
     if (st.money.checking < q.cash) return { ok: false, reason: `You need ${fmtMoney(q.cash)} in checking for the down payment and closing costs.` };
-    sim.finance.assetTx(-q.down, `Down payment — ${ls.address}`);
-    sim.finance.spend(q.closing, 'housing', 'Closing costs', { credit: false });
+    sim.finance.assetTx(-q.down, `계약금 — ${ls.address}`);
+    sim.finance.spend(q.closing, 'housing', '계약 비용', { credit: false });
     const id = 'P' + (st.flags.propId = (st.flags.propId || 0) + 1);
-    if (q.principal > 0) sim.loans.take('mortgage', q.principal, `Mortgage — ${ls.address}`, { years: opts.years, propertyId: id });
+    if (q.principal > 0) sim.loans.take('mortgage', q.principal, `주택담보대출 — ${ls.address}`, { years: opts.years, propertyId: id });
     const p = { id, type: ls.type, districtId: ls.district, address: ls.address, paid: ls.price, value: ls.price, bought: sim.day, rented: false, rent: 0, vacant: false, layout: null, pmi: q.pmi };
     st.properties.push(p);
     st.listings = st.listings.filter((l) => l !== ls);
-    sim.bus.emit('toast', { icon: '🔑', title: 'You bought a home!', text: `${HOME_BY_ID[ls.type].name} at ${ls.address} is yours.`, kind: 'good', long: true });
+    sim.bus.emit('toast', { icon: '🔑', title: '집을 샀습니다!', text: `${ls.address}의 ${HOME_BY_ID[ls.type].name}(이)가 내 것입니다.`, kind: 'good', long: true });
     sim.bus.emit('propertyBought', { id, type: ls.type });
     if (opts.use === 'live') this.moveIn(id);
     else this.rentOut(id);
@@ -179,7 +179,7 @@ export class RealEstate {
     const st = sim.state;
     const p = st.properties.find((x) => x.id === id);
     if (!p) return false;
-    if (st.home.deposit) sim.finance.assetTx(st.home.deposit, 'Security deposit refunded');
+    if (st.home.deposit) sim.finance.assetTx(st.home.deposit, '보증금 환급');
     this.stashFurniture();
     p.rented = false;
     p.vacant = false;
@@ -222,10 +222,10 @@ export class RealEstate {
     const net = p.value - fee - payoff;
     if (m) st.loans = st.loans.filter((l) => l !== m);
     st.properties = st.properties.filter((x) => x !== p);
-    sim.finance.assetTx(net, `Sold ${p.address}`);
+    sim.finance.assetTx(net, `${p.address} 매각`);
     const gain = p.value - fee - p.paid;
     if (gain > 0) st.stats.totalEarned += gain;
-    sim.bus.emit('toast', { icon: '🏷️', title: 'Property sold', text: `${fmtMoney(p.value)} sale − ${fmtMoney(fee)} fees${payoff ? ` − ${fmtMoney(payoff)} mortgage` : ''} = ${fmtMoney(net)} to you.`, kind: net >= 0 ? 'good' : 'bad', long: true });
+    sim.bus.emit('toast', { icon: '🏷️', title: '부동산 매각', text: `매각가 ${fmtMoney(p.value)} − 수수료 ${fmtMoney(fee)}${payoff ? ` − 대출 상환 ${fmtMoney(payoff)}` : ''} = 내 몫 ${fmtMoney(net)}.`, kind: net >= 0 ? 'good' : 'bad', long: true });
     sim.bus.emit('propertySold', { gain });
     return { net, gain };
   }
@@ -263,25 +263,25 @@ export class RealEstate {
       let costs = tax + upkeep;
       if (p.pmi && mort && mort.balance / p.value < 0.8) p.pmi = 0; // PMI drops once you own 20%
       costs += p.pmi || 0;
-      sim.finance.charge(costs, 'housing', `Property tax & upkeep — ${p.address}`);
+      sim.finance.charge(costs, 'housing', `재산세·유지비 — ${p.address}`);
       if (p.rented) {
         if (p.vacant) {
           p.vacant = sim.rng() < 0.45; // a new tenant is usually found within a month or two
-          if (!p.vacant) sim.bus.emit('toast', { icon: '🔑', title: 'New tenant', text: `${p.address} is rented again.`, kind: 'good' });
+          if (!p.vacant) sim.bus.emit('toast', { icon: '🔑', title: '새 세입자', text: `${p.address}에 다시 세입자가 들어왔습니다.`, kind: 'good' });
         } else if (sim.rng() < RE.vacancyChance) {
           p.vacant = true;
-          sim.bus.emit('toast', { icon: '🚪', title: 'Tenant moved out', text: `${p.address} is empty. No rent until a new tenant signs.`, kind: 'bad' });
+          sim.bus.emit('toast', { icon: '🚪', title: '세입자 퇴거', text: `${p.address}(이)가 비었습니다. 새 세입자가 계약할 때까지 월세가 없습니다.`, kind: 'bad' });
         }
         if (!p.vacant) {
           p.rent = Math.round(p.rent * 0.7 + this.marketRent(p) * 0.3);
-          sim.finance.earnTaxed(p.rent, 'rent_income', `Rent — ${p.address}`);
+          sim.finance.earnTaxed(p.rent, 'rent_income', `월세 — ${p.address}`);
           const fee = this.managerFee(p);
-          if (fee) sim.finance.charge(fee, 'housing', `Property manager — ${p.address}`);
+          if (fee) sim.finance.charge(fee, 'housing', `관리인 비용 — ${p.address}`);
         }
         if (sim.rng() < RE.repairChance) {
           const cost = Math.round(p.value * (RE.repairCost[0] + sim.rng() * (RE.repairCost[1] - RE.repairCost[0])));
-          sim.finance.charge(cost, 'housing', `Repairs — ${p.address}`);
-          sim.bus.emit('toast', { icon: '🔧', title: 'Repair bill', text: `${pick(sim.rng, ['Burst pipe', 'Broken boiler', 'Roof leak', 'Dead fridge', 'Electrical fault'])} at ${p.address}: ${fmtMoney(cost)}.`, kind: 'bad' });
+          sim.finance.charge(cost, 'housing', `수리비 — ${p.address}`);
+          sim.bus.emit('toast', { icon: '🔧', title: '수리 청구서', text: `${p.address} — ${pick(sim.rng, ['배관 파열', '보일러 고장', '지붕 누수', '냉장고 고장', '전기 고장'])}: ${fmtMoney(cost)}.`, kind: 'bad' });
         }
       }
     }

@@ -66,11 +66,11 @@ export class Market {
     m.regime = chosen;
     m.regimeLeft = Math.round(R[chosen].minDays + this.sim.rng() * (R[chosen].maxDays - R[chosen].minDays));
     const text = {
-      bull: 'Confidence is back. Stocks are climbing.',
-      normal: 'Markets settle into a steady rhythm.',
-      bear: 'Investors turn cautious. Prices are sliding.',
-      recession: 'The economy is shrinking. Stocks, hiring and business profits all take a hit.',
-      boom: 'Everything is up and everyone is buying. Enjoy it — booms end.',
+      bull: '자신감이 돌아왔습니다. 주가가 오르고 있습니다.',
+      normal: '시장이 안정적인 흐름을 찾았습니다.',
+      bear: '투자자들이 신중해졌습니다. 가격이 미끄러지고 있습니다.',
+      recession: '경기가 위축되고 있습니다. 주가, 채용, 사업 이익 모두 타격을 받습니다.',
+      boom: '모든 것이 오르고 모두가 삽니다. 즐기세요 — 호황은 끝나게 마련.',
     }[chosen];
     this.news(chosen === 'recession' || chosen === 'bear' ? '📉' : chosen === 'normal' ? '📊' : '📈', R[chosen].label, text, chosen === 'recession' || chosen === 'bear' ? 'bad' : 'good', true);
     this.sim.bus.emit('regime', { regime: chosen });
@@ -206,7 +206,7 @@ export class Market {
       if (total >= 0.01) {
         sim.finance.earn(Math.round(total * 100) / 100, 'investment', 'Dividends & interest');
         st.portfolio.dividends += total;
-        sim.bus.emit('toast', { icon: '💰', title: 'Dividends paid', text: `${fmtMoney(total)} from your investments.`, kind: 'good' });
+        sim.bus.emit('toast', { icon: '💰', title: '배당금 지급', text: `투자에서 ${fmtMoney(total)} 수령.`, kind: 'good' });
       }
     }
   }

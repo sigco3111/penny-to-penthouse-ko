@@ -5,12 +5,12 @@ import { mod } from './Player.js';
 import { hourOf } from '../core/Clock.js';
 
 export const NEEDS = [
-  { id: 'energy', name: 'Energy', icon: '⚡', color: '#ffd24a', tip: 'Sleep in a bed or grab a coffee.' },
-  { id: 'hunger', name: 'Hunger', icon: '🍔', color: '#ff8a4a', tip: 'Eat at home, a café or a restaurant.' },
-  { id: 'hygiene', name: 'Hygiene', icon: '🚿', color: '#5ac8fa', tip: 'Take a shower at home or the gym.' },
-  { id: 'fun', name: 'Fun', icon: '🎮', color: '#c77dff', tip: 'Relax, play, go out.' },
-  { id: 'social', name: 'Social', icon: '💬', color: '#ff7ab8', tip: 'Talk to people and hang out with friends.' },
-  { id: 'health', name: 'Health', icon: '❤️', color: '#4fd18b', tip: 'Eat, sleep and exercise. See a doctor if it drops.' },
+  { id: 'energy', name: '에너지', icon: '⚡', color: '#ffd24a', tip: '침대에서 자거나 커피를 마시세요.' },
+  { id: 'hunger', name: '배고픔', icon: '🍔', color: '#ff8a4a', tip: '집, 카페, 식당에서 식사하세요.' },
+  { id: 'hygiene', name: '위생', icon: '🚿', color: '#5ac8fa', tip: '집이나 헬스장에서 샤워하세요.' },
+  { id: 'fun', name: '재미', icon: '🎮', color: '#c77dff', tip: '쉬고, 놀고, 외출하세요.' },
+  { id: 'social', name: '사회성', icon: '💬', color: '#ff7ab8', tip: '사람들과 대화하고 친구와 어울리세요.' },
+  { id: 'health', name: '건강', icon: '❤️', color: '#4fd18b', tip: '먹고, 자고, 운동하세요. 떨어지면 병원에 가세요.' },
 ];
 export const NEED_BY_ID = Object.fromEntries(NEEDS.map((n) => [n.id, n]));
 
@@ -32,7 +32,7 @@ export function computeMood(state) {
 /** Multiplier applied to work performance, tips, studying... */
 export const moodFactor = (state) => lerp(BALANCE.needs.moodPerfMin, BALANCE.needs.moodPerfMax, state.mood / 100);
 
-export const moodLabel = (m) => (m >= 85 ? ['Thriving', '😄'] : m >= 68 ? ['Happy', '🙂'] : m >= 48 ? ['Okay', '😐'] : m >= 28 ? ['Stressed', '😟'] : ['Miserable', '😫']);
+export const moodLabel = (m) => (m >= 85 ? ['최고조', '😄'] : m >= 68 ? ['행복', '🙂'] : m >= 48 ? ['보통', '😐'] : m >= 28 ? ['스트레스', '😟'] : ['비참', '😫']);
 
 /** Change one need; positive changes get the trait gain modifier. */
 export function addNeed(sim, id, delta) {
@@ -100,7 +100,7 @@ export function checkCollapse(sim) {
   n.hunger = Math.max(n.hunger, 50);
   n.health = Math.max(n.health, kind === 'hospital' ? 60 : 35);
   n.hygiene = Math.max(n.hygiene, 40);
-  sim.finance.charge(bill, 'health', kind === 'hospital' ? 'Hospital stay' : 'Ambulance & ER visit');
+  sim.finance.charge(bill, 'health', kind === 'hospital' ? '입원' : '구급차·응급실');
   st.stats.fainted++;
   st.flags.collapsing = false;
   st.mood = computeMood(st);

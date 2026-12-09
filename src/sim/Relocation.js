@@ -33,7 +33,7 @@ export function relocationQuote(sim, toId, districtId, typeId = 'room') {
 /** Apply a quote. Returns { ok, reason? }. The Game rebuilds the world and the sim afterwards. */
 export function relocate(sim, q, { keepJob = true } = {}) {
   const st = sim.state;
-  if (q.to.id === st.cityId) return { ok: false, reason: 'You already live here.' };
+  if (q.to.id === st.cityId) return { ok: false, reason: '이미 이 도시에 살고 있습니다.' };
   if (st.money.checking < q.total) return { ok: false, reason: `Moving costs ${fmtMoney(q.total)} up front. Move money into checking first.` };
   const from = st.cityId;
   // work: transfer to the same role in the new city, or hand in your notice
@@ -49,8 +49,8 @@ export function relocate(sim, q, { keepJob = true } = {}) {
   for (const p of st.properties) p.cityId ||= from;
   sim.re.cityIndexes(); // start tracking every city's housing market before home changes
   const lived = st.home.owned && st.properties.find((p) => p.id === st.home.propertyId);
-  sim.finance.spend(q.movers + q.flight + q.leaseBreak + q.rent, 'housing', `Moving to ${q.to.name}`, { credit: false });
-  sim.finance.assetTx(-(q.deposit - q.refund), q.refund ? 'Security deposit (net of refund)' : 'Security deposit');
+  sim.finance.spend(q.movers + q.flight + q.leaseBreak + q.rent, 'housing', `${q.to.name}(으)로 이사`, { credit: false });
+  sim.finance.assetTx(-(q.deposit - q.refund), q.refund ? '보증금 (환급분 차감)' : '보증금');
   st.home = { type: q.typeId, districtId: q.district.id, rent: q.rent, owned: false, propertyId: null, layout: null, styleScore: 0, deposit: q.deposit };
   st.bills.missedRent = 0;
   st.flags.newHome = true;

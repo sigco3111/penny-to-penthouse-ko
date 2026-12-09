@@ -13,11 +13,11 @@ const L = BALANCE.life;
 const LEGACY_KEY = 'p2p.legacy.v1';
 
 export const GRADES = [
-  [900, 'Legend', '🏆'],
-  [700, 'Mogul', '💎'],
-  [500, 'Success story', '🌟'],
-  [300, 'Comfortable', '🙂'],
-  [0, 'Getting by', '🌱'],
+  [900, '전설', '🏆'],
+  [700, '거물', '💎'],
+  [500, '성공 스토리', '🌟'],
+  [300, '안정적', '🙂'],
+  [0, '그럭저럭', '🌱'],
 ];
 
 /** Can you retire now? Age, or financial independence. */
@@ -25,7 +25,7 @@ export function canRetire(sim) {
   const st = sim.state;
   if (st.profile.age >= L.retireAge) return { ok: true, early: false };
   if (sim.finance.netWorth() >= L.earlyRetireNetWorth) return { ok: true, early: true };
-  return { ok: false, reason: `Retire at ${L.retireAge} (you are ${st.profile.age}) — or early, once your net worth reaches ${fmtMoney(L.earlyRetireNetWorth, { compact: true })}.` };
+  return { ok: false, reason: `${L.retireAge}세에 은퇴 가능 (현재 ${st.profile.age}세). 순자산이 ${fmtMoney(L.earlyRetireNetWorth, { compact: true })}에 도달하면 조기 은퇴도 가능합니다.` };
 }
 
 const jobTitle = (career, level) => CAREER_BY_ID[career]?.levels[level]?.title || CAREER_BY_ID[career]?.name || career;
@@ -33,14 +33,14 @@ const jobTitle = (career, level) => CAREER_BY_ID[career]?.levels[level]?.title |
 /** The life's big moments, oldest first: [{ day, icon, text }]. */
 export function timeline(sim) {
   const st = sim.state;
-  const out = [{ day: 0, icon: '🌱', text: `A new life begins — ${ARCHETYPE_BY_ID[st.profile.archetype]?.name || 'starting out'}, age ${BALANCE.time.startAge}` }];
-  for (const j of st.jobLog.history) out.push({ day: j.from, icon: '💼', text: `Hired as ${jobTitle(j.career, j.start ?? j.level)}` });
-  if (st.job) out.push({ day: st.job.hiredDay ?? 0, icon: '💼', text: `Hired as ${jobTitle(st.job.career, st.job.startLevel ?? st.job.level)}` });
-  for (const p of st.stats.promoLog || []) out.push({ day: p.day, icon: '🚀', text: `Promoted to ${jobTitle(p.career, p.level)}` });
-  for (const p of st.properties) if (p.bought != null) out.push({ day: p.bought, icon: '🏠', text: `Bought ${p.address}` });
+  const out = [{ day: 0, icon: '🌱', text: `새 인생이 시작됩니다 — ${ARCHETYPE_BY_ID[st.profile.archetype]?.name || '새 출발'}, ${BALANCE.time.startAge}세` }];
+  for (const j of st.jobLog.history) out.push({ day: j.from, icon: '💼', text: `${jobTitle(j.career, j.start ?? j.level)}(으)로 입사` });
+  if (st.job) out.push({ day: st.job.hiredDay ?? 0, icon: '💼', text: `${jobTitle(st.job.career, st.job.startLevel ?? st.job.level)}(으)로 입사` });
+  for (const p of st.stats.promoLog || []) out.push({ day: p.day, icon: '🚀', text: `${jobTitle(p.career, p.level)}(으)로 승진` });
+  for (const p of st.properties) if (p.bought != null) out.push({ day: p.bought, icon: '🏠', text: `${p.address} 매입` });
   const partner = st.flags.partner && sim.rel.npc(st.flags.partner);
-  const ROM = { dating: ['💘', 'Started dating'], partner: ['💞', 'Became partners with'], together: ['🏡', 'Moved in with'], engaged: ['💍', 'Got engaged to'], married: ['💒', 'Married'] };
-  for (const [k, day] of Object.entries(st.stats.romance || {})) if (ROM[k]) out.push({ day, icon: ROM[k][0], text: `${ROM[k][1]} ${partner?.first || 'the one'}` });
+  const ROM = { dating: ['💘', '연애 시작:'], partner: ['💞', '파트너가 됨:'], together: ['🏡', '동거 시작:'], engaged: ['💍', '약혼:'], married: ['💒', '결혼:'] };
+  for (const [k, day] of Object.entries(st.stats.romance || {})) if (ROM[k]) out.push({ day, icon: ROM[k][0], text: `${ROM[k][1]} ${partner?.first || '그 사람'}` });
   for (const [id, day] of Object.entries(st.achievements)) {
     const a = ACHIEVEMENT_BY_ID[id];
     if (a) out.push({ day, icon: a.icon, text: a.name, minor: true });
@@ -99,10 +99,10 @@ export function lifeStory(sim) {
 
 // ---- New Life perks -------------------------------------------------------------
 export const PERKS = [
-  { id: 'inheritance', icon: '💰', name: 'Inheritance', desc: (s) => `Start with ${fmtMoney(inheritance(s))} extra (5% of your peak net worth).` },
-  { id: 'mentor', icon: '🎓', name: 'Mentor', desc: (s) => `Start one level up in ${SKILL_BY_ID[bestSkill(s)]?.name || 'your best skill'}.` },
-  { id: 'name', icon: '⭐', name: 'Family name', desc: () => 'Start known around town: +12 popularity and 300 followers.' },
-  { id: 'network', icon: '🤝', name: 'Old connections', desc: () => 'Start with two friends in your new city.' },
+  { id: 'inheritance', icon: '💰', name: '상속', desc: (s) => `${fmtMoney(inheritance(s))} 추가 지급으로 시작 (최고 순자산의 5%).` },
+  { id: 'mentor', icon: '🎓', name: '멘토', desc: (s) => `${SKILL_BY_ID[bestSkill(s)]?.name || '가장 뛰어난 스킬'} 레벨 1을 올린 채로 시작.` },
+  { id: 'name', icon: '⭐', name: '가문의 이름', desc: () => '동네에 알려진 채로 시작: 인기도 +12, 팔로워 300명.' },
+  { id: 'network', icon: '🤝', name: '옛 인맥', desc: () => '새 도시에 친구 두 명이 있는 채로 시작.' },
 ];
 const inheritance = (st) => clamp(Math.round((st.stats.maxNetWorth || 0) * 0.05), 1000, L.maxInheritance);
 const bestSkill = (st) => SKILLS.map((s) => s.id).sort((a, b) => (st.skills[b] || 0) - (st.skills[a] || 0))[0];
@@ -148,14 +148,14 @@ export function applyLegacy(sim) {
   if (lg.perk === 'name') {
     st.social.popularity = Math.min(100, (st.social.popularity || 0) + 12);
     st.social.followers += 300;
-    return `The ${lg.from.split(' ').slice(-1)[0]} name opens doors: +12 popularity, +300 followers.`;
+    return `${lg.from.split(' ').slice(-1)[0]} 가문의 이름이 문을 엽니다: 인기도 +12, 팔로워 +300.`;
   }
   if (lg.perk === 'network') {
     const pool = [...sim.rel.all].sort(() => sim.rng() - 0.5).slice(0, 2);
     for (const n of pool) {
       sim.rel.rel(n.id, true).score = 55;
     }
-    return `Old connections: ${pool.map((n) => n.first).join(' and ')} already know you.`;
+    return `옛 인맥: ${pool.map((n) => n.first).join(', ')}이(가) 이미 당신을 압니다.`;
   }
   return null;
 }

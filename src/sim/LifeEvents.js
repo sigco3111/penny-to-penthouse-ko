@@ -87,8 +87,8 @@ export class LifeEvents {
       for (let i = owed.length - 1; i >= 0; i--) {
         if (day < owed[i].day) continue;
         const o = owed.splice(i, 1)[0];
-        sim.finance.earn(o.amount, 'other_in', 'Loan repaid by a friend');
-        sim.rel.message(o.npc, `Paid you back the ${fmtMoney(o.amount)}. You are a lifesaver.`);
+        sim.finance.earn(o.amount, 'other_in', '친구가 갚은 빚');
+        sim.rel.message(o.npc, `${fmtMoney(o.amount)} 갚았어. 정말 고마워, 은인이야.`);
       }
     }
     if (day < this.e.nextDay) return;

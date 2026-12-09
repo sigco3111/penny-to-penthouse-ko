@@ -15,33 +15,33 @@ import { priceOf } from './Activities.js';
 import { STAGES, STAGE_BY_ID, WEDDINGS, HOUSEHOLD } from '../data/romance.js';
 
 const S = BALANCE.social;
-export const REL_LEVELS = ['Stranger', 'Acquaintance', 'Friend', 'Best friend'];
+export const REL_LEVELS = ['낯선 사람', '아는 사이', '친구', '절친'];
 export const REL_ICONS = ['👤', '🙂', '😊', '💛'];
 export const relLevel = (score) => (score >= S.levels[3] ? 3 : score >= S.levels[2] ? 2 : score >= S.levels[1] ? 1 : 0);
 
 export const TALK_ACTIONS = {
   chat: { label: 'Chat', icon: '💬', base: S.chat, minutes: 15, social: 9 },
-  joke: { label: 'Tell a joke', icon: '😄', base: S.joke, minutes: 10, social: 8, fun: 5 },
-  compliment: { label: 'Compliment', icon: '🌟', base: S.compliment, minutes: 8, social: 6 },
-  askWork: { label: 'Ask about work', icon: '💼', base: S.askWork, minutes: 15, social: 6 },
+  joke: { label: '농담하기', icon: '😄', base: S.joke, minutes: 10, social: 8, fun: 5 },
+  compliment: { label: '칭찬하기', icon: '🌟', base: S.compliment, minutes: 8, social: 6 },
+  askWork: { label: '일 얘기 묻기', icon: '💼', base: S.askWork, minutes: 15, social: 6 },
 };
 
 // kind: [label, icon, minutes, price key (×2, you treat), needs, relationship multiplier, hours allowed]
 export const HANGOUTS = {
-  walk: ['Take a walk', '🚶', 60, null, { social: 24, fun: 10 }, 1.0, [7, 22]],
-  coffee: ['Grab a coffee', '☕', 60, 'coffee', { social: 28, fun: 12, energy: 8 }, 1.1, [7, 20]],
-  gym: ['Work out together', '🏋️', 75, null, { social: 18, fun: 8, energy: -14, hygiene: -18, health: 6 }, 1.0, [6, 22]],
-  dinner: ['Have dinner', '🍝', 100, 'restaurantMeal', { social: 34, fun: 18, hunger: 75 }, 1.35, [11, 22]],
-  drinks: ['Go for drinks', '🍸', 90, 'barDrink', { social: 36, fun: 24, energy: -4 }, 1.25, [17, 26]],
+  walk: ['산책하기', '🚶', 60, null, { social: 24, fun: 10 }, 1.0, [7, 22]],
+  coffee: ['커피 마시기', '☕', 60, 'coffee', { social: 28, fun: 12, energy: 8 }, 1.1, [7, 20]],
+  gym: ['함께 운동하기', '🏋️', 75, null, { social: 18, fun: 8, energy: -14, hygiene: -18, health: 6 }, 1.0, [6, 22]],
+  dinner: ['저녁 먹기', '🍝', 100, 'restaurantMeal', { social: 34, fun: 18, hunger: 75 }, 1.35, [11, 22]],
+  drinks: ['술 마시러 가기', '🍸', 90, 'barDrink', { social: 36, fun: 24, energy: -4 }, 1.25, [17, 26]],
 };
 
 const LINES = {
-  chat: ['You swap stories about the city.', 'Easy conversation. Time flies.', 'You find out you have more in common than you thought.'],
-  jokeGood: ['They burst out laughing.', 'That one landed. They are still grinning.', '"Okay, that was actually funny."'],
-  jokeBad: ['Silence. A polite cough.', 'They did not get it. Awkward.', '"...right."'],
-  compliment: ['They light up.', '"That is really kind of you."', 'A genuine smile.'],
-  askWork: ['They tell you what a normal day looks like.', 'You get the inside story on their industry.', 'They clearly love talking shop.'],
-  tired: ['They glance at the time. "I should get going — catch you later!"'],
+  chat: ['도시 이야기를 주고받았습니다.', '편한 대화. 시간 가는 줄 몰랐습니다.', '생각보다 공통점이 많다는 걸 알았습니다.'],
+  jokeGood: ['상대가 폭소를 터뜨렸습니다.', '제대로 먹혔습니다. 아직도 웃고 있습니다.', '"그건 좀 웃기네."'],
+  jokeBad: ['침묵. 어색한 헛기침.', '못 알아들었습니다. 어색.', '"...그래."'],
+  compliment: ['상대의 얼굴이 환해졌습니다.', '"정말 다정하네요."', '진심 어린 미소.'],
+  askWork: ['평범한 하루가 어떤지 들려줍니다.', '업계 뒷이야기를 들었습니다.', '일 이야기를 좋아하는 게 분명합니다.'],
+  tired: ['상대가 시계를 힐끗 봅니다. "이제 가봐야겠다. 나중에 봐!"'],
 };
 
 const FAR = new Map();
@@ -164,7 +164,7 @@ export class Relationships {
     if (after > before) {
       const n = this.npc(id);
       if (after === 2) st.stats.friendsMade++;
-      sim.bus.emit('toast', { icon: REL_ICONS[after], title: `${n.first} is now your ${REL_LEVELS[after].toLowerCase()}`, text: after === 2 ? 'Friends share referrals, discounts and invites.' : after === 3 ? 'Best friends have your back.' : 'A new face in your contacts.', kind: 'good' });
+      sim.bus.emit('toast', { icon: REL_ICONS[after], title: `${n.first} is now your ${REL_LEVELS[after].toLowerCase()}`, text: after === 2 ? '친구는 추천, 할인, 초대를 나눕니다.' : after === 3 ? '절친은 당신의 편입니다.' : '연락처에 새 얼굴이 추가됐습니다.', kind: 'good' });
       sim.bus.emit('relLevel', { id, level: after });
     }
     return r.score;
@@ -207,7 +207,7 @@ export class Relationships {
     } else text = pick(sim.rng, LINES[action]);
     if (shared && delta > 0 && action === 'chat') {
       delta *= 1.3;
-      text += ` You both care about ${shared}.`;
+      text += ` 둘 다 ${shared === 'coding' ? '코딩' : shared === 'creativity' ? '창작' : shared === 'fitness' ? '운동' : shared === 'cooking' ? '요리' : shared === 'business' ? '사업' : shared === 'finance' ? '재테크' : shared === 'charisma' ? '화술' : shared === 'handiness' ? '손재주' : shared}에 진심이라는 공통점이 있습니다.`;
     }
     this.add(id, delta);
     addNeed(sim, 'social', a.social);
@@ -227,15 +227,15 @@ export class Relationships {
     const flags = st.flags;
     if (lvl >= 2 && npc.career && CAREER_BY_ID[npc.career] && !CAREER_BY_ID[npc.career].selfEmployed && !flags.referrals?.[npc.career] && st.job?.career !== npc.career && sim.rng() < 0.5) {
       (flags.referrals ||= {})[npc.career] = npc.id;
-      return { perk: `"We are hiring. Apply and I will put in a good word." — referral for ${CAREER_BY_ID[npc.career].name} added (better interview odds).` };
+      return { perk: `"우리 채용 중이야. 지원하면 좋게 말해줄게." — ${CAREER_BY_ID[npc.career].name} 추천이 추가됐습니다 (면접 합격률 상승).` };
     }
     if (lvl >= 2 && npc.work && ['clothing', 'furniture', 'electronics', 'grocery', 'cafe', 'gym', 'dealer'].includes(npc.work) && !flags.discounts?.[npc.work]) {
       (flags.discounts ||= {})[npc.work] = 0.85;
-      return { perk: `"Use my friends-and-family discount." — 15% off at their shop from now on.` };
+      return { perk: `"지인 할인 써." — 앞으로 그 가게에서 15% 할인.` };
     }
     if (lvl >= 1 && npc.interests.includes('finance') && sim.rng() < 0.35) {
       sim.market?.friendTip(npc);
-      return { perk: sim.state.flags.lastTip ? `"Keep an eye on ${sim.state.flags.lastTip}." — check the News app.` : null };
+      return { perk: sim.state.flags.lastTip ? `"${sim.state.flags.lastTip} 주목해봐." — 뉴스 앱을 확인하세요.` : null };
     }
     return {};
   }
@@ -246,12 +246,12 @@ export class Relationships {
     const npc = this.npc(id);
     const r = this.rel(id);
     const visiting = npc?.away && this.inTown(npc);
-    if (npc?.away && !visiting) return { reason: `${npc.first} lives in ${npc.awayName} — call or text to stay close.` };
+    if (npc?.away && !visiting) return { reason: `${npc.first}(은)는 ${npc.awayName}에 삽니다. 전화나 문자로 연락하세요.` };
     const hour = hourOf(sim.state.time.total);
     const where = this.where(npc);
-    if (!r || relLevel(r.score) < 1) return { reason: 'Get to know them a little first.' };
-    if (r.hangDay === sim.day) return { reason: 'You already hung out today.' };
-    if (!visiting && where.kind === 'work') return { reason: `${npc.first} is working right now.` };
+    if (!r || relLevel(r.score) < 1) return { reason: '먼저 조금 더 알아가세요.' };
+    if (r.hangDay === sim.day) return { reason: '오늘은 이미 함께 놀았습니다.' };
+    if (!visiting && where.kind === 'work') return { reason: `${npc.first}(은)는 지금 일하는 중입니다.` };
     const h24 = hour < 5 ? hour + 24 : hour;
     return { options: Object.keys(HANGOUTS).filter((k) => h24 >= HANGOUTS[k][6][0] && h24 < HANGOUTS[k][6][1]) };
   }
@@ -261,7 +261,7 @@ export class Relationships {
     const st = sim.state;
     const [label, , minutes, priceKey, needs, mul] = HANGOUTS[kind];
     const cost = priceKey ? priceOf(sim, priceKey) * 2 : 0;
-    if (cost && !sim.finance.spend(cost, 'fun', `${label} with ${this.npc(id).first}`)) return { ok: false };
+    if (cost && !sim.finance.spend(cost, 'fun', `${this.npc(id).first}와(과) ${label}`)) return { ok: false };
     const rates = {};
     for (const k in needs) rates[k] = (needs[k] / minutes) * 60;
     sim.advance(minutes, { rates, noCollapse: true });
@@ -280,19 +280,19 @@ export class Relationships {
     const sim = this.sim;
     const g = GIFTS.find((x) => x.id === giftId);
     const r = this.rel(id, true);
-    if (r.giftDay === sim.day) return { ok: false, text: 'One gift a day is plenty.' };
-    if (!sim.finance.spend(Math.round(g.price * mod(sim.state, 'priceMul')), 'fun', `Gift: ${g.name}`)) return { ok: false };
+    if (r.giftDay === sim.day) return { ok: false, text: '선물은 하루 하나면 충분합니다.' };
+    if (!sim.finance.spend(Math.round(g.price * mod(sim.state, 'priceMul')), 'fun', `선물: ${g.name}`)) return { ok: false };
     r.giftDay = sim.day;
     const delta = S.gift * g.power * mod(sim.state, 'giftPower') * mod(sim.state, 'relGain');
     this.add(id, delta);
-    return { ok: true, delta, text: `${this.npc(id).first} loves the ${g.name.toLowerCase()}.` };
+    return { ok: true, delta, text: `${this.npc(id).first}(이)가 선물을 아주 좋아합니다.` };
   }
 
   // ---- romance & roommates (optional) --------------------------------------
   askDate(id) {
     const sim = this.sim;
     const r = this.rel(id, true);
-    if (r.dateDay === sim.day) return { ok: false, text: 'Give it some time.' };
+    if (r.dateDay === sim.day) return { ok: false, text: '조금 시간을 두세요.' };
     r.dateDay = sim.day;
     const chance = 0.25 + (r.score - 50) * 0.012 + skillLevel(sim.state, 'charisma') * 0.04;
     if (sim.rng() < chance) {
@@ -300,10 +300,10 @@ export class Relationships {
       r.stage = 'dating';
       r.stageDay = sim.day;
       this.add(id, 8);
-      return { ok: true, text: `${this.npc(id).first} smiles. "I would like that."` };
+      return { ok: true, text: `${this.npc(id).first}(이)가 미소 짓습니다. "좋아요."` };
     }
     this.add(id, -3);
-    return { ok: false, text: '"I think we are better as friends."' };
+    return { ok: false, text: '"우린 친구가 더 나을 것 같아."' };
   }
   makePartner(id) {
     return this.nextStage(id).ok;
@@ -335,11 +335,11 @@ export class Relationships {
     const days = this.sim.day - (r.stageDay ?? r.met ?? 0);
     const cost = next.ring ? Math.round(next.ring * (this.sim.city.priceIndex || 1)) : 0;
     let reason = null;
-    if (need.score && r.score < need.score) reason = `grow closer (${Math.round(r.score)} / ${need.score})`;
-    else if (need.dates && (r.dates || 0) < need.dates) reason = `hang out together more (${r.dates || 0} / ${need.dates} dates)`;
-    else if (need.days && days < need.days) reason = `give it time (${need.days - days} more day${need.days - days > 1 ? 's' : ''})`;
-    else if (next.home && (st.home.type === 'couch' || st.trip)) reason = 'you need a place of your own first';
-    else if (cost && st.money.checking < cost) reason = `save up for the ring (${fmtMoney(cost)})`;
+    if (need.score && r.score < need.score) reason = `더 가까워지기 (${Math.round(r.score)} / ${need.score})`;
+    else if (need.dates && (r.dates || 0) < need.dates) reason = `함께 더 많은 시간 (${r.dates || 0} / ${need.dates}회 데이트)`;
+    else if (need.days && days < need.days) reason = `시간이 필요 (${need.days - days}일 남음)`;
+    else if (next.home && (st.home.type === 'couch' || st.trip)) reason = '먼저 자기만의 공간이 필요합니다';
+    else if (cost && st.money.checking < cost) reason = `반지 비용 저축 (${fmtMoney(cost)})`;
     return { stage: next, ok: !reason, reason, cost };
   }
   /** Take the next step (not the wedding: see wed()). */
@@ -347,8 +347,8 @@ export class Relationships {
     const sim = this.sim;
     const st = sim.state;
     const nx = this.nextStep(id);
-    if (!nx?.ok || nx.stage.wedding) return { ok: false, text: nx?.reason ? `"Maybe soon — ${nx.reason}."` : '"Not yet."' };
-    if (nx.cost && !sim.finance.spend(nx.cost, 'shopping', 'Engagement ring')) return { ok: false, text: '"Maybe soon."' };
+    if (!nx?.ok || nx.stage.wedding) return { ok: false, text: nx?.reason ? `"곧이면 될 거야 — ${nx.reason}."` : '"아직 아니야."' };
+    if (nx.cost && !sim.finance.spend(nx.cost, 'shopping', '약혼반지')) return { ok: false, text: '"곧이면 될 거야."' };
     const r = this.rel(id);
     r.stage = nx.stage.id;
     r.stageDay = sim.day;
@@ -357,7 +357,7 @@ export class Relationships {
     if (nx.stage.home) st.home.roommate = null; // your partner takes the spare room's share
     this.add(id, 4);
     (st.stats.romance ||= {})[nx.stage.id] = sim.day;
-    sim.bus.emit('toast', { icon: nx.stage.icon, title: `${this.npc(id).first} and you: ${nx.stage.label.toLowerCase()}`, text: nx.stage.toast || '', kind: 'good', long: true });
+    sim.bus.emit('toast', { icon: nx.stage.icon, title: `${this.npc(id).first}와(과) 당신: ${nx.stage.label}`, text: nx.stage.toast || '', kind: 'good', long: true });
     sim.achievements?.check();
     return { ok: true, text: nx.stage.line };
   }
@@ -370,8 +370,8 @@ export class Relationships {
     const st = sim.state;
     const w = WEDDINGS.find((x) => x.id === weddingId);
     const nx = this.nextStep(id);
-    if (!w || !nx?.ok || !nx.stage.wedding) return { ok: false, text: nx?.reason ? `"Let's wait — ${nx.reason}."` : '"Not yet."' };
-    if (!sim.finance.spend(this.weddingCost(w), 'fun', `Wedding — ${w.name}`)) return { ok: false, text: '"We can do something smaller."' };
+    if (!w || !nx?.ok || !nx.stage.wedding) return { ok: false, text: nx?.reason ? `"조금 기다리자 — ${nx.reason}."` : '"아직 아니야."' };
+    if (!sim.finance.spend(this.weddingCost(w), 'fun', `결혼식 — ${w.name}`)) return { ok: false, text: '"더 작게 하면 되지."' };
     sim.advance(360, { rates: { social: 14, fun: 12, energy: -4 }, noCollapse: true });
     const guests = this.known(2).filter((n) => n.id !== id && !n.away).slice(0, w.guests);
     for (const n of guests) this.add(n.id, 5);
@@ -383,9 +383,9 @@ export class Relationships {
     st.social.followers += w.followers;
     (st.stats.romance ||= {}).married = sim.day;
     st.stats.wedding = { day: sim.day, kind: w.id, guests: guests.length, with: id };
-    sim.bus.emit('toast', { icon: '💒', title: `You married ${this.npc(id).first}!`, text: `${w.name} · ${guests.length} friends came.`, kind: 'good', long: true });
+    sim.bus.emit('toast', { icon: '💒', title: `${this.npc(id).first}와(과) 결혼했습니다!`, text: `${w.name} · 친구 ${guests.length}명이 왔습니다.`, kind: 'good', long: true });
     sim.achievements?.check();
-    return { ok: true, text: `"Best day of my life." ${w.icon}`, guests: guests.length, followers: w.followers };
+    return { ok: true, text: `"인생 최고의 날." ${w.icon}`, guests: guests.length, followers: w.followers };
   }
   /** Living together in a home you own: your partner pays their half of the mortgage. */
   monthly(sim) {
@@ -393,13 +393,13 @@ export class Relationships {
     const st = sim.state;
     if (!id || !st.home.owned || !st.home.propertyId) return;
     const loan = st.loans.find((l) => l.propertyId === st.home.propertyId);
-    if (loan) sim.finance.earn(Math.round(loan.payment * HOUSEHOLD.share), 'household', `${this.npc(id)?.first || 'Partner'}'s half of the mortgage`);
+    if (loan) sim.finance.earn(Math.round(loan.payment * HOUSEHOLD.share), 'household', `${this.npc(id)?.first || '파트너'}의 대출 분담분`);
   }
   makeRoommate(id) {
     const st = this.sim.state;
     if (st.home.owned || st.home.type === 'couch' || this.level(id) < 3) return false;
     st.home.roommate = id;
-    this.sim.bus.emit('toast', { icon: '🏠', title: `${this.npc(id).first} moved in`, text: 'Your roommate now covers 45% of the rent.', kind: 'good', long: true });
+    this.sim.bus.emit('toast', { icon: '🏠', title: `${this.npc(id).first}(이)가 이사 왔습니다`, text: '룸메이트가 월세의 45%를 부담합니다.', kind: 'good', long: true });
     return true;
   }
 
@@ -410,7 +410,7 @@ export class Relationships {
     if (st.messages.length > 30) st.messages.length = 30;
     this.sim.bus.emit('badge', { app: 'contacts' });
     const n = this.npc(from);
-    this.sim.bus.emit('toast', { icon: '💬', title: n ? `Message from ${n.first}` : 'New message', text, kind: 'info' });
+    this.sim.bus.emit('toast', { icon: '💬', title: n ? `${n.first}의 메시지` : '새 메시지', text, kind: 'info' });
   }
 
   /** Go to a party you were invited to. */
@@ -450,7 +450,7 @@ export class Relationships {
       const roll = sim.rng();
       if (roll < S.awayInvite) this.inviteVisit(n.id);
       else if (roll < S.awayInvite + S.awayVisit && !st.trip && r.visitDay !== day) this.visitYou(n.id);
-      else if (roll < S.awayInvite + S.awayVisit + 0.04) this.message(n.id, pick(sim.rng, [`How is life in ${sim.city.name}? ${n.awayName} misses you.`, 'Walked past our old spot today and thought of you.', 'Call me when you get a minute — so much news!']));
+      else if (roll < S.awayInvite + S.awayVisit + 0.04) this.message(n.id, pick(sim.rng, [`${sim.city.name}에서의 생활은 어때? ${n.awayName}의 나는 네가 그리워.`, '오늘 우리 단골집 앞을 지나다 네 생각이 났어.', '시간 나면 전화해. 할 얘기가 많아!']));
     }
   }
   dailyFriend(sim, day, n, r) {
@@ -459,15 +459,15 @@ export class Relationships {
     if (lvl < 2) return;
     {
       const roll = sim.rng();
-      if (roll < 0.07) this.message(n.id, pick(sim.rng, ['Party tonight — you in? 🎉', 'A few of us are getting together tonight. Come!', 'Rooftop thing tonight. Bring yourself.']), { kind: 'party', day });
-      else if (roll < 0.11) this.message(n.id, pick(sim.rng, ['How is the grind going?', 'Saw something that made me think of you 😄', 'We should catch up soon.']));
+      if (roll < 0.07) this.message(n.id, pick(sim.rng, ['오늘 밤 파티야. 올 거지? 🎉', '오늘 밤 몇 명이 모이기로 했어. 와!', '오늘 밤 옥상 모임 있어. 몸만 와.']), { kind: 'party', day });
+      else if (roll < 0.11) this.message(n.id, pick(sim.rng, ['요즘 일은 어때?', '네 생각나는 걸 봤어 😄', '조만간 만나자.']));
       else if (roll < 0.14 && n.career && CAREER_BY_ID[n.career] && !CAREER_BY_ID[n.career].selfEmployed && !st.flags.referrals?.[n.career] && st.job?.career !== n.career) {
         (st.flags.referrals ||= {})[n.career] = n.id;
-        this.message(n.id, `We have an opening in ${CAREER_BY_ID[n.career].name}. Apply through the Jobs app — I referred you.`);
+        this.message(n.id, `우리 ${CAREER_BY_ID[n.career].name} 쪽에 자리가 났어. 구직 앱으로 지원해. 추천해 둘게.`);
       } else if (roll < 0.17 && lvl >= 3) {
         const cash = Math.round(20 + sim.rng() * 60);
-        sim.finance.earn(cash, 'gift', `${n.first} paid you back`);
-        this.message(n.id, `Sent you ${fmtMoney(cash)} for last time. Thanks for always showing up.`);
+        sim.finance.earn(cash, 'gift', `${n.first}(이)가 갚음`);
+        this.message(n.id, `지난번 거 ${fmtMoney(cash)} 보냈어. 항상 고마워.`);
       }
     }
   }

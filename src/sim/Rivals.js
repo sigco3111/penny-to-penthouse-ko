@@ -8,14 +8,14 @@ import { mulberry32, hashStr, lerp, clamp } from '../core/utils.js';
 
 const R = BALANCE.rivals;
 const TITLES = [
-  ['Barista', 'Courier', 'Receptionist', 'Line Cook', 'Retail Associate'],
-  ['Junior Developer', 'Nurse', 'Electrician', 'Leasing Agent', 'Designer'],
-  ['Analyst', 'Software Developer', 'Sous Chef', 'Sales Agent', 'Producer'],
-  ['Senior Analyst', 'Senior Developer', 'Head Chef', 'Broker', 'Site Foreman'],
-  ['Portfolio Manager', 'Tech Lead', 'Restaurant Manager', 'Creative Director', 'Project Manager'],
-  ['Director', 'Engineering Manager', 'Physician', 'Managing Broker', 'Founder'],
-  ['Managing Director', 'VP of Engineering', 'Showrunner', 'General Contractor', 'Serial Founder'],
-  ['Chief Executive', 'Chief Technology Officer', 'Chief Financial Officer', 'Media Executive', 'Chief of Medicine'],
+  ['바리스타', '택배기사', '안내원', '주방 보조', '판매 직원'],
+  ['주니어 개발자', '간호사', '전기기사', '임대 상담원', '디자이너'],
+  ['애널리스트', '소프트웨어 개발자', '수셰프', '영업 사원', '프로듀서'],
+  ['시니어 애널리스트', '시니어 개발자', '수석 셰프', '브로커', '현장 소장'],
+  ['포트폴리오 매니저', '테크 리드', '레스토랑 매니저', '크리에이티브 디렉터', '프로젝트 매니저'],
+  ['이사', '엔지니어링 매니저', '의사', '대표 브로커', '창업가'],
+  ['상무', '엔지니어링 VP', '쇼러너', '종합 건설업자', '연쇄 창업가'],
+  ['최고경영자', '최고기술책임자', '최고재무책임자', '미디어 임원', '주치의'],
 ];
 const SALARY = [30000, 46000, 66000, 92000, 135000, 190000, 280000, 420000];
 

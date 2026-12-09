@@ -10,13 +10,13 @@ import { CITY_BY_ID } from '../data/cities/index.js';
 import { relLevel } from './Relationships.js';
 
 export const RANK_CATEGORIES = [
-  { id: 'netWorth', name: 'Net Worth', icon: '💰', money: true },
-  { id: 'totalEarned', name: 'Total Earned', icon: '💵', money: true },
-  { id: 'savingsRate', name: 'Savings Rate', icon: '🐖', pct: true },
-  { id: 'popularity', name: 'Popularity', icon: '⭐' },
-  { id: 'level', name: 'Career Level', icon: '🪜' },
-  { id: 'homeValue', name: 'Home Value', icon: '🏠', money: true },
-  { id: 'friends', name: 'Friends', icon: '🤝' },
+  { id: 'netWorth', name: '순자산', icon: '💰', money: true },
+  { id: 'totalEarned', name: '총 수입', icon: '💵', money: true },
+  { id: 'savingsRate', name: '저축률', icon: '🐖', pct: true },
+  { id: 'popularity', name: '인기도', icon: '⭐' },
+  { id: 'level', name: '커리어 레벨', icon: '🪜' },
+  { id: 'homeValue', name: '주택 가치', icon: '🏠', money: true },
+  { id: 'friends', name: '친구', icon: '🤝' },
 ];
 
 /** Local provider: the player against the simulated rival residents. */
@@ -64,7 +64,7 @@ export class Rankings {
     return {
       name: st.profile.name,
       cityId: st.cityId,
-      title: sim.jobs?.title() || (bizLevel ? 'Business owner' : 'Between jobs'),
+      title: sim.jobs?.title() || (bizLevel ? '사업주' : '구직 중'),
       netWorth: Math.round(sim.finance.netWorth()),
       totalEarned: Math.round(st.stats.totalEarned),
       savingsRate: inc > 0 ? Math.max(-1, (inc - exp) / inc) : 0,
