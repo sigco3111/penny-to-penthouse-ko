@@ -12,13 +12,13 @@ export class PhotoMode {
     this.active = false;
     this.el = h(
       'div.photo-bar.hidden',
-      h('div.photo-info', h('b', '📷 Photo mode'), (this.tagsEl = h('span.photo-tags'))),
-      h('div.photo-help.muted.small', 'Drag to frame · scroll to zoom · the clock is paused'),
+      h('div.photo-info', h('b', '📷 사진 모드'), (this.tagsEl = h('span.photo-tags'))),
+      h('div.photo-help.muted.small', '드래그로 구도 · 스크롤로 줌 · 시계는 멈춥니다'),
       h(
         'div.photo-btns',
-        btn('💾 Save photo', () => this.save(), 'small'),
-        (this.postBtn = btn('📲 Post', () => this.post(), 'small primary')),
-        btn('✕ Exit (H)', () => this.toggle(false), 'small'),
+        btn('💾 사진 저장', () => this.save(), 'small'),
+        (this.postBtn = btn('📲 게시', () => this.post(), 'small primary')),
+        btn('✕ 나가기 (H)', () => this.toggle(false), 'small'),
       ),
     );
     this.flash = h('div.photo-flash');
@@ -64,7 +64,7 @@ export class PhotoMode {
         if ((ev.spot.x - p.x) ** 2 + (ev.spot.z - p.z) ** 2 < 30 * 30) {
           mult += 0.5;
           tags.push(ev.def.icon + ' ' + ev.def.name);
-          bits.push('at the ' + ev.def.name);
+          bits.push('장소: ' + ev.def.name);
           break;
         }
       }
@@ -72,17 +72,17 @@ export class PhotoMode {
     if (!g.inside && g.city.bridge && onWalkway(g.city.bridge, p.x, p.z) >= 0) {
       mult += 0.5;
       tags.push('🌉 ' + g.city.bridge.name);
-      bits.push('on the ' + g.city.bridge.name);
+      bits.push('장소: ' + g.city.bridge.name);
     }
     if (!g.inside && g.zooLife?.inside(p)) {
       mult += 0.4;
       tags.push('🦒 Zoo');
-      bits.push('at the zoo');
+      bits.push('동물원에서');
     }
     if (st.pet && g.pet.active && g.pet.mesh.visible && (g.pet.pos.x - p.x) ** 2 + (g.pet.pos.z - p.z) ** 2 < 8 * 8) {
       mult += 0.35;
       tags.push('🐕 ' + st.pet.name);
-      bits.push('with ' + st.pet.name + ' 🐕');
+      bits.push('함께: ' + st.pet.name + ' 🐕');
     }
     let light = null;
     if (!g.inside && ((hr >= 18.3 && hr < 20) || (hr >= 6 && hr < 7.5))) {
@@ -96,11 +96,11 @@ export class PhotoMode {
     const wx = g.weather.info;
     if (!g.inside && /snow/i.test(wx.label)) {
       mult += 0.25;
-      tags.push('❄️ Snow');
+      tags.push('❄️ 눈');
     }
     if (ctx.inHome) {
-      bits.push('home sweet home');
-      tags.push('🏠 Home');
+      bits.push('우리 집이 최고');
+      tags.push('🏠 집');
     }
     const where = g.inside ? g.inside.place.name : g.city.districtAt(p.x, p.z).name;
     const caption = (light ? light + ' ' : '') + (bits.length ? bits.join(' ') : 'in ' + where) + (light || bits.length ? '' : ' 📸');

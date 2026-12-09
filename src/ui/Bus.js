@@ -28,10 +28,10 @@ export class BusRides {
   }
 
   interactable(p) {
-    if (this.wait) return { label: '🚌 Waiting for the bus… (walk away to give up)', action: null };
+    if (this.wait) return { label: '🚌 버스를 기다리는 중… (멀어지면 취소)', action: null };
     const s = this.nearestStop(p);
     if (!s) return null;
-    return { label: '🚌 Wait for the bus', action: () => this.start(s) };
+    return { label: '🚌 버스 기다리기', action: () => this.start(s) };
   }
 
   start(stop) {
@@ -127,10 +127,10 @@ export class BusRides {
       if (e.district !== last) rows.push(h('div.map-district', e.district.name));
       last = e.district;
       const minutes = Math.round(6 + e.d / 16);
-      rows.push(btn(`🚏  ${e.name}  ·  ${minutes} min  ·  ${pass ? '🎟️ pass' : fmtMoney(fare)}`, () => this.ride(stop, e, minutes, pass ? 0 : fare, el)));
+      rows.push(btn(`🚏  ${e.name}  ·  ${minutes}분  ·  ${pass ? '🎟️ 정기권' : fmtMoney(fare)}`, () => this.ride(stop, e, minutes, pass ? 0 : fare, el)));
     }
     const el = dialog(game, {
-      title: '🚌 The bus pulls in',
+      title: '🚌 버스가 들어옵니다',
       body: h(
         'div.menu-col',
         h('div.muted', `"어디로 갈까요?" 문이 열립니다. 정류장을 고르세요. 버스는 전철보다 느리지만 모든 거리에 섭니다.${pass ? ' 승차권으로 요금이 무료입니다.' : ''}`),
@@ -146,7 +146,7 @@ export class BusRides {
     const sim = game.sim;
     if (fare && !sim.finance.spend(fare, 'transit', '버스 요금')) return;
     game.closeOverlay(el);
-    game.events.emit('toast', { icon: '🚌', title: `Bus to ${e.name}`, text: `${fare ? fmtMoney(fare) + ' fare. ' : ''}You grab a window seat and watch the city roll by.`, kind: 'info' });
+    game.events.emit('toast', { icon: '🚌', title: `${e.name}행 버스`, text: `${fare ? '요금 ' + fmtMoney(fare) + '. ' : ''}창가에 앉아 지나가는 도시를 바라봅니다.`, kind: 'info' });
     const c = game.city;
     const startK = nearestKerb(c, from);
     const endK = nearestKerb(c, e.stop);

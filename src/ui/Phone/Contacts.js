@@ -59,7 +59,7 @@ export const ContactsApp = {
     const texted = r.textDay === sim.day;
     const ho = rel.hangoutOptions(n.id);
     root.append(
-      btn('‹ All contacts', () => ((this.open = null), refresh()), 'small'),
+      btn('‹ 모든 연락처', () => ((this.open = null), refresh()), 'small'),
       h('div.card.hero', h('div.big', n.name), h('div.muted.small', `${n.job} · ${PERSONALITY[n.personality].label} · ${n.age}세`), h('div.muted.small', `관심사: ${n.interests.map((i) => SKILL_BY_ID[i]?.name || i).join(', ')}`), relBar(r.score), rel.stageOf(n.id) ? h('div.small', `${rel.stageOf(n.id).icon} ${rel.stageOf(n.id).label}${rel.nextStep(n.id) ? ` · 다음: ${rel.nextStep(n.id).stage.action}${rel.nextStep(n.id).ok ? ' (직접 만나서 물어보세요)' : ` — ${rel.nextStep(n.id).reason}`}` : ''}`) : null),
       n.away ? row({ icon: '📍', title: `${n.awayName}에 거주`, sub: rel.inTown(n) ? `오늘 같은 도시에 있습니다. 의미 있는 시간을 보내세요.` : '이제 장거리입니다. 문자와 전화가 우정을 지킵니다. 멀어진 우정은 더 빨리 흐려집니다.' }) : row({ icon: '📍', title: game.npcs.whereText(n), sub: '직접 찾아가야 제대로 대화할 수 있습니다.' }),
       section(
@@ -113,7 +113,7 @@ export const ContactsApp = {
               ? h('div.good.small', '다녀왔습니다. 좋은 밤이었습니다.')
               : canParty
                 ? hour >= 17
-                  ? btn('🎉 Go to the party (3 h)', async () => {
+                  ? btn('🎉 파티 가기 (3시간)', async () => {
                       game.phone.close();
                       let res;
                       await game.fade(() => {

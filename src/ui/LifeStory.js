@@ -6,7 +6,7 @@ import { lifeStory, canRetire, PERKS, saveLegacy } from '../sim/LifeStory.js';
 import { fmtDay } from '../core/Clock.js';
 import { fmtMoney } from '../core/utils.js';
 
-const PART_LABELS = { wealth: '💰 Wealth', career: '💼 Career', people: '🤝 People', achievements: '🏅 Achievements', fame: '⭐ Fame' };
+const PART_LABELS = { wealth: '💰 자산', career: '💼 커리어', people: '🤝 사람들', achievements: '🏅 업적', fame: '⭐ 명성' };
 
 export function openLifeStory(game) {
   const sim = game.sim;
@@ -16,7 +16,7 @@ export function openLifeStory(game) {
   const stat = (k, v) => h('div.ls-stat', h('div.ls-stat-v', v), h('div.muted.small', k));
   const body = h(
     'div.life-story',
-    h('div.ls-head', h('div.ls-name', s.name), h('div.muted', `Age ${s.age} · ${s.city} · ${s.years} year${s.years === 1 ? '' : 's'} (${s.days} days)`)),
+    h('div.ls-head', h('div.ls-name', s.name), h('div.muted', `나이 ${s.age} · ${s.city} · ${s.years}년 (${s.days}일)`)),
     h('div.ls-score', h('div.ls-score-icon', L.icon), h('div', h('div.ls-score-n', String(L.score)), h('div.ls-grade', `레거시 점수 · ${L.grade}`))),
     h(
       'div.ls-parts',
@@ -26,24 +26,24 @@ export function openLifeStory(game) {
     h('div.sec-title', '랭킹'),
     h(
       'div.ls-ranks',
-      s.ranks.map((r) => h('div.ls-rank', h('span', `${r.icon} ${r.name}`), h('b', r.rank ? `#${r.rank} of ${r.of}` : '—'))),
+      s.ranks.map((r) => h('div.ls-rank', h('span', `${r.icon} ${r.name}`), h('b', r.rank ? `${r.of}명 중 #${r.rank}` : '—'))),
     ),
     h('div.sec-title', '타임라인'),
     h(
       'div.ls-timeline',
       s.timeline.map((e) => h('div.ls-event' + (e.minor ? '.minor' : ''), h('span.ls-day', fmtDay(e.day)), h('span.ls-icon', e.icon), h('span', e.text))),
     ),
-    rt.ok ? h('div.tip', rt.early ? '🏖️ You have reached financial independence: you can retire early.' : '🏖️ You have reached retirement age.') : h('div.muted.small', `🏖️ ${rt.reason}`),
+    rt.ok ? h('div.tip', rt.early ? '🏖️ 경제적 자립에 도달했습니다. 조기 은퇴할 수 있습니다.' : '🏖️ 은퇴 연령에 도달했습니다.') : h('div.muted.small', `🏖️ ${rt.reason}`),
   );
   const el = dialog(game, {
-    title: '📖 Life Story',
+    title: '📖 인생 이야기',
     wide: true,
     cls: 'life-story-dlg',
     body,
     buttons: [
       btn('닫기', () => game.closeOverlay(el)),
       btn(
-        '🏖️ Retire & start a New Life',
+        '🏖️ 은퇴하고 새 인생 시작',
         async () => {
           if (!canRetire(sim).ok) return;
           if (!(await confirmBox(game, { title: '은퇴할까요?', text: `${s.name}의 이야기는 레거시 점수 ${L.score}로 여기서 끝납니다. 저장은 슬롯에 남습니다. 다음 인생이 물려받을 것 하나를 고르세요.`, yes: '은퇴' }))) return;
@@ -62,7 +62,7 @@ function pickPerk(game) {
   const sim = game.sim;
   const st = sim.state;
   const el = dialog(game, {
-    title: '🎁 What does your next life inherit?',
+    title: '🎁 다음 인생은 무엇을 물려받을까요?',
     closable: false,
     body: h(
       'div.menu-col',

@@ -103,7 +103,7 @@ export const GoalsApp = {
             ),
           ),
         ),
-        h('div.tip', '💡 Finish all three for a bonus and keep your streak alive — five days in a row unlocks an achievement.'),
+        h('div.tip', '💡 세 가지를 모두 완료하면 보너스를 받고 연속 기록이 이어집니다. 5일 연속 달성하면 업적이 열립니다.'),
       );
     } else if (this.tab === 'goals') {
       const list = sim.goals.list();

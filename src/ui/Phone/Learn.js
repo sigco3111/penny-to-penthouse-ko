@@ -73,10 +73,10 @@ export const LearnApp = {
             h('div.big', `${p.icon} ${p.name}`),
             h('div.bar', h('div.bar-fill', { style: { width: (en.done / p.sessions) * 100 + '%', background: 'var(--accent)' } })),
             h('div.muted.small', `${en.done} of ${p.sessions} classes · one per day, 8 AM–8 PM, at ${college?.name || 'the college'}`),
-            h('div.row', college ? btn('📍 GPS to campus', () => (game.map.setWaypoint(college), phone.close()), 'small') : null),
+            h('div.row', college ? btn('📍 캠퍼스까지 안내', () => (game.map.setWaypoint(college), phone.close()), 'small') : null),
           ),
         );
-      } else root.append(h('div.tip', '💡 Degrees and licences unlock the upper half of every career ladder. You can pay up front or take a student loan.'));
+      } else root.append(h('div.tip', '💡 학위와 자격증은 모든 커리어 사다리의 윗부분을 열어 줍니다. 선납하거나 학자금 대출을 받을 수 있습니다.'));
       for (const p of PROGRAMS) {
         const can = edu.canEnroll(p.id);
         const cost = edu.tuition(p.id);
@@ -116,7 +116,7 @@ export const LearnApp = {
             return row({ icon: o.icon, title: o.name, sub: `레슨 ${o.lessons}개 · ${SKILL_BY_ID[o.skill].name}${o.min ? ` · 레벨 ${o.min} 필요` : ''}`, right: btn(fmtMoney(o.price), () => (edu.buyOnline(o.id), refresh()), 'small' + (locked ? ' disabled' : ' primary')) });
           }),
         ),
-        h('div.tip', '💡 Study anywhere from your phone — up to two lessons per course a day.'),
+        h('div.tip', '💡 휴대폰으로 어디서나 공부하세요. 과목당 하루 최대 두 수업.'),
       );
     } else {
       const inv = state.inventory.books;

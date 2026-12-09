@@ -80,7 +80,7 @@ export const InvestApp = {
     const hist = state.market.hist[a.sym];
     const c30 = mk.change(a.sym, 28);
     root.append(
-      btn('‹ Back', () => ((this.open = null), (this.form = null), refresh()), 'small'),
+      btn('‹ 뒤로', () => ((this.open = null), (this.form = null), refresh()), 'small'),
       h('div.card.hero', h('div.muted.small', `${KIND[a.kind]} · ${a.sym}`), h('div.big', a.name), h('div.row.between', h('b', fmtMoney(price)), h('span.' + (c30 >= 0 ? 'good' : 'bad'), `이번 달 ${pct(c30)}`)), lineChart(hist, { color: c30 >= 0 ? '#4fd18b' : '#ff6b6b', fill: true })),
       h('div.muted.small', a.desc),
       a.div ? kv('수익률', `연 ${(a.div * 100).toFixed(1)}%, 월 지급`) : null,

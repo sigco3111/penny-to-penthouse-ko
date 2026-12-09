@@ -26,7 +26,7 @@ export const EMOTE_RATES = {
 
 export function openEmotes(game) {
   const el = dialog(game, {
-    title: '🎭 Actions',
+    title: '🎭 행동',
     body: h(
       'div.emote-grid',
       EMOTES.map((e) =>

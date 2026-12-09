@@ -187,7 +187,7 @@ export class Game {
     this.objectiveOverride = () => this.tutorial.objective();
     this.goalObjective = () => {
       const g = this.sim.goals.current();
-      return g ? [`Goal: ${g.def.name}`, `${Math.round(g.pct * 100)}% there. Open Goals on your phone for details.`] : null;
+      return g ? [`목표: ${g.def.name}`, `${Math.round(g.pct * 100)}% there. Open Goals on your phone for details.`] : null;
     };
     this.inside = null; // { place, home, layout } while in an interior
     this._focus = new THREE.Vector3();
@@ -485,7 +485,7 @@ export class Game {
     this.closeAllOverlays();
     this.photoMode.toggle(false);
     const dest = getCity(cityId);
-    const card = h('div.travel-card', h('div.travel-plane', '✈️'), h('div.travel-title', cityId === st.cityId ? `Flying home to ${dest.name}` : `Flying to ${dest.name}`), h('div.travel-sub', `${Math.floor(minutes / 60)}h ${minutes % 60}m · window seat · snacks served`));
+    const card = h('div.travel-card', h('div.travel-plane', '✈️'), h('div.travel-title', cityId === st.cityId ? `${dest.name}(으)로 귀가 비행 중` : `${dest.name}(으)로 비행 중`), h('div.travel-sub', `${Math.floor(minutes / 60)}시간 ${minutes % 60}분 · 창가 좌석 · 간식 제공`));
     this.ui.append(card);
     await this.fade(async () => {
       await new Promise((r) => setTimeout(r, 1500));
@@ -507,7 +507,7 @@ export class Game {
     });
     card.remove();
     const host = this.sim.trips.arrive(cityId);
-    if (host) this.events.emit('toast', { icon: '🤗', title: `${host.first} meets you at arrivals`, text: `Your first ${BALANCE.social.hostNights} hotel nights are on ${host.first}. Hang out from Contacts while you're here.`, kind: 'good', long: true });
+    if (host) this.events.emit('toast', { icon: '🤗', title: `${host.first} meets you at arrivals`, text: `첫 ${BALANCE.social.hostNights}박의 호텔비는 ${host.first}이(가) 냅니다. 여기 있는 동안 연락처 앱에서 만나보세요.`, kind: 'good', long: true });
     else this.events.emit('toast', st.trip ? { icon: '🛬', title: `${dest.name}에 오신 것을 환영합니다!`, text: `${this.city.placeById.hotel?.name}에 방이 예약됐습니다. 웨이포인트를 따라가세요. 귀가 비행기는 공항에서 언제든 탈 수 있습니다.`, kind: 'good', long: true } : { icon: '🏠', title: '집이 최고야', text: `${dest.name}(으)로 돌아왔습니다.`, kind: 'good' });
     this.saveNow(true);
   }
@@ -518,7 +518,7 @@ export class Game {
     if (st.money.checking < q.total) return this.events.emit('toast', { icon: '🚚', title: '이사 비용 부족', text: `이사에는 초기 비용 ${fmtMoney(q.total)}이 필요합니다. 먼저 입출금 계좌로 돈을 옮기세요.`, kind: 'bad' });
     this.closeAllOverlays();
     this.photoMode.toggle(false);
-    const card = h('div.travel-card', h('div.travel-plane', '🚚'), h('div.travel-title', `Moving to ${q.to.name}`), h('div.travel-sub', `The movers load the truck · ${Math.floor(q.minutes / 60)}h ${q.minutes % 60}m flight · a new chapter`));
+    const card = h('div.travel-card', h('div.travel-plane', '🚚'), h('div.travel-title', `${q.to.name}(으)로 이사하는 중`), h('div.travel-sub', `이삿짐을 싣는 중 · ${Math.floor(q.minutes / 60)}시간 ${q.minutes % 60}분 비행 · 새로운 챕터`));
     this.ui.append(card);
     let res = null;
     await this.fade(async () => {
@@ -537,7 +537,7 @@ export class Game {
     if (!res?.ok) return this.events.emit('toast', { icon: '🚚', title: '이사 취소', text: res?.reason || '', kind: 'bad' });
     this.sim.achievements?.check();
     const jobLine = st.job ? `직장이 함께 전근됐습니다 (${this.sim.jobs.title()}).` : '구직 앱에서 일자리를 찾으세요. 경력은 그대로 인정됩니다.';
-    this.events.emit('toast', { icon: '🏙️', title: `Welcome to your new life in ${q.to.name}!`, text: `${res.type.name} in ${q.district.name}. ${jobLine} Old friends are a text or a call away.`, kind: 'good', long: true });
+    this.events.emit('toast', { icon: '🏙️', title: `${q.to.name}에서의 새 삶을 환영합니다!`, text: `${res.type.name} in ${q.district.name}. ${jobLine} Old friends are a text or a call away.`, kind: 'good', long: true });
     this.saveNow(true);
   }
 
@@ -562,7 +562,7 @@ export class Game {
   }
 
   locationLabel() {
-    if (this.inside) return this.inside.home ? `Home · ${this.inside.place.district.name}` : this.inside.place.name;
+    if (this.inside) return this.inside.home ? `집 · ${this.inside.place.district.name}` : this.inside.place.name;
     const d = this.city.districtAt(this.player.pos.x, this.player.pos.z);
     return `${this.weather.info.icon} ${d.name}, ${this.city.cfg.name}`;
   }
@@ -908,7 +908,7 @@ export class Game {
     this.hud.show(true);
     this.mode = 'play';
     this.input.gameplay = true;
-    this.hud.hint('move', 'WASD to move · Shift to run · drag the mouse to look around · Tab opens your phone', 10);
+    this.hud.hint('move', 'WASD 이동 · Shift 달리기 · 마우스 드래그 시점 · Tab 휴대폰', 10);
   }
 
   saveMeta() {
@@ -937,7 +937,7 @@ export class Game {
         text: full ? '공간을 확보하세요. 오래된 슬롯을 삭제하거나 이 게임을 파일로보내세요.' : '이 브라우저가 저장소를 차단하고 있습니다 (시크릿 창인가요?). 잃지 않으려면 게임을 파일로보내세요.',
         kind: 'bad',
         long: true,
-        action: { label: full ? '💾 Manage saves' : '⬇ Export to file', run: () => (full ? openSlots(this, 'save') : exportSave(this.state, this.saveMeta())) },
+        action: { label: full ? '💾 세이브 관리' : '⬇ 파일로보내기', run: () => (full ? openSlots(this, 'save') : exportSave(this.state, this.saveMeta())) },
       });
     }
     this.events.emit('slotsChanged');
@@ -948,7 +948,7 @@ export class Game {
     if (this.sim?.headless) return;
     const text =
       c.kind === 'hospital'
-        ? `Your health gave out. You spent ${c.hours} hours in hospital.`
+        ? `건강이 한계에 다다랐습니다. 병원에서 ${c.hours}시간을 보냈습니다.`
         : c.kind === 'hunger'
           ? '배고픔으로 기절해 응급실에서 깨어났습니다.'
           : '과로로 쓰러져 응급실에서 깨어났습니다.';
@@ -959,7 +959,7 @@ export class Game {
       const hosp = this.city.placeById.hospital || this.homePlace();
       this.placePlayerAt(hosp);
       dialog(this, {
-        title: c.kind === 'hospital' ? '🏥 Hospitalised' : '🚑 You collapsed',
+        title: c.kind === 'hospital' ? '🏥 입원' : '🚑 쓰러졌습니다',
         body: h('div', h('p', text), h('p.bad', `의료비: ${fmtMoney(c.bill)}`), h('p.muted', '욕구 수치를 주시하세요. 오른쪽 위 기분 링에 마우스를 올리면 됩니다.')),
         buttons: [btn('OK', () => this.closeTop(), 'primary')],
       });
@@ -1010,9 +1010,9 @@ export class Game {
     this.playerRig.group.add(this.bikeMesh);
     if (def.moto && this.playerRig.bones?.head) this.playerRig.bones.head.add((this.helmetMesh = helmet(def.color)));
     this.audio?.play(def.moto ? 'bump' : 'click');
-    if (def.skate) this.hud.hint('skate', 'Skating: W push · S slow down · A/D carve · Space to ollie. Ride up the quarter pipes at the skate park! G (or E) to step off.', 9);
+    if (def.skate) this.hud.hint('skate', '스케이트보드: W 밀기 · S 감속 · A/D 카빙 · Space 올리. 스케이트 파크의 쿼터 파이프를 타 보세요! 내리려면 G(또는 E).', 9);
     else if (def.moto) this.hud.hint('moto', 'W 가속 · S 브레이크 · A/D 조향. 내리려면 G(또는 E). 교통에 주의하세요!', 9);
-    else this.hud.hint('bike', 'On the bike: W pedal · S brake · A/D steer. Press G (or E) to get off.', 9);
+    else this.hud.hint('bike', '자전거: W 페달 · S 브레이크 · A/D 조향. 내리려면 G(또는 E).', 9);
   }
 
   /** Get off the bike. A rented one is charged by time when docked. */
@@ -1133,13 +1133,13 @@ export class Game {
   /** T: wait / skip time. */
   openWait() {
     const opts = [
-      [30, '30 minutes'],
-      [60, '1 hour'],
-      [180, '3 hours'],
-      [360, '6 hours'],
+      [30, '30분'],
+      [60, '1시간'],
+      [180, '3시간'],
+      [360, '6시간'],
     ];
     const el = dialog(this, {
-      title: '⏳ Wait',
+      title: '⏳ 기다리기',
       body: h(
         'div.menu-col',
         h('div.muted', `It is ${fmtClock(this.state.time.total)}. Time passes while you wait — your needs keep dropping.`),

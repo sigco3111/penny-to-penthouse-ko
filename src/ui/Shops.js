@@ -27,13 +27,13 @@ function item(icon, title, sub, price, onBuy, opts = {}) {
     'div.slot',
     h('div.lrow-icon', icon),
     h('div.grow', h('div.slot-name', title), sub ? h('div.muted.small', sub) : null),
-    opts.owned ? h('span.pill.trait', opts.owned) : btn(price ? fmtMoney(price) : opts.label || 'Free', onBuy, 'small primary'),
+    opts.owned ? h('span.pill.trait', opts.owned) : btn(price ? fmtMoney(price) : opts.label || '무료', onBuy, 'small primary'),
   );
 }
 
 /** Friends-and-family discount earned through a friend who works at this kind of shop. */
 const disc = (game, place) => game.state.flags.discounts?.[place.type] || 1;
-const discNote = (game, place) => (disc(game, place) < 1 ? h('div.good.small', '⭐ Friends-and-family discount applied: 15% off.') : null);
+const discNote = (game, place) => (disc(game, place) < 1 ? h('div.good.small', '⭐ 지인 할인 적용: 15% 할인.') : null);
 
 const effects = (id) =>
   Object.entries(ACTIVITIES[id].needs)
@@ -77,7 +77,7 @@ export const SERVICES = {
     const pi = (game.sim.city.priceIndex || 1) * mod(st, 'priceMul') * disc(game, place);
     body.append(
       discNote(game, place),
-      h('div.muted', `You have ${st.inventory.meals} portions at home. A home-cooked meal costs a fraction of eating out.`),
+      h('div.muted', `집에 ${st.inventory.meals}인분이 있습니다. 집밥은 외식의 몇 분의 1 가격입니다.`),
       item('🥫', '푸드뱅크 상자', foodBankBlock(game.sim) || '6인분, 무료 — 아무것도 묻지 않습니다', 0, () => {
         if (foodBank(game.sim)) {
           game.events.emit('toast', { icon: '🥫', title: '푸드뱅크 상자', text: '버틸 수 있게 6인분을 드립니다. 힘든 주는 누구에게나 옵니다.', kind: 'good' });
@@ -102,7 +102,7 @@ export const SERVICES = {
       h('div.muted', '좋은 옷은 면접에 도움이 되고 게시물 인기도 올려줍니다. 옷장에서 언제든 갈아입을 수 있습니다.'),
       OUTFITS.filter((o) => o.price > 0).map((o) => {
         const owned = st.inventory.outfits.includes(o.id);
-        return item(o.icon, o.name, `Style ${o.style} · ${o.desc}`, Math.round(o.price * pm), () => {
+        return item(o.icon, o.name, `스타일 ${o.style} · ${o.desc}`, Math.round(o.price * pm), () => {
           if (!game.sim.finance.spend(Math.round(o.price * pm), 'shopping', o.name)) return;
           st.inventory.outfits.push(o.id);
           st.flags.newOutfit = true;
@@ -186,7 +186,7 @@ export const SERVICES = {
       );
     } else body.append(h('div.muted', '학위와 자격증은 모든 커리어의 정상을 열어줍니다. 등록할 과정을 고르세요.'));
     body.append(
-      btn('🎓  Browse programmes', () => {
+      btn('🎓  프로그램 둘러보기', () => {
         game.closeAllOverlays();
         LearnApp.tab = 'college';
         game.phone.open('learn');

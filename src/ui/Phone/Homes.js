@@ -55,7 +55,7 @@ export const HomesApp = {
         kv('쾌적함', `${Math.round(t.comfort * 100)}%`),
         kv('스타일 점수', String(Math.round(hm.styleScore || 0))),
         sim.rel.livesWith() ? kv('동거인', `${sim.rel.npc(sim.rel.livesWith())?.name || '—'} · 생활비 50/50 분담`) : hm.roommate ? kv('룸메이트', sim.rel.npc(hm.roommate)?.name || '—') : null,
-        btn('📍 GPS home', () => (game.map.setWaypoint(place), phone.close()), 'small'),
+        btn('📍 집까지 안내', () => (game.map.setWaypoint(place), phone.close()), 'small'),
         state.vehicles.length
           ? section(
               '차고',
@@ -75,7 +75,7 @@ export const HomesApp = {
               ),
             )
           : null,
-        h('div.tip', hm.owned ? '💡 Press B inside to build: walls, floors, paint and furniture. Style raises mood, popularity and resale value.' : '💡 Renters can place furniture (B inside your home) but not move walls. Buying builds equity instead of paying a landlord.'),
+        h('div.tip', hm.owned ? '💡 집 안에서 B를 눌러 꾸미세요. 벽, 바닥, 페인트, 가구. 스타일은 기분, 인기도, 되팔기 가격을 올립니다.' : '💡 세입자는 가구만 놓을 수 있고 (집 안에서 B) 벽은 바꿀 수 없습니다. 구매하면 집주인에게 낼 월세 대신 자산이 쌓입니다.'),
       );
     } else if (this.tab === 'rent') {
       root.append(districtPicker());
@@ -111,7 +111,7 @@ export const HomesApp = {
         const t = HOME_BY_ID[l.type];
         root.append(row({ icon: t.icon, title: `${t.name} · ${l.address}`, sub: `${t.size[0]}×${t.size[1]} m${t.floors > 1 ? ' · 2층' : ''} · 계약금 ${fmtMoney(l.price * 0.1)}~`, right: fmtMoney(l.price, { compact: true }), onclick: () => ((this.open = l.id), refresh()) }));
       }
-      root.append(h('div.tip', '💡 Listings change every month. Prices rise in booms and dip in recessions.'));
+      root.append(h('div.tip', '💡 매물은 매달 바뀝니다. 가격은 호황에 오르고 불황에 내립니다.'));
     } else if (this.tab === 'move') {
       this.relocation(root, game, sim, state, refresh);
     } else {
@@ -134,10 +134,10 @@ export const HomesApp = {
             remote ? kv('관리인', fee ? `월 ${fmtMoney(fee)} (월세의 ${Math.round(BALANCE.realEstate.managerFee * 100)}%)` : `임대되면 월세의 ${Math.round(BALANCE.realEstate.managerFee * 100)}%`) : null,
             h(
               'div.biz-actions',
-              !home && !p.rented ? btn('🔑 Rent it out', () => (re.rentOut(p.id), refresh()), 'small primary') : null,
+              !home && !p.rented ? btn('🔑 임대하기', () => (re.rentOut(p.id), refresh()), 'small primary') : null,
               p.rented && !remote ? btn('임대 중단', () => (re.stopRenting(p.id), refresh()), 'small') : null,
               !home && !remote
-                ? btn('🏠 Move in', async () => {
+                ? btn('🏠 입주하기', async () => {
                     if (await confirmBox(game, { title: '여기로 입주할까요?', text: p.rented ? '세입자 계약이 끝나고 여기가 내 집이 됩니다.' : '여기가 내 집이 됩니다.', yes: '입주' })) {
                       re.moveIn(p.id);
                       refresh();
@@ -145,7 +145,7 @@ export const HomesApp = {
                   }, 'small')
                 : null,
               !home
-                ? btn('🏷 Sell', async () => {
+                ? btn('🏷 판매', async () => {
                     if (await confirmBox(game, { title: `${p.address}를 팔까요?`, text: `매각가 ${fmtMoney(p.value)}, 수수료 6%${mort ? `, 대출 상환 ${fmtMoney(mort.balance)}` : ''}.`, yes: '판매', danger: true })) {
                       re.sell(p.id);
                       refresh();
@@ -164,7 +164,7 @@ export const HomesApp = {
   compare(here, to, sim, state) {
     const pct = (r) => {
       const d = Math.round((r - 1) * 100);
-      return d === 0 ? 'about the same' : `${d > 0 ? '+' : ''}${d}%`;
+      return d === 0 ? '비슷함' : `${d > 0 ? '+' : ''}${d}%`;
     };
     const tone = (r, goodHigh) => (Math.abs(r - 1) < 0.02 ? '' : (r > 1) === goodHigh ? 'good' : 'bad');
     const pr = (to.priceIndex || 1) / (here.priceIndex || 1);
@@ -258,9 +258,9 @@ export const HomesApp = {
           kv('임대 시', `월 수입 ≈ ${fmtMoney(q.rentEstimate)}`, 'good'),
         ),
         q.approved ? null : h('div.bad.small', q.reason),
-        afford ? null : h('div.bad.small', `You have ${fmtMoney(state.money.checking)} in checking — move savings over or keep saving.`),
+        afford ? null : h('div.bad.small', `입출금 계좌에 ${fmtMoney(state.money.checking)}이(가) 있습니다. 저축을 옮기거나 더 모으세요.`),
       ),
-      h('div.row', btn('🏠 Buy & move in', () => buy('live'), 'grow primary' + (afford && q.approved ? '' : ' disabled')), btn('🔑 Buy to rent out', () => buy('rent'), 'grow' + (afford && q.approved ? '' : ' disabled'))),
+      h('div.row', btn('🏠 사서 입주하기', () => buy('live'), 'grow primary' + (afford && q.approved ? '' : ' disabled')), btn('🔑 Buy to rent out', () => buy('rent'), 'grow' + (afford && q.approved ? '' : ' disabled'))),
     );
   },
 };

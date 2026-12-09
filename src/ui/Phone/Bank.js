@@ -53,8 +53,8 @@ export const BankApp = {
           row({ icon: '🐖', title: '저축', sub: `연 ${(BALANCE.bank.savingsAPY * 100).toFixed(1)}% · 이자 월 지급`, right: money(m.savings) }),
           h(
             'div.row',
-            h('button.btn.small.grow', { onclick: () => ((this.form = this.form === 'save' ? null : 'save'), refresh()) }, '→ Move to savings'),
-            h('button.btn.small.grow', { onclick: () => ((this.form = this.form === 'take' ? null : 'take'), refresh()) }, '← Move to checking'),
+            h('button.btn.small.grow', { onclick: () => ((this.form = this.form === 'save' ? null : 'save'), refresh()) }, '→ 저축으로 옮기기'),
+            h('button.btn.small.grow', { onclick: () => ((this.form = this.form === 'take' ? null : 'take'), refresh()) }, '← 입출금으로 옮기기'),
           ),
           this.form === 'save'
             ? amountPicker({ max: Math.max(0, m.checking), label: '저축하기', onConfirm: (v) => (fin.transfer('checking', 'savings', v), (this.form = null), refresh()) })
@@ -92,7 +92,7 @@ export const BankApp = {
           ),
         );
       });
-      root.append(h('div.tip', '💡 A healthy budget keeps rent under a third of income and saves at least 20%.'));
+      root.append(h('div.tip', '💡 건강한 예산은 월세를 수입의 3분의 1 이하로, 저축은 20% 이상으로 유지합니다.'));
     } else if (this.tab === 'taxes') {
       this.taxes(root, sim, state, refresh);
     } else {
@@ -175,7 +175,7 @@ export const BankApp = {
         this.form === l.id ? amountPicker({ max: Math.min(l.balance, Math.max(0, state.money.checking)), label: '추가 상환', chips: [500, 2000, 10000], onConfirm: (v) => (loans.payExtra(l.id, v), (this.form = null), refresh()) }) : null,
       ]),
       state.loans.length ? h('div.muted.small', '대출을 눌러 추가 상환하세요. 추가 상환분은 미래 이자가 사라집니다.') : null,
-      h('button.btn.small', { onclick: () => ((this.form = this.form === 'apply' ? null : 'apply'), (this.loanAmt = null), refresh()) }, '🤝 Apply for a personal loan'),
+      h('button.btn.small', { onclick: () => ((this.form = this.form === 'apply' ? null : 'apply'), (this.loanAmt = null), refresh()) }, '🤝 개인 대출 신청'),
       this.form === 'apply'
         ? h(
             'div.amount',
@@ -218,17 +218,17 @@ export const BankApp = {
     }
     const util = utilization(state);
     return section(
-      'Credit',
+      '신용',
       h('div.card', score, scoreBar),
       h(
         'div.card',
-        h('div.row.between', h('span', '💳 Summit Rewards Card'), h('b.' + (card.balance > 0 ? 'bad' : ''), fmtMoney(-card.balance))),
+        h('div.row.between', h('span', '💳 서밋 리워드 카드'), h('b.' + (card.balance > 0 ? 'bad' : ''), fmtMoney(-card.balance))),
         h('div.bar', h('div.bar-fill', { style: { width: util * 100 + '%', background: util > 0.8 ? 'var(--bad)' : util > 0.3 ? 'var(--accent)' : 'var(--good)' } })),
         h('div.muted.small', `한도 ${fmtMoney(card.limit)} 중 ${Math.round(util * 100)}% 사용 · 연 ${(card.apr * 100).toFixed(1)}%${card.minDue ? ` · 최소 납부 ${fmtMoney(card.minDue)}` : ''}`),
         card.balance > 0
           ? h(
               'div.row',
-              card.minDue ? h('button.btn.small.grow', { onclick: () => (payCard(sim, card.minDue), refresh()) }, `Pay minimum`) : null,
+              card.minDue ? h('button.btn.small.grow', { onclick: () => (payCard(sim, card.minDue), refresh()) }, `최소금액 납부`) : null,
               h('button.btn.small.primary.grow', { onclick: () => (payCard(sim, card.balance), refresh()) }, `${fmtMoney(Math.min(card.balance, Math.max(0, state.money.checking)))} 납부`),
             )
           : h('div.good.small', '전액 납부 — 이자 없음. 좋습니다.'),

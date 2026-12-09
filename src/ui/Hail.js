@@ -23,10 +23,10 @@ export class TaxiHail {
   }
 
   interactable(p) {
-    if (this.cab) return this.t > 0 ? { label: '🚕 A cab is on its way…', action: null } : { label: '🚕 Get in the taxi', action: () => this.destinations() };
+    if (this.cab) return this.t > 0 ? { label: '🚕 택시가 오고 있습니다…', action: null } : { label: '🚕 택시 타기', action: () => this.destinations() };
     const k = this.kerb(p);
     if (!k) return null;
-    return { label: '🚕 Hail a taxi', action: () => this.hail(k) };
+    return { label: '🚕 택시 부르기', action: () => this.hail(k) };
   }
 
   hail(k) {
@@ -86,7 +86,7 @@ export class TaxiHail {
     const keys = game.city.places.filter((q) => !q.minor && !q.station && q.type !== 'home' && q.type !== 'zoo').sort((a, b) => a.name.localeCompare(b.name));
     const list = [home, game.city.zoo?.place, ...keys].filter(Boolean).slice(0, 18);
     const el = dialog(game, {
-      title: '🚕 "Where to?"',
+      title: '🚕 "어디로 갈까요?"',
       body: h(
         'div.menu-col',
         h('div.muted', '기사가 미터기를 누릅니다. 문 앞까지, 거리별 요금.'),

@@ -55,7 +55,7 @@ export const JobsApp = {
         h('div.muted.small', `${c.icon} ${employerName(game, c.id)}`),
         h('div.big', def.title),
         h('div', h('b.good', `${fmtMoney(sim.jobs.annualSalary())}`), h('span.muted', ` / year · weekdays ${fmtHour(def.hours[0])}–${fmtHour(def.hours[1])}`)),
-        def.tips ? h('div.muted.small', '+ tips paid in cash after every shift') : null,
+        def.tips ? h('div.muted.small', '+ 매 근무 후 팁은 현금 지급') : null,
       ),
       row({ icon: '🕘', title: sim.jobs.nextShiftText(), sub: '시작 후 20분 안에 도착하세요. 안쪽 업무 공간에서 E를 누르세요.', right: place ? h('button.btn.small', { onclick: () => (game.map.setWaypoint(place), phone.close()) }, '📍 GPS') : null }),
       section(
@@ -101,7 +101,7 @@ export const JobsApp = {
   },
 
   openings(root, game, sim, state, refresh, phone) {
-    root.append(h('div.tip', `💡 ${game.city.cfg.name} pays extra in: ${game.city.cfg.topIndustries.join(', ')}.`));
+    root.append(h('div.tip', `💡 ${game.city.cfg.name}에서는 다음 분야가 추가 수당: ${game.city.cfg.topIndustries.join(', ')}.`));
     for (const o of sim.jobs.openings()) {
       const c = o.career;
       const boost = game.city.cfg.industries?.[c.id];
@@ -113,7 +113,7 @@ export const JobsApp = {
           h('div.muted.small', `${employerName(game, c.id)} · ${c.name}${boost > 1 ? ` · 🔥 +${Math.round((boost - 1) * 100)}% in this city` : ''}`),
           h('div.muted.small', `평일 ${fmtHour(o.def.hours[0])}–${fmtHour(o.def.hours[1])}${o.def.tips ? ' · 팁 있음' : ''} · ${c.blurb}`),
           o.missing.length ? h('div.bad.small', `필요: ${o.missing.join(', ')}`) : null,
-          o.referral ? h('div.good.small', '⭐ A friend referred you — better odds.') : null,
+          o.referral ? h('div.good.small', '⭐ 친구의 추천이 있습니다. 합격 확률이 올라갑니다.') : null,
           h(
             'div.row.between',
             h('span.muted.small', o.current ? '현재 직장' : o.wait ? `${o.wait}일 후 재지원 가능` : o.qualified ? `좋은 답변 시 합격률 ≈ ${Math.round(clamp(sim.jobs.baseChance(c.id, o.level) + 0.2, 0.05, 0.97) * 100)}%` : ''),

@@ -53,7 +53,7 @@ export const BeatCut = {
         miss++;
         ctx.sfx('error');
       }
-      msg.textContent = ok ? '✅ Clean cut' : '❌ Off beat';
+      msg.textContent = ok ? '✅ 깔끔한 컷' : '❌ 박자 어긋남';
       msg.className = 'trade-msg ' + (ok ? 'good' : 'bad');
       place();
     }

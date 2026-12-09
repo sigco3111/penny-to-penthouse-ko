@@ -30,7 +30,7 @@ export class TitleScreen {
           btn('크레딧', () => openCredits(game)),
         ),
       ),
-      h('div.title-foot', 'A life simulation by Quan Bui · Built with Claude'),
+      h('div.title-foot', 'Quan Bui의 인생 시뮬레이션 · Claude로 제작'),
     );
   }
 

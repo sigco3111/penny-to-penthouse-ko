@@ -12,7 +12,7 @@ export const GigsApp = {
   icon: '🛵',
   color: 'linear-gradient(135deg,#f59e0b,#ef6a3a)',
   render(root, { game, sim, state, refresh }) {
-    root.append(h('div.tip', '💡 Side hustles pay the same day. Each can be done once a day; 12% is withheld for tax.'));
+    root.append(h('div.tip', '💡 부업은 당일 지급됩니다. 각각 하루 한 번, 세금 12%가 원천징수됩니다.'));
     for (const id in HUSTLES) {
       const g = HUSTLES[id];
       const why = sim.hustles.blocked(id);
@@ -74,12 +74,12 @@ export const VenturesApp = {
               await game.fade(() => biz.work(b.id));
               game.events.emit('toast', { icon: t.icon, title: `${b.name}에서 근무`, text: '평판이 오르고 오늘 장사가 더 잘될 것입니다.', kind: 'good' });
             }, 'small' + (why ? ' disabled' : ' primary')),
-            btn('➕ Hire', () => (biz.hire(b.id), refresh()), 'small' + (b.staff >= b.level + 1 ? ' disabled' : '')),
+            btn('➕ 고용', () => (biz.hire(b.id), refresh()), 'small' + (b.staff >= b.level + 1 ? ' disabled' : '')),
             btn('➖ Let go', () => (biz.fire(b.id), refresh()), 'small' + (b.staff ? '' : ' disabled')),
             btn(`📣 마케팅 ${fmtMoney(biz.marketingCost(b))}`, () => (biz.market(b.id), refresh()), 'small' + (b.cash >= biz.marketingCost(b) ? '' : ' disabled')),
             b.level < BUSINESS.maxLevel ? btn(`⬆ 확장 ${fmtMoney(biz.upgradeCost(b))}`, () => (biz.upgrade(b.id), refresh()), 'small') : null,
-            btn('💵 Take profit', () => ((this.form = this.form === b.id ? null : b.id), refresh()), 'small' + (b.cash >= 1 ? '' : ' disabled')),
-            btn('🏷 Sell', async () => {
+            btn('💵 수익 인출', () => ((this.form = this.form === b.id ? null : b.id), refresh()), 'small' + (b.cash >= 1 ? '' : ' disabled')),
+            btn('🏷 판매', async () => {
               const price = Math.round(biz.valueOf(b) * 0.9);
               if (await confirmBox(game, { title: `${b.name}을(를) 팔까요?`, text: `매수자가 ${fmtMoney(price)}을(를) 제시했습니다 (사업 소득으로 과세).`, yes: '판매', danger: true })) {
                 biz.sell(b.id);
@@ -96,14 +96,14 @@ export const VenturesApp = {
       root.append(
         section(
           list.length ? '또 다른 벤처 시작' : '사업 시작',
-          list.length ? null : h('div.tip', '💡 Be your own boss. Profit depends on your skills, staffing and reputation — and bad months can sink you. Keep a cash cushion.'),
+          list.length ? null : h('div.tip', '💡 당신이 사장입니다. 수익은 스킬, 직원, 평판에 달렸고 부진한 달에는 가라앉을 수 있습니다. 비상 현금을 확보하세요.'),
           BUSINESS_TYPES.map((t) => {
             const cost = biz.startCost(t.id);
             return h(
               'div.card.job',
               h('div.row.between', h('b', `${t.icon} ${t.name}`), h('b', fmtMoney(cost))),
               h('div.muted.small', t.desc),
-              h('div.muted.small', `Key skills: ${Object.keys(t.skills).join(', ')} · risk: ${t.vol > 0.7 ? 'very high' : t.vol > 0.4 ? 'high' : t.vol > 0.25 ? 'medium' : 'low'}`),
+              h('div.muted.small', `핵심 스킬: ${Object.keys(t.skills).join(', ')} · 리스크: ${t.vol > 0.7 ? '매우 높음' : t.vol > 0.4 ? '높음' : t.vol > 0.25 ? '보통' : '낮음'}`),
               h('div.row.between', h('span.muted.small', state.money.checking >= cost ? '감당할 수 있습니다' : `입출금 계좌에 ${fmtMoney(cost - state.money.checking)} 더 필요`), btn('창업', async () => {
                 if (await confirmBox(game, { title: `${t.name}을(를) 시작할까요?`, text: `창업 자금 ${fmtMoney(cost)}이(가) 오늘 입출금 계좌에서 빠져나갑니다.`, yes: '창업' })) {
                   biz.start(t.id);

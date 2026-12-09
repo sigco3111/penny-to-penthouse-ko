@@ -26,14 +26,14 @@ export function flightsService(game, place, body) {
         'div.slot',
         h('div.lrow-icon', goingHome ? '🏠' : '✈️'),
         h('div.grow', h('div.slot-name', goingHome ? `${c.name}의 집으로` : c.name), h('div.muted.small', `${dur(f.minutes)} · ${f.km.toLocaleString()} km · ${goingHome ? '내 침대로' : `호텔 1박 ${fmtMoney(hotelRate(c.id))}`}`)),
-        btn(`Fly · ${fmtMoney(fare)}`, () => {
+        btn(`비행 · ${fmtMoney(fare)}`, () => {
           if (!sim.finance.spend(fare, 'transit', `${c.name}행 비행기`)) return;
           game.travelTo(c.id, f.minutes);
         }, 'small primary'),
       ),
     );
   }
-  if (st.job) body.append(h('div.tip', '💡 Your job keeps going while you travel: missed weekday shifts lower your performance. Weekends are perfect for trips.'));
+  if (st.job) body.append(h('div.tip', '💡 여행 중에도 직장은 돌아갑니다. 평일 근무를 빠지면 성과가 떨어집니다. 주말이 여행에 딱입니다.'));
 }
 
 export function hotelService(game, place, body) {
@@ -47,7 +47,7 @@ export function hotelService(game, place, body) {
   if (inRoom) {
     if (!st.trip && staying)
       body.append(
-        btn('🧳  Check out', () => {
+        btn('🧳  체크아웃', () => {
           st.flags.hotelUntil = 0;
           game.closeTop();
           game.leaveInterior();
@@ -55,8 +55,8 @@ export function hotelService(game, place, body) {
       );
   } else if (staying) {
     body.append(
-      h('div.good', '🔑 Your room is ready.'),
-      btn('🛏️  Go up to your room', () => {
+      h('div.good', '🔑 방이 준비됐습니다.'),
+      btn('🛏️  방으로 올라가기', () => {
         game.closeTop();
         game.enterHotelRoom(place);
       }, 'primary'),
@@ -82,7 +82,7 @@ export function hotelService(game, place, body) {
         addNeed(sim, 'hunger', 45);
         addNeed(sim, 'fun', 8);
       });
-      game.events.emit('toast', { icon: '🍳', title: '룸서비스', text: 'Eggs, pastries and fresh orange juice on a silver tray. Fancy.', kind: 'good' });
+      game.events.emit('toast', { icon: '🍳', title: '룸서비스', text: '은쟁반에 담긴 계란, 페이스트리, 갓 짠 오렌지 주스. 근사합니다.', kind: 'good' });
     }),
   );
 }

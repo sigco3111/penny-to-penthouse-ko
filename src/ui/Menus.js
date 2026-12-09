@@ -47,13 +47,13 @@ export function openPause(game) {
     title: '일시정지',
     body: h(
       'div.menu-col',
-      btn('▶  Resume', () => game.closeOverlay(el), 'primary'),
-      btn('💾  Save game', () => openSlots(game, 'save')),
-      btn('📂  Load game', () => openSlots(game, 'load')),
-      btn('⚙️  Settings', () => openSettings(game)),
-      btn('🎮  Controls', () => openControls(game)),
-      btn('📖  Life Story', () => openLifeStory(game)),
-      btn('🚪  Quit to title', async () => {
+      btn('▶  계속하기', () => game.closeOverlay(el), 'primary'),
+      btn('💾  게임 저장', () => openSlots(game, 'save')),
+      btn('📂  게임 불러오기', () => openSlots(game, 'load')),
+      btn('⚙️  설정', () => openSettings(game)),
+      btn('🎮  조작법', () => openControls(game)),
+      btn('📖  인생 이야기', () => openLifeStory(game)),
+      btn('🚪  타이틀로', async () => {
         if (await confirmBox(game, { title: '타이틀로 나갈까요?', text: '진행 상황은 먼저 저장됩니다.', yes: '저장하고 나가기' })) {
           game.saveNow();
           game.toTitle();
@@ -76,21 +76,21 @@ export function openControls(game) {
         h(
           'div.kv.bind-row',
           h('span', a.label),
-          btn(listening === a.id ? 'Press a key…' : keyName(input.keyFor(a.id)), () => {
+          btn(listening === a.id ? '키를 누르세요…' : keyName(input.keyFor(a.id)), () => {
             listening = listening === a.id ? null : a.id;
             render();
           }, 'small' + (listening === a.id ? ' primary' : '') + (input.bindings[a.id] && input.bindings[a.id] !== a.key ? ' rebound' : '')),
         ),
       ),
       h('div.kv', h('span.muted', 'Arrow keys move · mouse drag / pointer lock orbits · wheel zooms · Esc pauses')),
-      btn('↺ Reset keys to defaults', () => {
+      btn('↺ 키를 기본값으로 되돌리기', () => {
         game.settings.set('keys', {});
         listening = null;
         render();
       }, 'small'),
       h('div.sec-title', pad ? `컨트롤러 — ${(input.pad.id || 'connected').split('(')[0].trim()}` : '컨트롤러 (연결하고 아무 버튼이나 누르세요)'),
-      h('div.kv', h('span', h('kbd', 'Left stick')), h('span.muted', '걷기 / 운전')),
-      h('div.kv', h('span', h('kbd', 'Right stick')), h('span.muted', '시점 돌리기')),
+      h('div.kv', h('span', h('kbd', '왼쪽 스틱')), h('span.muted', '걷기 / 운전')),
+      h('div.kv', h('span', h('kbd', '오른쪽 스틱')), h('span.muted', '시점 돌리기')),
       h('div.kv', h('span', h('kbd', 'D-pad ↑ ↓ / LT')), h('span.muted', '줌')),
       ...PAD_BUTTONS.map(([, , name, what]) => h('div.kv', h('span', h('kbd', name)), h('span.muted', what))),
     );
@@ -126,7 +126,7 @@ export function openCredits(game) {
       h('div.muted', '무일푼에서 시작해, 모든 것을 이루세요.'),
       h('p', '기획·개발: ', h('b', 'Quan Bui'), ' (GitHub: DQuanBui)'),
       h('p', 'Claude (Fable 5.2)와 VS Code로 제작.'),
-      h('p.muted', 'Engine: Three.js + Vite. All art, cities, characters and sound are generated procedurally at runtime. Every business and brand in the game is fictional.'),
+      h('p.muted', '엔진: Three.js + Vite. 모든 아트, 도시, 캐릭터, 사운드는 실행 시점에 절차적으로 생성됩니다. 게임 속 모든 기업과 브랜드는 허구입니다.'),
     ),
   });
 }

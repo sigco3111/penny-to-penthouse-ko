@@ -181,7 +181,7 @@ export class CharacterCreator {
   buildDom() {
     this.el = h('div.creator');
     this.panel = h('div.creator-panel');
-    this.el.append(this.panel, (this.hint = h('div.creator-hint', 'Drag to rotate · scroll the panel for more options')));
+    this.el.append(this.panel, (this.hint = h('div.creator-hint', '드래그로 회전 · 패널을 스크롤하면 더 많은 옵션')));
     this.game.ui.append(this.el);
     const cv = this.game.canvas;
     this._down = (e) => {

@@ -48,11 +48,11 @@ function openTickets(game) {
   const weekly = Math.round(fare * 11.7);
   const has = (st.transitPass || 0) > sim.day;
   const el = dialog(game, {
-    title: '🎫 Ticket machine',
+    title: '🎫 발매기',
     body: h(
       'div.menu-col',
       h('div.muted', has ? `무제한 승차권이 ${st.transitPass - sim.day}일 남았습니다. 찍고 타기만 하세요.` : `1회 이용료는 ${fmtMoney(fare)}입니다. 자주 탄다면? 7일 무제한 승차권은 약 12번만 타도 본전입니다.`),
-      btn(`🎟️  7-day unlimited · ${fmtMoney(weekly)}`, () => {
+      btn(`🎟️  7일 무제한 · ${fmtMoney(weekly)}`, () => {
         if (!sim.finance.spend(weekly, 'transit', `${cfg.transit?.name || '대중교통'} 7일 승차권`)) return;
         st.transitPass = Math.max(st.transitPass || 0, sim.day) + 7;
         game.audio?.play('cash');
@@ -126,7 +126,7 @@ export function openSleep(game, q) {
   };
   const wake = [6, 7, 8, 9].map((hr) => [hr, hoursUntil(st, hr)]).filter(([, hrs]) => hrs >= 2 && hrs <= 12);
   const el = dialog(game, {
-    title: '🛏️ Sleep',
+    title: '🛏️ 잠자기',
     body: h(
       'div.menu-col',
       h('div.muted', `에너지 ${Math.round(st.needs.energy)}/100. 이 침대는 시간당 약 ${rate.toFixed(0)}의 에너지를 회복합니다${q > 1.1 ? '. 좋은 침대는 확실히 다릅니다' : ''}.`),
@@ -140,11 +140,11 @@ export function openSleep(game, q) {
 function openFridge(game, q) {
   const st = game.state;
   const el = dialog(game, {
-    title: '🧊 Fridge',
+    title: '🧊 냉장고',
     body: h(
       'div.menu-col',
       h('div.muted', st.inventory.meals > 0 ? `음식 ${st.inventory.meals}인분이 있습니다.` : '비어 있습니다. 장을 보세요(지도의 🛒). 집밥이 외식보다 훨씬 쌉니다.'),
-      btn('🥪  Quick meal  ·  15 min', () => (game.closeOverlay(el), runActivity(game, 'eat_home', { q, atHome: game.inside?.home })), st.inventory.meals > 0 ? '' : 'disabled'),
+      btn('🥪  간단한 식사  ·  15분', () => (game.closeOverlay(el), runActivity(game, 'eat_home', { q, atHome: game.inside?.home })), st.inventory.meals > 0 ? '' : 'disabled'),
       h('div.muted.small', '레인지로 제대로 된 요리를 하세요. 더 든든하고 요리 스킬도 오릅니다.'),
     ),
   });
@@ -171,15 +171,15 @@ function openComputer(game, q) {
     }, why ? 'disabled' : '');
   };
   const el = dialog(game, {
-    title: '🖥️ Computer',
-    body: h('div.menu-col', act('code_practice'), gig('freelance'), gig('stream'), act('browse'), btn('🎓  Online courses (Learn app)', () => (game.closeAllOverlays(), game.phone.open('learn')))),
+    title: '🖥️ 컴퓨터',
+    body: h('div.menu-col', act('code_practice'), gig('freelance'), gig('stream'), act('browse'), btn('🎓  온라인 강좌 (학습 앱)', () => (game.closeAllOverlays(), game.phone.open('learn')))),
   });
 }
 
 export function openWardrobe(game) {
   const st = game.state;
   const body = h('div.menu-col');
-  const el = dialog(game, { title: '👚 Wardrobe', body, wide: true });
+  const el = dialog(game, { title: '👚 옷장', body, wide: true });
   const render = () => {
     const owned = ['starter', ...st.inventory.outfits];
     body.replaceChildren(
@@ -200,7 +200,7 @@ export function openWardrobe(game) {
               }, 'small primary'),
         );
       }),
-      owned.length < 2 ? h('div.muted.small', `Buy more outfits at the clothing store (👕 on the map). ${OUTFITS.length - 1} to collect.`) : null,
+      owned.length < 2 ? h('div.muted.small', `의류 매장(지도의 👕)에서 옷을 더 사세요. ${OUTFITS.length - 1}벌 남음.`) : null,
     );
   };
   render();
@@ -235,7 +235,7 @@ export function openShift(game, place) {
     early: `근무 시간은 ${range}입니다. 시작 1시간 전부터 올 수 있습니다.`,
     missed: `근무 시간이었습니다 (${range}). 지금은 너무 늦었습니다.`,
     ready: `근무 시간은 ${range}입니다. 준비됐나요?`,
-    late: `You are ${Math.round(info.lateBy * 60)} minutes late (shift ${range}). You will be paid less and your manager noticed.`,
+    late: `${Math.round(info.lateBy * 60)}분 늦었습니다 (근무 시간 ${range}). 급여가 깎이고 매니저가 알아챘습니다.`,
   }[info.status];
   const go = async (play) => {
     game.closeOverlay(el);
@@ -257,7 +257,7 @@ function shiftSummary(game, r) {
   const j = game.state.job;
   const perf = j ? clamp(j.perf, 0, 100) : 0;
   dialog(game, {
-    title: r.fired ? '📦 Shift over' : r.promoted ? '🚀 Promoted!' : '✅ Shift complete',
+    title: r.fired ? '📦 근무 종료' : r.promoted ? '🚀 승진!' : '✅ 근무 완료',
     body: h(
       'div.col',
       h('div.kv', h('span.muted', '근무 시간'), h('span', r.hours.toFixed(1))),
@@ -266,10 +266,10 @@ function shiftSummary(game, r) {
       h('div.kv', h('span.muted', '성과'), h('span.' + (r.perf >= 0 ? 'good' : 'bad'), (r.perf >= 0 ? '+' : '') + r.perf.toFixed(0))),
       j ? h('div', h('div.muted.small', `다음 평가까지 — ${Math.round(perf)}/100`), h('div.bar', h('div.bar-fill', { style: { width: perf + '%', background: 'var(--accent)' } }))) : null,
       r.late ? h('div.bad.small', '지각했습니다. 시작 후 20분 안에 도착하면 패널티가 없습니다.') : null,
-      r.promoted ? h('div.good', `You are now ${r.promoted}.`) : null,
+      r.promoted ? h('div.good', `이제 ${r.promoted}입니다.`) : null,
       r.raise ? h('div.good.small', r.blocked ? `연봉이 올랐습니다. 승진에는 아직 필요: ${r.blocked.join(', ')}.` : '연봉이 올랐습니다.') : null,
       r.fired ? h('div.bad', '성과가 너무 낮아 해고됐습니다.') : null,
     ),
-    buttons: [btn('Continue', () => game.closeTop(), 'primary')],
+    buttons: [btn('계속', () => game.closeTop(), 'primary')],
   });
 }

@@ -93,14 +93,14 @@ function chooseHair(game, place, it, price) {
   const el = dialog(game, { title: `✂️ ${place.name}`, body, wide: true });
   const render = () => {
     body.replaceChildren(
-      h('div.muted', '"What are we doing today?"'),
+      h('div.muted', '"오늘은 어떻게 해 드릴까요?"'),
       h('div.sec-title', '스타일'),
       h('div.chips', HAIR_STYLES.map((s) => h('button.chip' + (look.hair === s ? '.active' : ''), { onclick: () => ((look.hair = s), render()) }, label(s)))),
       h('div.sec-title', '색상'),
       h('div.swatches', HAIR_COLORS.map((c) => h('button.swatch' + (look.hairColor === c ? '.active' : ''), { style: { background: c }, onclick: () => ((look.hairColor = c), render()) }))),
       h('div.sec-title', '수염'),
       h('div.chips', FACIAL_HAIR.map((s) => h('button.chip' + (look.facial === s ? '.active' : ''), { onclick: () => ((look.facial = s), render()) }, label(s)))),
-      btn(`Get the cut · ${fmtMoney(price)}`, () => {
+      btn(`커트하기 · ${fmtMoney(price)}`, () => {
         if (!sim.finance.spend(price, 'shopping', `헤어컷 · ${place.name}`)) return;
         game.closeOverlay(el);
         game.closeTop();
@@ -135,14 +135,14 @@ export function schoolService(game, place, body) {
   };
   body.append(h('div.muted', '학교 사무실은 커피와 크레용 냄새가 납니다. 문 옆에 자원봉사 신청서가 붙어 있습니다.'));
   body.append(
-    btn(done('volunteerDay') ? '📚  Reading buddy (done today)' : '📚  Volunteer as a reading buddy  ·  2 h', () => {
+    btn(done('volunteerDay') ? '📚  책 읽기 도우미 (오늘 완료)' : '📚  책 읽기 봉사  ·  2시간', () => {
       if (done('volunteerDay')) return;
       act('volunteerDay', 120, { social: 14, fun: 8 }, '수줍은 2학년 아이가 용 이야기 한 챕터를 통째로 읽어줍니다. 둘 다 내내 웃었습니다.', () => (st.stats.volunteered = (st.stats.volunteered || 0) + 1));
     }),
   );
   if (st.job) {
     body.append(
-      btn(done('careerDay') ? '🎤  Career day talk (done today)' : '🎤  Give a career day talk  ·  1 h', () => {
+      btn(done('careerDay') ? '🎤  진로의 날 강연 (오늘 완료)' : '🎤  진로의 날 강연  ·  1시간', () => {
         if (done('careerDay')) return;
         act('careerDay', 60, { social: 10, fun: 6 }, '스무 개의 손이 질문하느라 번쩍 올라갑니다. 한 아이는 크면 당신 같은 일을 하고 싶답니다.', () => {
           st.social.followers += 40;
@@ -152,7 +152,7 @@ export function schoolService(game, place, body) {
     );
   }
   body.append(
-    btn(`🍪  Buy cookies at the bake sale  ·  ${fmtMoney(Math.round(4 * (sim.city.priceIndex || 1)))}`, () => {
+    btn(`🍪  베이크 세일에서 쿠키 사기  ·  ${fmtMoney(Math.round(4 * (sim.city.priceIndex || 1)))}`, () => {
       if (!sim.finance.spend(Math.round(4 * (sim.city.priceIndex || 1)), 'food', '학교 바자회')) return;
       addNeed(sim, 'hunger', 8);
       addNeed(sim, 'fun', 5);

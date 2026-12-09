@@ -74,7 +74,7 @@ export const Trading = {
       const ok = (dir > 0) === up;
       if (ok) right++;
       else wrong++;
-      msg.textContent = ok ? '✅ Good call' : '❌ Wrong way';
+      msg.textContent = ok ? '✅ 좋은 판단' : '❌ 반대로';
       msg.className = 'trade-msg ' + (ok ? 'good' : 'bad');
       ctx.sfx(ok ? 'cash' : 'error');
       draw(true);

@@ -8,7 +8,7 @@ import { section, row, empty } from './widgets.js';
 
 export const SocialApp = {
   id: 'social',
-  name: 'Pulse',
+  name: '펄스',
   icon: '📸',
   color: 'linear-gradient(135deg,#ff5f8f,#ff9a4a)',
   render(root, { game, sim, state, refresh }) {
@@ -34,7 +34,7 @@ export const SocialApp = {
             right: btn('게시', () => {
               const r = soc.post(k, ctx);
               game.audio?.play('notify');
-              game.events.emit('toast', { icon, title: `${label} posted`, text: `+${fmtNum(r.gain)} followers`, kind: 'good' });
+              game.events.emit('toast', { icon, title: `${label} posted`, text: `팔로워 +${fmtNum(r.gain)}`, kind: 'good' });
               refresh();
             }, 'small primary' + (opts[k] ? ' disabled' : '')),
           }),

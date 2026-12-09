@@ -51,7 +51,7 @@ export class Tutorial {
     const f = this.flags;
     f.active = false;
     const el = dialog(game, {
-      title: '☀️ Your first day',
+      title: '☀️ 첫날',
       closable: false,
       body: h('div', h('p', `지금 가진 것은 ${fmtMoney(game.state.money.checking)}, 월세 방 하나, 그리고 알아가야 할 도시 전부입니다.`), h('p.muted', '2분 안내를 시작할까요? 이동, 폰, 커피 사기, 일자리 구하기, 사람 만나기를 다룹니다.')),
       buttons: [

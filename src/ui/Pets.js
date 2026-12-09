@@ -36,13 +36,13 @@ export function openPet(game) {
     body: h(
       'div.menu-col',
       petCard(game),
-      btn('🤗  Pet and cuddle', () => {
+      btn('🤗  쓰다듬고 안아 주기', () => {
         game.closeOverlay(el);
         game.audio?.play('bark');
         say(sim.pets.cuddle());
       }),
       outside
-        ? btn('🎾  Play fetch', () => {
+        ? btn('🎾  물어오기 놀이', () => {
             game.closeOverlay(el);
             game.audio?.play('throw');
             game.pet.onFetched = () => {
@@ -118,5 +118,5 @@ export function shelterService(game, place, body, refresh) {
       ),
     );
   }
-  body.append(h('div.tip', `💡 A dog costs about ${petFoodCost(sim)} a day in food. They follow you everywhere, wait outside shops and ride along in your car.`));
+  body.append(h('div.tip', `💡 개는 하루 약 ${petFoodCost(sim)}의 사료비가 듭니다. 어디든 따라다니고 가게 밖에서 기다리며 차에도 함께 탑니다.`));
 }

@@ -370,7 +370,7 @@ export class CityMap {
     }
     const district = city.districtAt(x, z);
     if ((this.filter || 'key') === 'transit') {
-      for (const s of this.busStops()) if (Math.hypot(s.x - x, s.z - z) < 14 && (!best || best.d > 6)) return { title: `🚏 ${s.name.replace('Bus stop · ', '')}`, sub: `Bus stop · ${district.name} · wait at the shelter, pick any stop`, place: s };
+      for (const s of this.busStops()) if (Math.hypot(s.x - x, s.z - z) < 14 && (!best || best.d > 6)) return { title: `🚏 ${s.name.replace('Bus stop · ', '')}`, sub: `버스 정류장 · ${district.name} · 쉘터에서 기다리고 아무 정류장이나 고르세요`, place: s };
     }
     if (best) {
       const p = best.p;
@@ -378,7 +378,7 @@ export class CityMap {
     }
     for (const lm of city.landmarks) if (Math.hypot(lm.x - x, lm.z - z) < 30) return { title: `⭐ ${lm.name}`, sub: `랜드마크 · ${district.name}` };
     const Z = city.zoo?.rect;
-    if (Z && x > Z[0] && x < Z[2] && z > Z[1] && z < Z[3]) return { title: `🦁 ${city.zoo.name}`, sub: 'Zoo · tickets at the gate', place: city.zoo.place };
+    if (Z && x > Z[0] && x < Z[2] && z > Z[1] && z < Z[3]) return { title: `🦁 ${city.zoo.name}`, sub: '동물원 · 입구에서 표 구매', place: city.zoo.place };
     const B = city.beach;
     if (B) {
       const [bx0, bz0] = B.at(B.a0, 0);
@@ -388,7 +388,7 @@ export class CityMap {
     const H = city.hills;
     if (H && x > H.rect[0] && x < H.rect[2] && z > H.rect[1] && z < H.rect[3]) return { title: `⛰️ ${H.name}`, sub: '하이킹 코스 · 정상에 망원경', place: city.placeById.hills };
     const b = city.blocks.find((q) => x > q.x0 && x < q.x1 && z > q.z0 && z < q.z1);
-    const KIND = { park: '🌳 Park', sports: '🏀 Sports courts', skate: '🛹 Skate park', campus: '🎓 Campus', school: '🏫 School', airport: '✈️ Airport' };
+    const KIND = { park: '🌳 공원', sports: '🏀 운동장', skate: '🛹 스케이트 파크', campus: '🎓 캠퍼스', school: '🏫 School', airport: '✈️ Airport' };
     if (b && KIND[b.kind]) return { title: KIND[b.kind], sub: district.name };
     if (Math.abs(x) > city.half + 2 || Math.abs(z) > city.half + 2) return { title: city.water.any ? `🌊 ${city.cfg.waterName || '물가'}` : '🌾 빈 들판', sub: '도시 밖' };
     return { title: `📍 ${district.name}`, sub: b ? '도시 블록' : '거리' };

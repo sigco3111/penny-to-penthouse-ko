@@ -78,11 +78,11 @@ function barsChart(flows) {
 }
 
 const ALLOC = [
-  ['cash', '💵 Cash & savings', '#5ab0ff'],
-  ['investments', '📈 Investments', '#4fd18b'],
-  ['property', '🏠 Property', '#ffb347'],
-  ['business', '🏪 Businesses', '#c77dff'],
-  ['vehicles', '🚗 Vehicles', '#9aa3b8'],
+  ['cash', '💵 현금 & 저축', '#5ab0ff'],
+  ['investments', '📈 투자', '#4fd18b'],
+  ['property', '🏠 부동산', '#ffb347'],
+  ['business', '🏪 사업', '#c77dff'],
+  ['vehicles', '🚗 차량', '#9aa3b8'],
 ];
 
 export const AnalyticsApp = {
@@ -117,7 +117,7 @@ export const AnalyticsApp = {
       const gross = assets.reduce((s, a) => s + a.value, 0);
       if (gross > 0) {
         const cashPct = bd.cash / gross;
-        root.append(h('div.tip', cashPct > 0.7 && gross > 5000 ? '💡 Most of your money is sitting in cash. Investments and property grow faster over the years.' : bd.debt > gross * 0.6 ? '💡 Debt is large next to what you own — extra loan payments save interest.' : '💡 A spread across cash, investments and property weathers bad markets best.'));
+        root.append(h('div.tip', cashPct > 0.7 && gross > 5000 ? '💡 자산 대부분이 현금으로 있습니다. 투자와 부동산이 시간이 지날수록 더 빨리 불어납니다.' : bd.debt > gross * 0.6 ? '💡 자산에 비해 빚이 큽니다. 대출을 더 갚으면 이자를 아낄 수 있습니다.' : '💡 현금, 투자, 부동산에 나눠 두면 하락장을 가장 잘 견딥니다.'));
       }
     } else if (this.tab === 'flow') {
       const flows = monthlyFlows(state);
