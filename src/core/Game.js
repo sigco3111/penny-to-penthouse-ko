@@ -119,7 +119,7 @@ export class Game {
     this.camera = new THREE.PerspectiveCamera(55, 1, 0.15, 3200);
     this.sky = new Sky(this.scene);
     this.input = new Input(this.canvas);
-    this.input.onPad = (on, id) => this.events.emit('toast', on ? { icon: '🎮', title: 'Controller connected', text: `${(id || 'Gamepad').split('(')[0].trim()} — left stick walks, right stick looks. Controls in the pause menu.`, kind: 'info' } : { icon: '🎮', title: 'Controller disconnected', kind: 'info' });
+    this.input.onPad = (on, id) => this.events.emit('toast', on ? { icon: '🎮', title: '컨트롤러 연결됨', text: `${(id || 'Gamepad').split('(')[0].trim()} — 왼쪽 스틱 이동, 오른쪽 스틱 시점. 조작법은 일시정지 메뉴에서.`, kind: 'info' } : { icon: '🎮', title: 'Controller disconnected', kind: 'info' });
     this.player = new PlayerController();
     this.cam = new ThirdPersonCamera(this.camera);
     this.player.onStep = () => this.audio.play(this.inside ? 'stepIn' : 'step');
@@ -382,7 +382,7 @@ export class Game {
       }
     };
     if (this.inside) swap();
-    else this.fade(swap).then(() => this.events.emit('toast', { icon: { spring: '🌸', summer: '☀️', fall: '🍂', winter: '❄️' }[season], title: `${season[0].toUpperCase() + season.slice(1)} has arrived`, text: 'A new season in the city.', kind: 'info' }));
+    else this.fade(swap).then(() => this.events.emit('toast', { icon: { spring: '🌸', summer: '☀️', fall: '🍂', winter: '❄️' }[season], title: `${{spring:'봄',summer:'여름',fall:'가을',winter:'겨울'}[season]}이(가) 왔습니다`, text: '도시에 새 계절이 찾아왔습니다.', kind: 'info' }));
   }
 
   cityWorld() {
@@ -515,7 +515,7 @@ export class Game {
   /** Move permanently to another city (sim/Relocation.js): a new world, a new sim, the same life. */
   async relocate(q, opts = {}) {
     const st = this.state;
-    if (st.money.checking < q.total) return this.events.emit('toast', { icon: '🚚', title: 'Not enough to move', text: `Moving costs ${fmtMoney(q.total)} up front. Move money into checking first.`, kind: 'bad' });
+    if (st.money.checking < q.total) return this.events.emit('toast', { icon: '🚚', title: '이사 비용 부족', text: `이사에는 초기 비용 ${fmtMoney(q.total)}이 필요합니다. 먼저 입출금 계좌로 돈을 옮기세요.`, kind: 'bad' });
     this.closeAllOverlays();
     this.photoMode.toggle(false);
     const card = h('div.travel-card', h('div.travel-plane', '🚚'), h('div.travel-title', `Moving to ${q.to.name}`), h('div.travel-sub', `The movers load the truck · ${Math.floor(q.minutes / 60)}h ${q.minutes % 60}m flight · a new chapter`));
@@ -534,9 +534,9 @@ export class Game {
       this.enterPlace(this.homePlace(), true);
     });
     card.remove();
-    if (!res?.ok) return this.events.emit('toast', { icon: '🚚', title: 'Move cancelled', text: res?.reason || '', kind: 'bad' });
+    if (!res?.ok) return this.events.emit('toast', { icon: '🚚', title: '이사 취소', text: res?.reason || '', kind: 'bad' });
     this.sim.achievements?.check();
-    const jobLine = st.job ? `Your job transferred with you (${this.sim.jobs.title()}).` : 'Find work in the Jobs app — your experience counts.';
+    const jobLine = st.job ? `직장이 함께 전근됐습니다 (${this.sim.jobs.title()}).` : '구직 앱에서 일자리를 찾으세요. 경력은 그대로 인정됩니다.';
     this.events.emit('toast', { icon: '🏙️', title: `Welcome to your new life in ${q.to.name}!`, text: `${res.type.name} in ${q.district.name}. ${jobLine} Old friends are a text or a call away.`, kind: 'good', long: true });
     this.saveNow(true);
   }
@@ -623,10 +623,10 @@ export class Game {
       this.cam.maxDist = 9;
       this.audio?.play('door');
       this.events.emit('entered', { place, home });
-      if (home) this.hud.hint('home', 'This is your place. Walk up to furniture and press E: bed to sleep, fridge to eat, shower to wash.', 9);
-      else if (place.station) this.hud.hint('platform', 'Wait behind the yellow line. When the train stops and opens its doors, press E to board.', 8);
-      else if (PLACE_TYPES[place.type].service) this.hud.hint('counter', 'Walk up to the counter and press E to be served.', 7);
-      if (home) this.hud.hint('buildkey', 'Press B at home to furnish and decorate in build mode.', 8);
+      if (home) this.hud.hint('home', '여기가 내 집입니다. 가구에 다가가 E를 누르세요. 침대는 수면, 냉장고는 식사, 샤워는 씻기.', 9);
+      else if (place.station) this.hud.hint('platform', '노란 선 뒤에서 기다리세요. 열차가 멈추고 문이 열리면 E를 눌러 탑승하세요.', 8);
+      else if (PLACE_TYPES[place.type].service) this.hud.hint('counter', '카운터에 다가가 E를 누르면 주문할 수 있습니다.', 7);
+      if (home) this.hud.hint('buildkey', '집에서 B를 누르면 빌드 모드로 꾸밀 수 있습니다.', 8);
     };
     if (instant) go();
     else this.fade(go);
@@ -661,10 +661,10 @@ export class Game {
       this.refreshInterior();
     });
     this.audio?.play('click');
-    if (st.flags.boxes > 0) this.events.emit('toast', { icon: '📦', title: 'Unpacked a box', text: `Books, mugs and the lamp you forgot you owned. ${st.flags.boxes} to go.`, kind: 'good' });
+    if (st.flags.boxes > 0) this.events.emit('toast', { icon: '📦', title: '상자 하나를 풀었습니다', text: `책, 머그컵, 있었는지도 잊었던 램프. ${st.flags.boxes}개 남음.`, kind: 'good' });
     else {
       st.flags.moodBoost = Math.min(12, (st.flags.moodBoost || 0) + 4);
-      this.events.emit('toast', { icon: '🏡', title: 'All unpacked!', text: 'Pictures up, kettle on. The new place finally feels like home.', kind: 'good', long: true });
+      this.events.emit('toast', { icon: '🏡', title: '짐 풀기 완료!', text: '액자도 걸고 주전자도 올렸습니다. 드디어 새 집이 내 집처럼 느껴집니다.', kind: 'good', long: true });
     }
   }
 
@@ -696,7 +696,7 @@ export class Game {
       this.player.teleport(xc, S.zBot - (S.zBot - S.zTop) * 0.45, 0);
       this.cam.snapBehind(0);
     }
-    this.hud.hint('stairs', to ? 'Upstairs! Walk back down through the opening to go down.' : 'Back on the ground floor.', 4);
+    this.hud.hint('stairs', to ? '위층입니다! 내려가려면 구멍으로 다시 걸어가세요.' : '1층으로 돌아왔습니다.', 4);
   }
 
   /** Two-storey homes: ride the lift pad to the other floor. */
@@ -899,7 +899,7 @@ export class Game {
     if (state.flags.bikeShare) {
       // you were riding a CityCycle when the game was saved: it was returned for you
       state.flags.bikeShare = null;
-      this.events.emit('toast', { icon: '🚲', title: 'CityCycle returned', text: 'Your bike-share ride ended when you left. It was docked for you.', kind: 'info' });
+      this.events.emit('toast', { icon: '🚲', title: '시티사이클 반납됨', text: '자리를 뜨면서 공유 자전거 이용이 끝났습니다. 대신 거치됐습니다.', kind: 'info' });
     }
     this.pet.setPet(state.pet || null);
     this.pet.attach(this.scene);
@@ -926,15 +926,15 @@ export class Game {
     if (ok) recordHallOfFame(this.state, this.sim.rankings.me());
     if (ok) {
       this.saveFailedAt = 0;
-      if (!quiet) this.events.emit('toast', { icon: '💾', title: 'Game saved', text: `Slot ${this.slot}`, kind: 'good' });
+      if (!quiet) this.events.emit('toast', { icon: '💾', title: '게임 저장됨', text: `슬롯 ${this.slot}`, kind: 'good' });
     } else if (!quiet || performance.now() - (this.saveFailedAt || -1e9) > 90000) {
       // even an autosave says so when it fails (but not every minute)
       this.saveFailedAt = performance.now();
       const full = lastSaveError === 'full';
       this.events.emit('toast', {
         icon: '⚠️',
-        title: full ? 'Save failed — browser storage is full' : 'Save failed — browser storage is unavailable',
-        text: full ? 'Free some room: delete an old slot, or export this game to a file.' : 'This browser is blocking storage (a private window?). Export your game to a file so it is not lost.',
+        title: full ? '저장 실패 — 브라우저 저장소가 가득 참' : '저장 실패 — 브라우저 저장소를 사용할 수 없음',
+        text: full ? '공간을 확보하세요. 오래된 슬롯을 삭제하거나 이 게임을 파일로보내세요.' : '이 브라우저가 저장소를 차단하고 있습니다 (시크릿 창인가요?). 잃지 않으려면 게임을 파일로보내세요.',
         kind: 'bad',
         long: true,
         action: { label: full ? '💾 Manage saves' : '⬇ Export to file', run: () => (full ? openSlots(this, 'save') : exportSave(this.state, this.saveMeta())) },
@@ -960,7 +960,7 @@ export class Game {
       this.placePlayerAt(hosp);
       dialog(this, {
         title: c.kind === 'hospital' ? '🏥 Hospitalised' : '🚑 You collapsed',
-        body: h('div', h('p', text), h('p.bad', `Medical bill: ${fmtMoney(c.bill)}`), h('p.muted', 'Keep an eye on your needs — hover the mood ring in the top right.')),
+        body: h('div', h('p', text), h('p.bad', `의료비: ${fmtMoney(c.bill)}`), h('p.muted', '욕구 수치를 주시하세요. 오른쪽 위 기분 링에 마우스를 올리면 됩니다.')),
         buttons: [btn('OK', () => this.closeTop(), 'primary')],
       });
     });
@@ -996,14 +996,14 @@ export class Game {
       sim.state.needs.social = Math.min(100, sim.state.needs.social + 3);
       sim.state.stats.bridgeViews = (sim.state.stats.bridgeViews || 0) + 1;
     });
-    this.events.emit('toast', { icon: '🌉', title: br.name, text: night ? 'The skyline glitters across the water. The cables glow like strings of pearls.' : 'Wind off the water, gulls overhead, the whole skyline laid out in front of you.', kind: 'good', long: true });
+    this.events.emit('toast', { icon: '🌉', title: br.name, text: night ? '물 건너 스카이라인이 반짝입니다. 케이블이 진주 목걸이처럼 빛납니다.' : '물가 바람, 머리 위 갈매기, 스카이라인 전체가 눈앞에 펼쳐집니다.', kind: 'good', long: true });
   }
 
   // ---- bicycles ----------------------------------------------------------------------
   /** Hop on a bike: 'share' (rented at a dock) or your own model. */
   mountBike(kind) {
     if (this.player.riding || this.inside || this.vehicles.driving) return;
-    const def = kind === 'share' ? { ...SHARE, color: SHARE_COLOR, name: 'CityCycle' } : OWN_BIKES[kind] || OWN_BIKES.cruiser;
+    const def = kind === 'share' ? { ...SHARE, color: SHARE_COLOR, name: '시티사이클' } : OWN_BIKES[kind] || OWN_BIKES.cruiser;
     this.player.sitting = false;
     this.player.riding = { max: def.max, accel: def.accel, v: 0, kind, effort: def.effort ?? 1, moto: def.moto || null, skate: !!def.skate, hop: 0 };
     this.bikeMesh = def.skate ? makeBoard(def.color) : def.moto ? makeMoto(def.moto, def.color) : makeBike(def.color);
@@ -1011,7 +1011,7 @@ export class Game {
     if (def.moto && this.playerRig.bones?.head) this.playerRig.bones.head.add((this.helmetMesh = helmet(def.color)));
     this.audio?.play(def.moto ? 'bump' : 'click');
     if (def.skate) this.hud.hint('skate', 'Skating: W push · S slow down · A/D carve · Space to ollie. Ride up the quarter pipes at the skate park! G (or E) to step off.', 9);
-    else if (def.moto) this.hud.hint('moto', 'On your ' + def.name.toLowerCase() + ': W throttle · S brake · A/D steer. Press G (or E) to get off. Watch the traffic!', 9);
+    else if (def.moto) this.hud.hint('moto', 'W 가속 · S 브레이크 · A/D 조향. 내리려면 G(또는 E). 교통에 주의하세요!', 9);
     else this.hud.hint('bike', 'On the bike: W pedal · S brake · A/D steer. Press G (or E) to get off.', 9);
   }
 
@@ -1030,10 +1030,10 @@ export class Game {
       const mins = st.time.total - st.flags.bikeShare.start;
       const extra = Math.max(0, Math.ceil((mins - SHARE.includedMin) / 15)) * SHARE.per15 * pi;
       const stray = atDock ? 0 : SHARE.strayFee * pi;
-      if (extra + stray > 0) this.sim.finance.charge(Math.round((extra + stray) * 100) / 100, 'transit', 'CityCycle ride');
+      if (extra + stray > 0) this.sim.finance.charge(Math.round((extra + stray) * 100) / 100, 'transit', '시티사이클 이용');
       st.flags.bikeShare = null;
       st.stats.bikeRides = (st.stats.bikeRides || 0) + 1;
-      this.events.emit('toast', { icon: '🚲', title: atDock ? 'Bike docked' : 'Bike left outside a dock', text: `${Math.round(mins)} min ride${extra + stray > 0 ? ` · extra ${fmtMoney(extra + stray)}` : ' · no extra charge'}${atDock ? '' : '. Next time, return it to a dock.'}`, kind: atDock ? 'good' : 'warn' });
+      this.events.emit('toast', { icon: '🚲', title: atDock ? '자전거 거치 완료' : '거치대 밖에 두고 내림', text: `${Math.round(mins)}분 이용${extra + stray > 0 ? ` · 추가 요금 ${fmtMoney(extra + stray)}` : ' · 추가 요금 없음'}${atDock ? '' : '. 다음에는 turn it to a dock.'}`, kind: atDock ? 'good' : 'warn' });
     }
   }
 
@@ -1053,10 +1053,10 @@ export class Game {
   rentBike() {
     const st = this.state;
     const price = Math.round(SHARE.unlock * (this.sim.city.priceIndex || 1) * 100) / 100;
-    if (!this.sim.finance.spend(price, 'transit', 'CityCycle unlock')) return;
+    if (!this.sim.finance.spend(price, 'transit', '시티사이클 잠금 해제')) return;
     st.flags.bikeShare = { start: st.time.total };
     this.mountBike('share');
-    this.events.emit('toast', { icon: '🚲', title: 'CityCycle unlocked', text: `First ${SHARE.includedMin} minutes included, then ${fmtMoney(SHARE.per15 * (this.sim.city.priceIndex || 1))} per 15 min. Return it to any dock.`, kind: 'info' });
+    this.events.emit('toast', { icon: '🚲', title: '시티사이클 잠금 해제', text: `처음 ${SHARE.includedMin}분 무료, 이후 15분당 ${fmtMoney(SHARE.per15 * (this.sim.city.priceIndex || 1))}. 아무 거치대에나 반납하세요.`, kind: 'info' });
   }
 
   // ---- benches -------------------------------------------------------------------
@@ -1158,12 +1158,12 @@ export class Game {
   findInteractable() {
     const p = this.player.pos;
     if (this.ride) return null; // in the back of a cab
-    if (this.player.sitting) return { label: 'Stand up', action: () => this.standUp() };
+    if (this.player.sitting) return { label: '일어나기', action: () => this.standUp() };
     if (this.vehicles.driving) return { label: `Get out · ${this.vehicles.mph()} mph`, key: 'F', action: () => this.vehicles.exit() };
     if (this.player.riding) {
       const share = this.player.riding.kind === 'share';
       const dock = share && this.nearestDock(p, 3.2);
-      return { label: dock ? 'Dock the CityCycle' : share ? 'Get off (not at a dock: extra fee)' : `Get off · ${Math.round(this.player.riding.v * 2.237)} mph`, action: () => this.dismountBike(!!dock) };
+      return { label: dock ? '시티사이클 거치' : share ? '내리기 (거치대 아님: 추가 요금)' : `내리기 · ${Math.round(this.player.riding.v * 2.237)} mph`, action: () => this.dismountBike(!!dock) };
     }
     if (!this.inside) {
       const dock = this.nearestDock(p, 2.4);
@@ -1210,7 +1210,7 @@ export class Game {
       const litter = this.trash.interactable(p);
       if (litter) return litter;
       const bench = this.nearestBench(p);
-      if (bench) return { label: 'Sit on the bench', action: () => this.sitOn(bench) };
+      if (bench) return { label: '벤치에 앉기', action: () => this.sitOn(bench) };
     }
     if (!this.inside) {
       const car = this.vehicles.nearest(p);
@@ -1221,7 +1221,7 @@ export class Game {
     if (this.inside) {
       const pt = this.interior.nearest(p);
       if (!pt) return null;
-      if (pt.exit) return { label: this.inside.home ? 'Leave home' : `Leave ${this.inside.place.name}`, action: () => this.leaveInterior() };
+      if (pt.exit) return { label: this.inside.home ? '집 나가기' : `${this.inside.place.name} 나가기`, action: () => this.leaveInterior() };
       if (pt.lift) return { label: pt.label, action: () => this.switchFloor() };
       const label = pt.item?.id === 'room_phone' ? '📞 Call the front desk' : pt.use === 'service' ? `${this.inside.place.label} counter` : pt.label;
       return { label, action: () => useFurniture(this, pt) };
@@ -1312,15 +1312,15 @@ export class Game {
         if (input.pressed('KeyX') && !this.build.active) openEmotes(this);
         if (input.pressed('KeyG')) {
           if (this.player.riding) this.dismountBike(this.player.riding.kind === 'share' && !!this.nearestDock(this.player.pos, 3.2));
-          else if (this.inside) this.events.emit('toast', { icon: '🚲', title: 'Bike', text: 'Go outside to ride.', kind: 'info' });
+          else if (this.inside) this.events.emit('toast', { icon: '🚲', title: '자전거', text: '밖에 나가서 타세요.', kind: 'info' });
           else if (st.bike) this.mountBike(st.bike.model);
-          else this.events.emit('toast', { icon: '🚲', title: 'No bike yet', text: 'Rent a CityCycle at a dock, or buy your own at a bike shop (map: Shops).', kind: 'info' });
+          else this.events.emit('toast', { icon: '🚲', title: '자전거가 없습니다', text: '거치대에서 시티사이클을 빌리거나 자전거 가게에서 사세요 (지도: 상점).', kind: 'info' });
         }
         if (input.pressed('KeyT') && !this.photoMode.active) this.openWait();
         if (this.player.sitting && ['KeyW', 'KeyA', 'KeyS', 'KeyD'].some((k) => input.pressed(k))) this.standUp();
         if (input.pressed('KeyB')) {
           if (this.inside?.home) this.build.enter();
-          else this.events.emit('toast', { icon: '🔨', title: 'Build mode', text: 'Go inside your home first, then press B.', kind: 'info' });
+          else this.events.emit('toast', { icon: '🔨', title: '빌드 모드', text: '먼저 집 안으로 들어간 뒤 B를 누르세요.', kind: 'info' });
         }
         if (input.pressed('KeyE') && this.interactable?.action && this.interactable.key !== 'F') this.interactable.action();
         if (input.pressed('KeyF') && this.interactable?.key === 'F') this.interactable.action();
@@ -1437,7 +1437,7 @@ export class Game {
       this._interactT = 0.12;
       this.interactable = blocked ? null : this.findInteractable();
       this.hud.setPrompt(this.interactable ? this.interactable.label : null, this.interactable?.action ? this.interactable.key || 'E' : '✕');
-      if (this.interactable) this.hud.hint('interact', 'Press E to use doors, shops, people and furniture.');
+      if (this.interactable) this.hud.hint('interact', 'E를 눌러 문, 가게, 사람, 가구를 사용하세요.');
     }
     this._objT = (this._objT || 0) - dt;
     if (this._objT <= 0) {
@@ -1496,7 +1496,7 @@ export class Game {
       const q = this.quality;
       if (q === 'high') this.settings.set('graphics', 'medium');
       else if (q === 'medium') this.settings.set('graphics', 'low');
-      if (q !== 'low') this.events.emit('toast', { icon: '⚙️', title: 'Graphics lowered', text: 'Switched to a faster preset to keep things smooth.', kind: 'info' });
+      if (q !== 'low') this.events.emit('toast', { icon: '⚙️', title: '그래픽이 낮춰졌습니다', text: '부드러운 플레이를 위해 더 빠른 프리셋으로 바꿨습니다.', kind: 'info' });
     }
   }
 }
