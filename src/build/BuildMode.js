@@ -14,7 +14,7 @@ import { FLOOR_TYPES } from '../world/Interiors.js';
 import { fmtMoney, clamp } from '../core/utils.js';
 import { mod } from '../sim/Player.js';
 
-const USE_TEXT = { sleep: 'Sleep', relax: 'Relax', computer: 'Work & study', eat: 'Food storage', cook: 'Cooking', shower: 'Hygiene', bath: 'Hygiene + fun', tv: 'Fun', game: 'Fun', music: 'Fun', piano: 'Fun + creativity', workout: 'Fitness', paint: 'Creativity', read: 'Reading', wardrobe: 'Outfits' };
+const USE_TEXT = { sleep: '수면', relax: '휴식', computer: '일 & 공부', eat: '음식 보관', cook: '요리', shower: '위생', bath: '위생 + 재미', tv: '재미', game: '재미', music: '재미', piano: '재미 + 창의', workout: '운동', paint: '창의', read: '독서', wardrobe: '옷차림' };
 const PAINTS = ['#e9e2d4', '#f4f1ea', '#d9e4ea', '#dfe8d8', '#f1dcd0', '#e6d9ee', '#c9b79a', '#8fa3b5', '#39414f', '#2b3a4a', '#7a4a38', '#3f5f4a'];
 const FLOOR_PRICE = { carpet: 6, concrete: 4, wood: 14, tile: 11 }; // per m²
 const PAINT_PRICE = 140;
@@ -28,8 +28,8 @@ const newUid = () => 'b' + uidN++;
 export function furnitureBlurb(def) {
   const parts = [];
   if (def.use && USE_TEXT[def.use]) parts.push(`${USE_TEXT[def.use]}${def.q && def.q !== 1 ? ` ×${def.q}` : ''}`);
-  if (def.light) parts.push('Light');
-  parts.push(`Style ${def.style}`);
+  if (def.light) parts.push('조명');
+  parts.push(`스타일 ${def.style}`);
   return parts.join(' · ');
 }
 export const furniturePrice = (game, def, discount = 1) => Math.round(def.price * mod(game.state, 'priceMul') * discount);
@@ -125,7 +125,7 @@ export class BuildMode {
     const p = game.player.pos;
     if (game.interior.world.colliders.pointBlocked(p.x, 0.5, p.z, 0.3) || p.x < 0.3 || p.z < 0.3 || p.x > this.layout.w - 0.3 || p.z > this.layout.d - 0.3) game.player.teleport(this.layout.doorX ?? this.layout.w / 2, this.layout.d - 1.1, Math.PI);
     game.hud.show(true);
-    if (st.home.styleScore !== before) game.events.emit('toast', { icon: '✨', title: `Home style ${st.home.styleScore}`, text: st.home.styleScore > before ? 'Looking good. A stylish home lifts your mood, your popularity and your parties.' : 'Style score changed.', kind: 'good' });
+    if (st.home.styleScore !== before) game.events.emit('toast', { icon: '✨', title: `집 스타일 ${st.home.styleScore}`, text: st.home.styleScore > before ? '좋아요. 스타일리시한 집은 기분, 인기, 파티까지 좋게 합니다.' : '스타일 점수가 바뀌었습니다.', kind: 'good' });
     game.events.emit('built', { style: st.home.styleScore });
     game.saveNow(true);
   }
@@ -175,7 +175,7 @@ export class BuildMode {
     const diff = Math.round((snap.cash - st.money.checking) * 100) / 100;
     if (diff) {
       st.money.checking += diff;
-      this.game.sim.finance.record(diff, 'shopping', diff > 0 ? 'Build mode: undone' : 'Build mode: redone');
+      this.game.sim.finance.record(diff, 'shopping', diff > 0 ? '빌드 모드: 실행 취소' : '빌드 모드: 다시 실행');
     }
     this.cancel();
     this.rebuild();
@@ -215,19 +215,19 @@ export class BuildMode {
     const st = game.state;
     const t = HOME_BY_ID[st.home.type];
     clear(this.top).append(
-      h('div.build-title', `🔨 ${t.name}`, h('span.muted.small', this.owned ? ' · you own it: renovate freely' : ' · rented: furniture only')),
-      (t.floors || 1) > 1 ? h('div.seg', [0, 1].map((l) => h('button.seg-btn' + (this.level === l ? '.active' : ''), { onclick: () => ((this.level = l), this.cancel(), this.rebuild()) }, l ? 'Upstairs' : 'Ground floor'))) : h('span'),
+      h('div.build-title', `🔨 ${t.name}`, h('span.muted.small', this.owned ? ' · 소유: 자유롭게 리노베이션' : ' · 임대: 가구만 변경 가능')),
+      (t.floors || 1) > 1 ? h('div.seg', [0, 1].map((l) => h('button.seg-btn' + (this.level === l ? '.active' : ''), { onclick: () => ((this.level = l), this.cancel(), this.rebuild()) }, l ? '2층' : '1층'))) : h('span'),
       h('div.grow'),
       h('span.pill', `💵 ${fmtMoney(st.money.checking)}`),
-      h('span.pill.trait', `✨ Style ${styleScore(this.layout)}`),
+      h('span.pill.trait', `✨ 스타일 ${styleScore(this.layout)}`),
       btn('↶', () => this.doUndo(), 'small' + (this.undo.length ? '' : ' disabled')),
       btn('↷', () => this.doRedo(), 'small' + (this.redo.length ? '' : ' disabled')),
-      btn('✔ Done', () => this.exit(), 'small primary'),
+      btn('✔ 완료', () => this.exit(), 'small primary'),
     );
 
     const tabs = [
       ['furnish', '🛋️ Furnish'],
-      ['storage', `📦 Storage${Object.values(this.stash).reduce((a, b) => a + b, 0) ? ' •' : ''}`],
+      ['storage', `📦 보관함${Object.values(this.stash).reduce((a, b) => a + b, 0) ? ' •' : ''}`],
       ['renovate', '🧱 Renovate'],
     ];
     const side = clear(this.side);
@@ -244,22 +244,22 @@ export class BuildMode {
       }
     } else if (this.tab === 'storage') {
       const ids = Object.keys(this.stash).filter((id) => this.stash[id] > 0);
-      if (!ids.length) body.append(h('div.empty', 'Storage is empty. Furniture you buy at the store, or pack up when you move, waits here.'));
+      if (!ids.length) body.append(h('div.empty', '보관함이 비어 있습니다. 가게에서 산 가구나 이사할 때 싼 가구가 여기에 보관됩니다.'));
       for (const id of ids) body.append(card(FURNITURE_BY_ID[id], `×${this.stash[id]}`, () => this.startPlace(id, true), this.held?.id === id && this.held.fromStash));
     } else {
       if (!this.owned) body.append(h('div.tip', '🔒 You rent this place. Buy a home (Homes app) to move walls, change floors and paint.'));
       const dis = this.owned ? '' : ' disabled';
       const area = this.layout.w * this.layout.d;
       body.append(
-        h('div.opt-title', 'Walls'),
-        h('div.row', btn(`🧱 Draw wall · ${fmtMoney(WALL_COST_PER_M)}/m`, () => this.setMode('wall'), 'small grow' + (this.mode === 'wall' ? ' primary' : '') + dis), btn('🚪 Doorway / remove', () => this.setMode('erase'), 'small grow' + (this.mode === 'erase' ? ' primary' : '') + dis)),
-        h('div.muted.small', 'Click two grid points to draw a wall between them. A doorway is a 1 m gap: click a wall piece to remove it.'),
-        h('div.opt-title', 'Floor'),
-        h('div.chips', FLOOR_TYPES.map((f) => h('button.chip' + (this.layout.floor === f ? '.active' : '') + dis.replace(' ', '.'), { onclick: () => this.setFloor(f) }, `${f[0].toUpperCase() + f.slice(1)} · ${fmtMoney(Math.round(FLOOR_PRICE[f] * area))}`))),
-        h('div.opt-title', `Wall paint · ${fmtMoney(PAINT_PRICE)}`),
+        h('div.opt-title', '벽'),
+        h('div.row', btn(`🧱 벽 그리기 · ${fmtMoney(WALL_COST_PER_M)}/m`, () => this.setMode('wall'), 'small grow' + (this.mode === 'wall' ? ' primary' : '') + dis), btn('🚪 출입구 / 제거', () => this.setMode('erase'), 'small grow' + (this.mode === 'erase' ? ' primary' : '') + dis)),
+        h('div.muted.small', '그리드 점 두 개를 클릭해 사이에 벽을 그립니다. 출입구는 1m 틈입니다. 벽 조각을 클릭하면 제거됩니다.'),
+        h('div.opt-title', '바닥'),
+        h('div.chips', FLOOR_TYPES.map((f) => h('button.chip' + (this.layout.floor === f ? '.active' : '') + dis.replace(' ', '.'), { onclick: () => this.setFloor(f) }, `${{carpet:'카펫',concrete:'콘크리트',wood:'목재',tile:'타일'}[f]} · ${fmtMoney(Math.round(FLOOR_PRICE[f] * area))}`))),
+        h('div.opt-title', `벽 페인트 · ${fmtMoney(PAINT_PRICE)}`),
         h('div.swatches', PAINTS.map((c) => h('button.swatch' + (this.layout.wall === c ? '.active' : '') + dis.replace(' ', '.'), { style: { background: c }, onclick: () => this.setPaint(c) }))),
-        h('div.opt-title', 'Windows'),
-        h('div.row', btn(this.layout.windows === 'panorama' ? '✓ Panorama windows installed' : `🪟 Panorama windows · ${fmtMoney(WINDOW_PRICE)}`, () => this.setWindows(), 'small grow' + (this.layout.windows === 'panorama' ? ' disabled' : dis))),
+        h('div.opt-title', '창문'),
+        h('div.row', btn(this.layout.windows === 'panorama' ? '✓ 파노라마 창 설치됨' : `🪟 파노라마 창 · ${fmtMoney(WINDOW_PRICE)}`, () => this.setWindows(), 'small grow' + (this.layout.windows === 'panorama' ? ' disabled' : dis))),
       );
     }
     this.renderBar();
@@ -274,16 +274,16 @@ export class BuildMode {
       const mine = hd.existing && (hd.existing.own || this.owned);
       bar.append(
         h('b', def.name),
-        h('span.muted', this.reason || (def.wall ? 'Move it against a wall and click' : 'Click to place')),
+        h('span.muted', this.reason || (def.wall ? '벽에 붙여 놓고 클릭하세요' : '클릭해 배치')),
         h('div.grow'),
-        btn('⟳ Rotate (R)', () => this.rotate(), 'small'),
+        btn('⟳ 회전 (R)', () => this.rotate(), 'small'),
         hd.existing ? btn('📦 Store', () => this.storeHeld(), 'small') : null,
-        hd.existing && mine ? btn(`💵 Sell ${fmtMoney(Math.round(def.price * SELL_BACK))}`, () => this.sellHeld(), 'small') : null,
-        btn('✕ Cancel', () => (this.cancel(), this.renderUi()), 'small'),
+        hd.existing && mine ? btn(`💵 판매 ${fmtMoney(Math.round(def.price * SELL_BACK))}`, () => this.sellHeld(), 'small') : null,
+        btn('✕ 취소', () => (this.cancel(), this.renderUi()), 'small'),
       );
-    } else if (this.mode === 'wall') bar.append(h('span.muted', this.anchor ? 'Click the end point (same row or column). Right-click to stop.' : 'Click a grid point to start a wall.'));
-    else if (this.mode === 'erase') bar.append(h('span.muted', 'Click a wall piece to remove it and make a doorway.'));
-    else bar.append(h('span.muted', 'Click furniture in the room to move it · choose from the catalogue to buy · W A S D pan · wheel zoom'));
+    } else if (this.mode === 'wall') bar.append(h('span.muted', this.anchor ? '끝점을 클릭하세요 (같은 행 또는 열). 멈추려면 우클릭.' : '그리드 점을 클릭해 벽을 시작하세요.'));
+    else if (this.mode === 'erase') bar.append(h('span.muted', '벽 조각을 클릭해 제거하고 출입구를 만드세요.'));
+    else bar.append(h('span.muted', '방 안 가구를 클릭해 옮기기 · 카탈로그에서 구매 · W A S D 이동 · 휠 줌'));
   }
 
   // ------------------------------------------------------------------ tools
@@ -356,8 +356,8 @@ export class BuildMode {
       hd.z = clamp(snapCenter(this.point.z, d), d / 2, this.layout.d - d / 2);
     }
     let res = canPlace(this.layout, this.level, def, hd, hd.existing?.uid);
-    if (hd.offWall) res = { ok: false, reason: 'Hang it on a wall' };
-    if (res.ok && !hd.existing && !hd.fromStash && this.game.state.money.checking + this.game.sim.finance.cardRoom() < furniturePrice(this.game, def)) res = { ok: false, reason: 'Not enough money' };
+    if (hd.offWall) res = { ok: false, reason: '벽에 걸어야 합니다' };
+    if (res.ok && !hd.existing && !hd.fromStash && this.game.state.money.checking + this.game.sim.finance.cardRoom() < furniturePrice(this.game, def)) res = { ok: false, reason: '돈이 부족합니다' };
     hd.ok = res.ok;
     const reason = res.ok ? '' : res.reason;
     this.ghost.position.set(hd.x, 0.02, hd.z);
@@ -390,7 +390,7 @@ export class BuildMode {
       if (hd.fromStash) {
         this.stash[hd.id]--;
         if (this.stash[hd.id] <= 0) delete this.stash[hd.id];
-      } else if (!game.sim.finance.spend(furniturePrice(game, def), 'shopping', `Furniture — ${def.name}`)) {
+      } else if (!game.sim.finance.spend(furniturePrice(game, def), 'shopping', `가구 — ${def.name}`)) {
         this.undo.pop();
         return;
       }
@@ -430,7 +430,7 @@ export class BuildMode {
     const def = FURNITURE_BY_ID[this.held?.id];
     const it = this.removeHeld();
     if (!it) return;
-    this.game.sim.finance.earn(Math.round(def.price * SELL_BACK), 'other_in', `Sold ${def.name}`);
+    this.game.sim.finance.earn(Math.round(def.price * SELL_BACK), 'other_in', `${def.name} 판매`);
     this.game.audio?.play('cash');
     this.rebuild();
   }
@@ -441,7 +441,7 @@ export class BuildMode {
   setFloor(f) {
     if (!this.owned || this.layout.floor === f) return;
     this.push();
-    if (!this.pay(Math.round(FLOOR_PRICE[f] * this.layout.w * this.layout.d), `New ${f} floor`)) return this.undo.pop();
+    if (!this.pay(Math.round(FLOOR_PRICE[f] * this.layout.w * this.layout.d), `새 ${{carpet:'카펫',concrete:'콘크리트',wood:'목재',tile:'타일'}[f]} 바닥`)) return this.undo.pop();
     this.layout.floor = f;
     this.rebuild();
   }
