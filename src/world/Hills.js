@@ -352,7 +352,7 @@ export function buildHills(ctx, S) {
   g.add(new THREE.Mesh(viewer.translate(vx, sy, vz), new THREE.MeshStandardMaterial({ color: '#2f6e78', roughness: 0.4, metalness: 0.5 })));
   colliders.add(vx - 0.2, vz - 0.2, vx + 0.2, vz + 0.2, sy + 1.4, sy - 1);
   S.viewer = { x: vx, z: vz };
-  const topTex = labelTexture(`Summit · ${Math.round(S.top * 4.2 + 120)} ft`, { icon: '🏔️', bg: '#4a3a28', accent: '#e9c04c' });
+  const topTex = labelTexture(`정상 · 해발 ${Math.round((S.top * 4.2 + 120) * 0.3048)} m`, { icon: '🏔️', bg: '#4a3a28', accent: '#e9c04c' });
   const [tx, tz] = toXZ(S, S.pu + 3.4, S.pv - 1.5);
   const top = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 0.55), new THREE.MeshBasicMaterial({ map: topTex, toneMapped: false, side: THREE.DoubleSide }));
   top.position.set(tx, sy + 1.4, tz);

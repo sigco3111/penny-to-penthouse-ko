@@ -136,7 +136,7 @@ export function buildCampus(ctx, b) {
   group.add(bag.mesh());
 
   const place = {
-    id: 'university', type: 'university', name, district: b.district, icon: '🎓', color: '#7a7fe0', label: 'University', custom: true,
+    id: 'university', type: 'university', name, district: b.district, icon: '🎓', color: '#7a7fe0', label: '대학교', custom: true,
     nx: 0, nz: 1, doorX: cx, doorZ: cz - 15, x: cx, z: cz - 12.4,
   };
   places.push(place);
@@ -212,7 +212,7 @@ export function buildSchool(ctx, b) {
   group.add(bag.mesh());
 
   const place = {
-    id: 'school', type: 'school', name, district: b.district, icon: '🏫', color: '#e0903c', label: 'School', custom: true,
+    id: 'school', type: 'school', name, district: b.district, icon: '🏫', color: '#e0903c', label: '학교', custom: true,
     nx: 0, nz: 1, doorX: cx, doorZ: cz - 10, x: cx, z: cz - 8.2,
   };
   places.push(place);

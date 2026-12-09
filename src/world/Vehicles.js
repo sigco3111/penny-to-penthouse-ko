@@ -238,7 +238,7 @@ export class VehicleManager {
     game.cam.dist = Math.max(game.cam.dist, 9.5);
     game.state.activeVehicle = car.v.id;
     game.audio?.play('door');
-    game.hud.hint('drive', 'W / S throttle and brake · A / D steer · F to get out. You stop automatically for pedestrians.', 9);
+    game.hud.hint('drive', 'W / S 가속과 브레이크 · A / D 조향 · F 내리기. 보행자 앞에서는 자동으로 멈춥니다.', 9);
     game.events.emit('carEntered', {});
   }
 

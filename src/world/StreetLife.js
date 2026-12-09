@@ -172,7 +172,7 @@ export class StreetLife {
       title: k ? `${k.icon} ${k.name}` : '🌭 길거리 포장마차',
       body: h(
         'div.menu-col',
-        h('div.muted', 'Quick, cheap and handed over with a smile.'),
+        h('div.muted', '빠르고 저렴하고 미소와 함께 건네줍니다.'),
         (k ? k.menu : STREET_FOOD).map((f) => {
           const price = Math.round(f.price * pm * 100) / 100;
           return btn(`${f.icon}  ${f.name}  ·  ${Object.entries(f.needs).map(([k, v]) => `${k} +${v}`).join(' · ')}  ·  ${fmtMoney(price)}`, () => {

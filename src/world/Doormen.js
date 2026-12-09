@@ -79,7 +79,7 @@ export class Doormen {
 
   interactable(pos) {
     for (const d of this.live.values()) {
-      if ((d.s.x - pos.x) ** 2 + (d.s.z - pos.z) ** 2 < 2 * 2) return { label: '🎩 Say hello to the doorman', action: () => this.chat(d) };
+      if ((d.s.x - pos.x) ** 2 + (d.s.z - pos.z) ** 2 < 2 * 2) return { label: '🎩 도어맨에게 인사하기', action: () => this.chat(d) };
     }
     return null;
   }
@@ -88,6 +88,6 @@ export class Doormen {
     const game = this.game;
     d.chat = 5;
     game.sim.state.needs.social = Math.min(100, game.sim.state.needs.social + 4);
-    game.events.emit('toast', { icon: '🎩', title: '"Good day to you!"', text: TIPS[Math.floor(Math.random() * TIPS.length)], kind: 'info', long: true });
+    game.events.emit('toast', { icon: '🎩', title: '"좋은 하루 되세요!"', text: TIPS[Math.floor(Math.random() * TIPS.length)], kind: 'info', long: true });
   }
 }

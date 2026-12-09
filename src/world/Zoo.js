@@ -788,7 +788,7 @@ export class ZooLife {
       for (const e of d.enclosures) {
         if ((e.sign.x - pos.x) ** 2 + (e.sign.z - pos.z) ** 2 < 2.4 * 2.4) return { label: `${e.icon} Watch the ${e.label.toLowerCase()}`, action: () => this.watch(e) };
       }
-      if ((d.kiosk.x - pos.x) ** 2 + (d.kiosk.z - pos.z) ** 2 < 2.2 * 2.2) return { label: '🍦 Zoo snack kiosk', action: () => this.kiosk() };
+      if ((d.kiosk.x - pos.x) ** 2 + (d.kiosk.z - pos.z) ** 2 < 2.2 * 2.2) return { label: '🍦 동물원 스낵 매점', action: () => this.kiosk() };
     }
     return null;
   }

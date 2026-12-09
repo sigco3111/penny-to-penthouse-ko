@@ -117,7 +117,7 @@ export class DuckLife {
     const c = this.nearCluster(p);
     if (!c) return null;
     const swans = c.ducks[0].kind === 'swan';
-    return { label: swans ? '🦢 Toss some crumbs to the swans' : '🦆 Feed the ducks', action: () => this.feed(c) };
+    return { label: swans ? '🦢 백조에게 빵 부스러기 주기' : '🦆 오리에게 먹이 주기', action: () => this.feed(c) };
   }
 
   feed(c) {

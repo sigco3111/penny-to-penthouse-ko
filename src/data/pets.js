@@ -14,7 +14,7 @@ export const BREEDS = [
 ];
 export const BREED_BY_ID = Object.fromEntries(BREEDS.map((b) => [b.id, b]));
 
-export const DOG_NAMES = ['Biscuit', 'Mochi', 'Pepper', 'Scout', 'Luna', 'Rocky', 'Maple', 'Ziggy', 'Olive', 'Bruno', 'Nacho', 'Daisy', 'Koda', 'Pickles', 'Juniper', 'Waffles', 'Bean', 'Rosie', 'Tank', 'Clover'];
+export const DOG_NAMES = ['비스킷', '모찌', '초코', '스카우트', '루나', '로키', '메이플', '지기', '올리브', '브루노', '나초', '데이지', '코다', '피클', '주니퍼', '와플', '콩이', '로지', '탱크', '클로버'];
 
 export const PET = {
   foodPerDay: 5, // dog food, charged every morning

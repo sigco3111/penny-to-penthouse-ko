@@ -91,10 +91,10 @@ export class Taxes {
     if (friend) sim.rel.add(friend.id, 3);
     r.penalty = auto && r.balance < 0 ? Math.max(TX.latePenaltyMin, Math.round(-r.balance * TX.latePenalty)) : 0;
     if (r.balance > 0) {
-      sim.finance.earn(r.balance, 'other_in', `Tax refund — year ${r.year}`);
+      sim.finance.earn(r.balance, 'other_in', `세금 환급 — ${r.year}년`);
       st.stats.taxesPaid -= r.balance;
     } else if (r.balance < 0) {
-      sim.finance.charge(-r.balance + r.penalty, 'fees', `Tax bill — year ${r.year}${r.penalty ? ' (incl. late penalty)' : ''}`);
+      sim.finance.charge(-r.balance + r.penalty, 'fees', `세금 고지 — ${r.year}년${r.penalty ? ' (연체 가산 포함)' : ''}`);
       st.stats.taxesPaid += -r.balance;
     }
     r.day = sim.day;

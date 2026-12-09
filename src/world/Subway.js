@@ -167,7 +167,7 @@ export class SubwayLife {
     const game = this.game;
     game.closeAllOverlays();
     const cfg = game.city.cfg;
-    const car = { id: 'train', type: 'subwaycar', name: `${dest.district.name}행 ${cfg.transit?.name || '열차'}`, icon: cfg.transit?.icon || '🚇', label: 'Train', x: dest.x, z: dest.z, nx: dest.nx, nz: dest.nz, district: dest.district, station: false };
+    const car = { id: 'train', type: 'subwaycar', name: `${dest.district.name}행 ${cfg.transit?.name || '열차'}`, icon: cfg.transit?.icon || '🚇', label: '열차', x: dest.x, z: dest.z, nx: dest.nx, nz: dest.nz, district: dest.district, station: false };
     this.ride = { dest, minutes: q.minutes, t: 0, dur: 7 + Math.min(8, q.minutes / 6), announced: false };
     game.leaveInterior(true);
     game.enterPlace(car, true);

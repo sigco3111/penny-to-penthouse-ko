@@ -20,7 +20,7 @@ export const REL_ICONS = ['👤', '🙂', '😊', '💛'];
 export const relLevel = (score) => (score >= S.levels[3] ? 3 : score >= S.levels[2] ? 2 : score >= S.levels[1] ? 1 : 0);
 
 export const TALK_ACTIONS = {
-  chat: { label: 'Chat', icon: '💬', base: S.chat, minutes: 15, social: 9 },
+  chat: { label: '수다', icon: '💬', base: S.chat, minutes: 15, social: 9 },
   joke: { label: '농담하기', icon: '😄', base: S.joke, minutes: 10, social: 8, fun: 5 },
   compliment: { label: '칭찬하기', icon: '🌟', base: S.compliment, minutes: 8, social: 6 },
   askWork: { label: '일 얘기 묻기', icon: '💼', base: S.askWork, minutes: 15, social: 6 },
@@ -100,7 +100,7 @@ export class Relationships {
     const n = this.npc(id);
     if (!n?.away || this.invite(n.away)) return false;
     const st = this.sim.state;
-    this.message(id, pick(this.sim.rng, [`Come visit ${n.awayName}! I'll sort your hotel with my points — fly in any time in the next ${S.inviteDays} days.`, `Miss you! Fly out to ${n.awayName} and your hotel is on me. Offer stands for ${S.inviteDays} days.`, `${n.awayName} isn't the same without you. Visit soon? I'll cover the hotel.`]), { kind: 'invite', city: n.away, until: this.sim.day + S.inviteDays });
+    this.message(id, pick(this.sim.rng, [`${n.awayName}(으)로 놀러 와! 포인트로 호텔을 잡아 줄게. ${S.inviteDays}일 안에 아무 때나 오면 돼.`, `보고 싶다! ${n.awayName}(으)로 오면 호텔은 내가 낼게. 제안은 ${S.inviteDays}일 동안 유효해.`, `${n.awayName} isn't the same without you. Visit soon? I'll cover the hotel.`]), { kind: 'invite', city: n.away, until: this.sim.day + S.inviteDays });
     st.stats.invites = (st.stats.invites || 0) + 1;
     return true;
   }
@@ -110,7 +110,7 @@ export class Relationships {
     const r = this.rel(id);
     if (!n?.away || !r || this.sim.state.trip) return false;
     r.visitDay = this.sim.day;
-    this.message(id, pick(this.sim.rng, [`Surprise — I'm in ${this.sim.city.name} today! Free to hang out?`, `Landed in ${this.sim.city.name} for the day. Coffee? Dinner? Both?`, `In town for work until tonight. Let's catch up!`]), { kind: 'visitor' });
+    this.message(id, pick(this.sim.rng, [`깜짝 — 오늘 ${this.sim.city.name}에 있어! 시간 돼?`, `오늘 하루 ${this.sim.city.name}에 왔어. 커피? 저녁? 둘 다?`, `오늘 밤까지 출장 와 있어. 얼굴 보자!`]), { kind: 'visitor' });
     return true;
   }
   /** A call to a long-distance friend: once a day, keeps the friendship warm. */

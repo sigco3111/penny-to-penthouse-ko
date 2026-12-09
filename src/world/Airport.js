@@ -145,7 +145,7 @@ export function buildAirport(ctx, b, side) {
 
   const [dx, dz] = at(-9, 0);
   const place = {
-    id: 'airport', type: 'airport', name, district: b.district, icon: '✈️', color: '#4f9dff', label: 'Airport', custom: true,
+    id: 'airport', type: 'airport', name, district: b.district, icon: '✈️', color: '#4f9dff', label: '공항', custom: true,
     nx: -ox, nz: -oz, doorX: dx, doorZ: dz, x: dx - ox * 3.5, z: dz - oz * 3.5,
   };
   places.push(place);

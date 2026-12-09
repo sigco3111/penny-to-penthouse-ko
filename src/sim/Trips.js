@@ -19,7 +19,7 @@ export function flightInfo(from, to) {
 }
 
 export const hotelRate = (cityId) => Math.round(150 * (CITY_BY_ID[cityId]?.priceIndex || 1));
-export const hotelName = (cityId) => CITY_BY_ID[cityId]?.hotel || `Grand ${CITY_BY_ID[cityId]?.name || ''} Hotel`;
+export const hotelName = (cityId) => CITY_BY_ID[cityId]?.hotel || `그랜드 ${CITY_BY_ID[cityId]?.name || ''} 호텔`;
 
 export class Trips {
   constructor(sim) {

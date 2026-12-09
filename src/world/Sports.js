@@ -434,8 +434,8 @@ export class SportsLife {
     if (!S || (S.x - pos.x) ** 2 + (S.z - pos.z) ** 2 > 30 * 30) return null;
     const em = this.game.player.emote?.id;
     const inArea = (a) => Math.abs(pos.x - a.x) < a.L / 2 + 1.5 && Math.abs(pos.z - a.z) < a.W / 2 + 1.5;
-    if (em !== 'hoops' && inArea(S.bb)) return { label: '🏀 Join the pickup game', action: () => this.join('hoops') };
-    if (em !== 'soccer' && inArea(S.so)) return { label: '⚽ Join the kickabout', action: () => this.join('soccer') };
+    if (em !== 'hoops' && inArea(S.bb)) return { label: '🏀 농구 한 게임 끼기', action: () => this.join('hoops') };
+    if (em !== 'soccer' && inArea(S.so)) return { label: '⚽ 축구 한 게임 끼기', action: () => this.join('soccer') };
     return null;
   }
 

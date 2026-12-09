@@ -128,7 +128,7 @@ export class Market {
     const right = sim.rng() < 0.8;
     this.m.pending.push({ sym: a.sym, day: sim.day + 1 + Math.floor(sim.rng() * 3), shock: (right ? 1 : -1) * (0.07 + sim.rng() * 0.08) });
     sim.state.flags.lastTip = a.name;
-    this.news('🤫', `${npc.first} mentioned ${a.name}`, `“Something is coming for ${a.sym} this week.” Tips are usually — not always — right.`, 'info');
+    this.news('🤫', `${npc.first} mentioned ${a.name}`, `“이번 주에 ${a.sym}에 뭔가 옵니다.” 팁은 대체로 — 항상은 아님 — 맞습니다.`, 'info');
   }
 
   // ---- portfolio -------------------------------------------------------------
@@ -162,7 +162,7 @@ export class Market {
     dollars = Math.floor(dollars * 100) / 100;
     if (dollars < 1) return false;
     // buying is a transfer into an asset, not spending: it stays out of the budget
-    if (!sim.finance.assetTx(-dollars, `Bought ${sym}`)) return false;
+    if (!sim.finance.assetTx(-dollars, `매수 ${sym}`)) return false;
     const p = this.m.prices[sym];
     const h = (st.portfolio.holdings[sym] ||= { qty: 0, avg: p });
     const qty = dollars / p;
@@ -188,7 +188,7 @@ export class Market {
     if (h.qty < 1e-6) delete st.portfolio.holdings[sym];
     st.portfolio.realized += gain - tax;
     st.stats.taxesPaid += tax;
-    sim.finance.assetTx(gross - tax, `Sold ${sym}`);
+    sim.finance.assetTx(gross - tax, `매도 ${sym}`);
     if (gain - tax > 0) st.stats.totalEarned += gain - tax; // only the profit counts as earnings
     return { proceeds: gross - tax, gain, tax };
   }

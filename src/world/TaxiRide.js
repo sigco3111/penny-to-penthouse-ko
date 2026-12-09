@@ -140,7 +140,7 @@ export function taxiRide(game, opts = {}) {
     if (opts.banner) game.hud.rideBanner(opts.banner);
     if (kind === 'bus') pullBack(game);
     game.audio?.play(kind === 'bus' ? 'hiss' : 'door');
-    if (kind === 'taxi') game.hud.hint('taxi_ride', 'Sit back and watch the city go by…', 4);
+    if (kind === 'taxi') game.hud.hint('taxi_ride', '편하게 앉아 지나가는 도시를 구경하세요…', 4);
   });
 }
 

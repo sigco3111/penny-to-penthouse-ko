@@ -151,7 +151,7 @@ export class RealEstate {
     if (!ls) return null;
     const q = this.mortgageQuote(ls.price, opts.downPct, opts.years);
     if (!q.approved) return { ok: false, reason: q.reason };
-    if (st.money.checking < q.cash) return { ok: false, reason: `You need ${fmtMoney(q.cash)} in checking for the down payment and closing costs.` };
+    if (st.money.checking < q.cash) return { ok: false, reason: `계약금과 거래 비용으로 입출금 계좌에 ${fmtMoney(q.cash)}이(가) 필요합니다.` };
     sim.finance.assetTx(-q.down, `계약금 — ${ls.address}`);
     sim.finance.spend(q.closing, 'housing', '계약 비용', { credit: false });
     const id = 'P' + (st.flags.propId = (st.flags.propId || 0) + 1);

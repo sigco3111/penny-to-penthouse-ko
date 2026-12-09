@@ -339,7 +339,7 @@ export function buildStorefronts(ctx) {
         const crossC = p.type === 'pharmacy' ? '#1fae5a' : '#e3122e';
         box('neon', 1.6, 0.45, 0.06, W / 2 - 1.6, 5.2, 0.12, crossC);
         box('neon', 0.45, 1.6, 0.06, W / 2 - 1.6, 5.2, 0.12, crossC);
-        if (p.type === 'hospital') sign(logoTexture('Emergency', '#c4142b'), 3.2, 0.5, W / 2 - 1.6, 4.1, 3.43);
+        if (p.type === 'hospital') sign(logoTexture('응급실', '#c4142b'), 3.2, 0.5, W / 2 - 1.6, 4.1, 3.43);
       } else if (ex === 'bikeRack') {
         for (let k = 0; k < 4; k++) bag.add('solid', new THREE.TorusGeometry(0.35, 0.025, 4, 12, Math.PI).translate(-W / 2 + 1.0 + k * 0.5, 0.0, 1.4).rotateY(0), '#9aa2ad', M);
       } else if (ex === 'pennants') {

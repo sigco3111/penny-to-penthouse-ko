@@ -286,7 +286,7 @@ export class CityTrash {
       if (d < 1.3 * 1.3 && (!best || d < best.d)) best = { q, d };
     }
     if (!best) return null;
-    return { label: '🗑️ Pick up the litter', action: () => this.pickUp(best.q) };
+    return { label: '🗑️ 쓰레기 줍기', action: () => this.pickUp(best.q) };
   }
 
   pickUp(q) {

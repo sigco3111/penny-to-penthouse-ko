@@ -12,9 +12,9 @@ export const OWN_BIKES = {
   cruiser: { name: '시티 크루저', max: 6.5, accel: 2.6, color: '#27406b', effort: 1 },
   road: { name: '로드 바이크', max: 8, accel: 3.2, color: '#c53a3a', effort: 1.2 },
   ebike: { name: 'E-bike', max: 9.5, accel: 4.2, color: '#1d1f24', effort: 0.2 },
-  skateboard: { name: 'Skateboard', max: 7.5, accel: 3.2, color: '#2f8f8f', effort: 0.5, skate: true },
+  skateboard: { name: '스케이트보드', max: 7.5, accel: 3.2, color: '#2f8f8f', effort: 0.5, skate: true },
   rental_board: { name: '렌탈 보드', max: 7, accel: 3, color: '#ffd23f', effort: 0.5, skate: true },
-  scooter: { name: 'Scooter', max: 13, accel: 5.5, color: '#e9c04c', effort: 0, moto: 'scooter' },
+  scooter: { name: '스쿠터', max: 13, accel: 5.5, color: '#e9c04c', effort: 0, moto: 'scooter' },
   motorbike: { name: '스포츠 모터바이크', max: 21, accel: 8, color: '#c53a3a', effort: 0, moto: 'motorbike' },
 };
 

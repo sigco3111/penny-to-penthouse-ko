@@ -65,7 +65,7 @@ export function newState(profile, city) {
 
 /** Bring an older save up to date (shallow-merge any missing slices). */
 export function migrate(state, city) {
-  const fresh = newState({ name: state.profile?.name || 'Player', archetype: state.profile?.archetype || 'dreamer', traits: state.profile?.traits || [], appearance: state.profile?.appearance || {} }, city);
+  const fresh = newState({ name: state.profile?.name || '플레이어', archetype: state.profile?.archetype || 'dreamer', traits: state.profile?.traits || [], appearance: state.profile?.appearance || {} }, city);
   for (const k in fresh) {
     if (state[k] === undefined) state[k] = fresh[k];
     else if (fresh[k] && typeof fresh[k] === 'object' && !Array.isArray(fresh[k]) && state[k] && typeof state[k] === 'object') {

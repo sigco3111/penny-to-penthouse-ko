@@ -226,9 +226,9 @@ export class BuildMode {
     );
 
     const tabs = [
-      ['furnish', '🛋️ Furnish'],
+      ['furnish', '🛋️ 가구'],
       ['storage', `📦 보관함${Object.values(this.stash).reduce((a, b) => a + b, 0) ? ' •' : ''}`],
-      ['renovate', '🧱 Renovate'],
+      ['renovate', '🧱 리노베이션'],
     ];
     const side = clear(this.side);
     side.append(h('div.seg', tabs.map(([id, label]) => h('button.seg-btn' + (this.tab === id ? '.active' : ''), { onclick: () => ((this.tab = id), this.cancel(), this.renderUi()) }, label))));
@@ -247,7 +247,7 @@ export class BuildMode {
       if (!ids.length) body.append(h('div.empty', '보관함이 비어 있습니다. 가게에서 산 가구나 이사할 때 싼 가구가 여기에 보관됩니다.'));
       for (const id of ids) body.append(card(FURNITURE_BY_ID[id], `×${this.stash[id]}`, () => this.startPlace(id, true), this.held?.id === id && this.held.fromStash));
     } else {
-      if (!this.owned) body.append(h('div.tip', '🔒 You rent this place. Buy a home (Homes app) to move walls, change floors and paint.'));
+      if (!this.owned) body.append(h('div.tip', '🔒 임대 중인 집입니다. 벽, 바닥, 페인트를 바꾸려면 집을 사세요 (주택 앱).'));
       const dis = this.owned ? '' : ' disabled';
       const area = this.layout.w * this.layout.d;
       body.append(
@@ -277,7 +277,7 @@ export class BuildMode {
         h('span.muted', this.reason || (def.wall ? '벽에 붙여 놓고 클릭하세요' : '클릭해 배치')),
         h('div.grow'),
         btn('⟳ 회전 (R)', () => this.rotate(), 'small'),
-        hd.existing ? btn('📦 Store', () => this.storeHeld(), 'small') : null,
+        hd.existing ? btn('📦 보관', () => this.storeHeld(), 'small') : null,
         hd.existing && mine ? btn(`💵 판매 ${fmtMoney(Math.round(def.price * SELL_BACK))}`, () => this.sellHeld(), 'small') : null,
         btn('✕ 취소', () => (this.cancel(), this.renderUi()), 'small'),
       );
@@ -521,7 +521,7 @@ export class BuildMode {
         this.push();
         const before = this.lv.walls.length;
         const added = addWalls(this.layout, this.lv, this.level, run);
-        if (!added || !this.pay(added * WALL_COST_PER_M, `Interior wall (${added} m)`)) {
+        if (!added || !this.pay(added * WALL_COST_PER_M, `내벽 (${added} m)`)) {
           this.lv.walls.length = before;
           this.undo.pop();
           this.game.audio?.play('error');

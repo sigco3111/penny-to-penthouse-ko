@@ -174,7 +174,7 @@ export function generateCity(cfg, opts = {}) {
   for (const d of districts) wanted.push({ type: 'home', name: `${d.name} Residences`, district: d.id, id: 'home_' + d.id });
   for (const p of cfg.places) wanted.push({ ...p, id: p.id || p.type });
   // a grand hotel in the priciest district (where you stay when visiting)
-  wanted.push({ type: 'hotel', name: cfg.hotel || `Grand ${cfg.name} Hotel`, district: [...districts].sort((a, c) => c.rentMul - a.rentMul)[0].id, id: 'hotel' });
+  wanted.push({ type: 'hotel', name: cfg.hotel || `그랜드 ${cfg.name} 호텔`, district: [...districts].sort((a, c) => c.rentMul - a.rentMul)[0].id, id: 'hotel' });
   for (const d of districts) {
     const mine = wanted.filter((p) => p.district === d.id);
     const order = shuffle(rng, blocks.filter((b) => b.district === d && b.kind === 'build')).sort(
@@ -407,7 +407,7 @@ export function generateCity(cfg, opts = {}) {
   buildRoads(ctx);
 
   // Transit entrance per district, on the sidewalk of the block nearest its centre.
-  const transit = cfg.transit || { name: 'Transit', icon: '🚇' };
+  const transit = cfg.transit || { name: '대중교통', icon: '🚇' };
   for (const d of districts) {
     const b = blocks.filter((bl) => bl.district === d).sort((a, c) => Math.hypot(a.cx - d.cx, a.cz - d.cz) - Math.hypot(c.cx - d.cx, c.cz - d.cz))[0];
     // face the road on the side toward the district centre

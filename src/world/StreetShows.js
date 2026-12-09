@@ -171,8 +171,8 @@ export class StreetShows {
   interactable(pos) {
     for (const s of this.shows) {
       if (!s.live || (s.x - pos.x) ** 2 + (s.z - pos.z) ** 2 > 4.2 * 4.2) continue;
-      if (s.kind === 'balloons') return { label: '🎈 Buy a balloon · $3', action: () => this.buyBalloon() };
-      const what = { breakdance: '🕺 Tip the breakdancers', statue: '🗿 Drop a coin for the living statue', magician: '🎩 Watch the magic show and tip' }[s.kind];
+      if (s.kind === 'balloons') return { label: '🎈 풍선 사기 · $3', action: () => this.buyBalloon() };
+      const what = { breakdance: '🕺 브레이크댄서에게 팁 주기', statue: '🗿 리빙 스태추에게 동전 주기', magician: '🎩 마술쇼 보고 팁 주기' }[s.kind];
       return { label: what, action: () => this.tip(s) };
     }
     return null;

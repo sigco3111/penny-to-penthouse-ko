@@ -132,7 +132,7 @@ export class Pets {
     }
     // breakfast
     const food = this.price(PET.foodPerDay);
-    if (!sim.finance.spend(food, 'food', `Dog food · ${p.name}`, { silent: true })) p.happy -= 12;
+    if (!sim.finance.spend(food, 'food', `사료 · ${p.name}`, { silent: true })) p.happy -= 12;
     // missing a walk hurts; a walked dog only gets a little restless overnight
     p.happy = clamp(p.happy - (p.walked >= PET.walkMinutes ? 4 : 16), 0, 100);
     p.walked = 0;
@@ -147,7 +147,7 @@ export class Pets {
     if (!p) return;
     // yearly shots and the odd chewed shoe
     const cost = this.price(18);
-    sim.finance.spend(cost, 'health', `Pet insurance · ${p.name}`, { silent: true });
+    sim.finance.spend(cost, 'health', `펫 보험 · ${p.name}`, { silent: true });
   }
 }
 
@@ -156,7 +156,7 @@ export function petStatus(sim) {
   const p = sim.state.pet;
   if (!p) return '';
   const left = Math.max(0, PET.walkMinutes - p.walked);
-  return left > 0 ? `Needs ${Math.ceil(left)} more minutes of walking today` : 'Walked today ✓';
+  return left > 0 ? `오늘 산책 ${Math.ceil(left)}분 더 필요` : '오늘 산책 완료 ✓';
 }
 
 export const petFoodCost = (sim) => fmtMoney(Math.round(PET.foodPerDay * (sim.city.priceIndex || 1)));

@@ -68,7 +68,7 @@ export class CityEvents {
       let v;
       if (e.venue === 'plaza' && plazas.length) {
         const lm = plazas[li++ % plazas.length];
-        v = { kind: 'plaza', x: lm.x, z: lm.z, name: lm.name + ' Plaza', district: lm.district };
+        v = { kind: 'plaza', x: lm.x, z: lm.z, name: lm.name +  광장', district: lm.district };
       } else {
         const p = parks[pi++ % parks.length];
         v = { kind: 'park', x: p.cx, z: p.cz, name: `${p.district.name} Park`, district: p.district };
@@ -171,7 +171,7 @@ export class CityEvents {
       const zz = v.z - 21;
       for (const tx of [-2.2, 2.2]) bag.add(C(0.45, 0.45, 4.2, ax + tx, Y + 2.1, zz, 14), '#e84a4a');
       bag.add(new THREE.CylinderGeometry(0.45, 0.45, 4.8, 14).rotateZ(Math.PI / 2).translate(ax, Y + 4.4, zz), '#e84a4a');
-      sign('Start · Finish', '#e84a4a', 3.6, 0.7, ax, Y + 4.4, zz + 0.5);
+      sign('출발 · 도착', '#e84a4a', 3.6, 0.7, ax, Y + 4.4, zz + 0.5);
       for (let i = 0; i < 6; i++) bag.add(new THREE.ConeGeometry(0.22, 0.6, 10).translate(ax - 5 + i * 2, Y + 0.3, zz + 1.5), '#ff7a1a');
     }
 
@@ -336,7 +336,7 @@ export class CityEvents {
           const price = a.price ? Math.round(a.price * pm) : 0;
           const fx = Object.entries(a.needs || {}).map(([k, v2]) => `${k} ${v2 > 0 ? '+' : ''}${v2}`);
           if (a.xp) for (const k in a.xp) fx.push(`${k} skill`);
-          if (a.followers) fx.push(`+${a.followers} followers`);
+          if (a.followers) fx.push(`팔로워 +${a.followers}`);
           const label = h('div', h('div', `${a.icon}  ${a.label}  ·  ${a.minutes}분${price ? '  ·  ' + fmtMoney(price) : '  ·  무료'}`), h('div.muted.small', fx.join(' · ')));
           return btn(label, async () => {
             if (price && !sim.finance.spend(price, 'fun', `${ev.def.name}: ${a.label}`)) return;

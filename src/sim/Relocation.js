@@ -34,7 +34,7 @@ export function relocationQuote(sim, toId, districtId, typeId = 'room') {
 export function relocate(sim, q, { keepJob = true } = {}) {
   const st = sim.state;
   if (q.to.id === st.cityId) return { ok: false, reason: '이미 이 도시에 살고 있습니다.' };
-  if (st.money.checking < q.total) return { ok: false, reason: `Moving costs ${fmtMoney(q.total)} up front. Move money into checking first.` };
+  if (st.money.checking < q.total) return { ok: false, reason: `이사에는 초기 비용 ${fmtMoney(q.total)}이 필요합니다. 먼저 입출금 계좌로 돈을 옮기세요.` };
   const from = st.cityId;
   // work: transfer to the same role in the new city, or hand in your notice
   if (st.job) {

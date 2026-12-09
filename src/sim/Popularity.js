@@ -65,13 +65,13 @@ export class Social {
       if (today.length >= 3) why = '오늘은 충분히 올렸습니다.';
       else if (today.some((p) => p.kind === k)) why = '오늘 이미 올렸습니다.';
       else if (k === 'landmark') {
-        if (!ctx.landmark) why = 'Stand near a landmark (⭐ on the map).';
+        if (!ctx.landmark) why = '랜드마크 근처에서 찍으세요 (지도의 ⭐).';
         else if ((st.flags.landmarkPosts?.[ctx.landmark] ?? -99) > this.sim.day - 7) why = '이 사진은 최근에 올렸습니다.';
       } else if (k === 'outfit' && !st.flags.newOutfit) why = '먼저 새 옷을 사세요.';
       else if (k === 'home' && !ctx.inHome) why = '집 안에서 올리세요.';
       else if (k === 'home' && !st.flags.newHome && (st.home.styleScore || 0) < (st.flags.homePostStyle || 0) + 5) why = '먼저 집을 꾸미세요.';
       else if (k === 'work' && !st.flags.careerNews) why = '승진이나 새 직장 소식을 기다리세요.';
-      else if (k === 'food' && !ctx.inFoodPlace) why = 'Post this from a café or restaurant.';
+      else if (k === 'food' && !ctx.inFoodPlace) why = '카페나 레스토랑에서 올리세요.';
       else if (k === 'photo' && !ctx.photo) why = '사진 모드(H)에서 촬영하세요.';
       out[k] = why;
     }
