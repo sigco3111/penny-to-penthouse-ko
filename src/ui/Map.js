@@ -139,7 +139,7 @@ export class CityMap {
     const city = this.city;
     if (this._stopsCity !== city) {
       this._stopsCity = city;
-      this._stops = (city.busStops || []).map((s, i) => ({ x: s.x, z: s.z, id: 'bus_' + i, icon: '🚏', name: `Bus stop · ${this.game.bus?.stopName(s) || 'Main St'}`, district: city.districtAt(s.x, s.z) }));
+      this._stops = (city.busStops || []).map((s, i) => ({ x: s.x, z: s.z, id: 'bus_' + i, icon: '🚏', name: `버스 정류장 · ${this.game.bus?.stopName(s) || '메인 스트리트'}`, district: city.districtAt(s.x, s.z) }));
     }
     return this._stops;
   }
@@ -337,7 +337,7 @@ export class CityMap {
     const today = game.cityEvents.onDay(Math.floor(game.state.time.total / 1440));
     if (!today.length) return [];
     return [
-      h('div.map-side-title', 'Happening today'),
+      h('div.map-side-title', '오늘의 일정'),
       ...today.map(({ def, venue }) =>
         h(
           'div.map-place' + (this.waypoint?.id === 'event_' + def.id ? '.active' : ''),
@@ -374,24 +374,24 @@ export class CityMap {
     }
     if (best) {
       const p = best.p;
-      return { title: `${p.icon} ${p.type === 'home' ? 'My Home' : p.name}`, sub: `${PLACE_TYPES[p.type]?.label || p.type} · ${p.district?.name || district.name}`, place: p };
+      return { title: `${p.icon} ${p.type === 'home' ? '우리 집' : p.name}`, sub: `${PLACE_TYPES[p.type]?.label || p.type} · ${p.district?.name || district.name}`, place: p };
     }
-    for (const lm of city.landmarks) if (Math.hypot(lm.x - x, lm.z - z) < 30) return { title: `⭐ ${lm.name}`, sub: `Landmark · ${district.name}` };
+    for (const lm of city.landmarks) if (Math.hypot(lm.x - x, lm.z - z) < 30) return { title: `⭐ ${lm.name}`, sub: `랜드마크 · ${district.name}` };
     const Z = city.zoo?.rect;
     if (Z && x > Z[0] && x < Z[2] && z > Z[1] && z < Z[3]) return { title: `🦁 ${city.zoo.name}`, sub: 'Zoo · tickets at the gate', place: city.zoo.place };
     const B = city.beach;
     if (B) {
       const [bx0, bz0] = B.at(B.a0, 0);
       const [bx1, bz1] = B.at(B.a1, 60);
-      if (x > Math.min(bx0, bx1) && x < Math.max(bx0, bx1) && z > Math.min(bz0, bz1) && z < Math.max(bz0, bz1)) return { title: `🏖️ ${B.name}`, sub: 'Beach · swim, sunbathe, volleyball' };
+      if (x > Math.min(bx0, bx1) && x < Math.max(bx0, bx1) && z > Math.min(bz0, bz1) && z < Math.max(bz0, bz1)) return { title: `🏖️ ${B.name}`, sub: '해변 · 수영, 일광욕, 배구' };
     }
     const H = city.hills;
-    if (H && x > H.rect[0] && x < H.rect[2] && z > H.rect[1] && z < H.rect[3]) return { title: `⛰️ ${H.name}`, sub: 'Hiking trail · a telescope at the summit', place: city.placeById.hills };
+    if (H && x > H.rect[0] && x < H.rect[2] && z > H.rect[1] && z < H.rect[3]) return { title: `⛰️ ${H.name}`, sub: '하이킹 코스 · 정상에 망원경', place: city.placeById.hills };
     const b = city.blocks.find((q) => x > q.x0 && x < q.x1 && z > q.z0 && z < q.z1);
     const KIND = { park: '🌳 Park', sports: '🏀 Sports courts', skate: '🛹 Skate park', campus: '🎓 Campus', school: '🏫 School', airport: '✈️ Airport' };
     if (b && KIND[b.kind]) return { title: KIND[b.kind], sub: district.name };
-    if (Math.abs(x) > city.half + 2 || Math.abs(z) > city.half + 2) return { title: city.water.any ? `🌊 ${city.cfg.waterName || 'The water'}` : '🌾 Open land', sub: 'Outside the city' };
-    return { title: `📍 ${district.name}`, sub: b ? 'A city block' : 'A street' };
+    if (Math.abs(x) > city.half + 2 || Math.abs(z) > city.half + 2) return { title: city.water.any ? `🌊 ${city.cfg.waterName || '물가'}` : '🌾 빈 들판', sub: '도시 밖' };
+    return { title: `📍 ${district.name}`, sub: b ? '도시 블록' : '거리' };
   }
 
   toggle() {
@@ -498,8 +498,8 @@ export class CityMap {
           },
         },
         h('span', p.icon),
-        h('span.grow', p.type === 'home' ? 'My Home' : p.name, h('span.muted.small', `  · ${p.district?.name || ''}`)),
-        game.state ? h('button.btn.small.taxi', { title: 'Take a taxi here', onclick: (e) => (e.stopPropagation(), takeTaxi(game, p)) }, `🚕 ${fmtMoney(taxiQuote(game, p).fare)}`) : null,
+        h('span.grow', p.type === 'home' ? '우리 집' : p.name, h('span.muted.small', `  · ${p.district?.name || ''}`)),
+        game.state ? h('button.btn.small.taxi', { title: '여기로 택시 타기', onclick: (e) => (e.stopPropagation(), takeTaxi(game, p)) }, `🚕 ${fmtMoney(taxiQuote(game, p).fare)}`) : null,
       );
     const search = h('input.map-search', { type: 'search', placeholder: '🔍 Search places: pizza, museum, Brooklyn…', value: this.query });
     search.addEventListener('input', () => {
@@ -511,7 +511,7 @@ export class CityMap {
     const found = h('div.map-results');
     const results = () => {
       const m = matches();
-      found.replaceChildren(...(m ? (m.length ? [h('div.muted.small', `${m.length} found · click one to set your GPS`), ...m.slice(0, 40).map(row)] : [h('div.muted.small', 'Nothing matches.')]) : []));
+      found.replaceChildren(...(m ? (m.length ? [h('div.muted.small', `${m.length}개 찾음 · 클릭하면 GPS 설정`), ...m.slice(0, 40).map(row)] : [h('div.muted.small', '일치하는 결과가 없습니다.')]) : []));
     };
     const list = () => {
       results();
@@ -519,8 +519,8 @@ export class CityMap {
         search,
         found,
         ...this.eventRows(game, draw, list),
-        h('div.map-side-title', 'Places'),
-        h('div.muted.small', 'Click a place to set a GPS waypoint, or take a taxi straight there. Transit stations are cheaper.'),
+        h('div.map-side-title', '장소'),
+        h('div.muted.small', '장소를 클릭해 GPS 목적지를 설정하거나 택시로 바로 가세요. 대중교통이 더 쌉니다.'),
         h('div.chips.map-filter', MAP_CATS.map(([id, text]) => h('button.chip' + ((this.filter || 'key') === id ? '.active' : ''), { onclick: () => ((this.filter = id), draw(), list()) }, text))),
         ...city.districts.map((d) =>
           h(
@@ -538,12 +538,12 @@ export class CityMap {
                     },
                   },
                   h('span', p.icon),
-                  h('span.grow', p.type === 'home' ? 'My Home' : p.name, p.icon === '🚏' ? h('span.muted.small', '  · bus') : null, p.minor && game.state ? h('span.muted.small', shopOpen(p.type, hourOf(game.state.time.total)) ? '  · open' : '  · closed') : null),
+                  h('span.grow', p.type === 'home' ? '우리 집' : p.name, p.icon === '🚏' ? h('span.muted.small', '  · 버스') : null, p.minor && game.state ? h('span.muted.small', shopOpen(p.type, hourOf(game.state.time.total)) ? '  · 영업 중' : '  · 영업 종료') : null),
                   game.state && p.type
                     ? h(
                         'button.btn.small.taxi',
                         {
-                          title: 'Take a taxi here',
+                          title: '여기로 택시 타기',
                           onclick: (e) => {
                             e.stopPropagation();
                             takeTaxi(game, p);
