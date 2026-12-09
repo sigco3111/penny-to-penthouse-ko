@@ -89,16 +89,16 @@ export class TaxiHail {
       title: '🚕 "Where to?"',
       body: h(
         'div.menu-col',
-        h('div.muted', 'The driver taps the meter. Door to door, priced by distance.'),
+        h('div.muted', '기사가 미터기를 누릅니다. 문 앞까지, 거리별 요금.'),
         list.map((pl) => {
           const q = taxiQuote(game, pl);
-          return btn(`${pl.icon}  ${pl.type === 'home' ? 'Home' : pl.name}  ·  ${q.minutes} min  ·  ${fmtMoney(q.fare)}`, async () => {
+          return btn(`${pl.icon}  ${pl.type === 'home' ? '집' : pl.name}  ·  ${q.minutes}분  ·  ${fmtMoney(q.fare)}`, async () => {
             game.closeOverlay(el);
             this.dismiss();
             await takeTaxi(game, pl);
           });
         }),
-        btn('Never mind', () => {
+        btn('됐어요', () => {
           game.closeOverlay(el);
           this.dismiss();
         }),

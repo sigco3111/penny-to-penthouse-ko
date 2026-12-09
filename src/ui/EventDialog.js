@@ -16,7 +16,7 @@ export function openLifeEvent(game) {
           onclick: () => {
             const result = game.sim.events.resolve(i);
             game.audio?.play('click');
-            body.replaceChildren(h('div.event-text', result), btn('Continue', () => game.closeOverlay(el), 'primary'));
+            body.replaceChildren(h('div.event-text', result), btn('계속', () => game.closeOverlay(el), 'primary'));
           },
         },
         c.label,

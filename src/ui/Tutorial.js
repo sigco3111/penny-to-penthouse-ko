@@ -14,11 +14,11 @@ export class Tutorial {
     this._last = null;
     const cafe = () => game.city.places.find((p) => p.type === 'cafe');
     this.steps = [
-      { id: 'move', title: 'Good morning! Look around your room', sub: 'W A S D to walk · drag the mouse to look · Shift to run' },
-      { id: 'phone', title: 'Check your phone', sub: 'Press Tab. Bank, Jobs, Map — your whole life runs through it.' },
-      { id: 'coffee', title: 'Buy a coffee', sub: () => `Leave through the door (E) and follow the GPS line to ${cafe()?.name || 'the café'}. Order at the counter.`, enter: () => game.map.setWaypoint(cafe()) },
-      { id: 'job', title: 'Apply for your first job', sub: 'Phone (Tab) → Jobs → Openings → Apply. Entry roles need no experience.', enter: () => game.map.setWaypoint(null) },
-      { id: 'friend', title: 'Make a friend', sub: 'People with a name tag sit on benches and hang out by shops. Walk up and press E.' },
+      { id: 'move', title: '좋은 아침! 방을 둘러보세요', sub: 'W A S D 이동 · 마우스 드래그 시점 · Shift 달리기' },
+      { id: 'phone', title: '폰을 확인하세요', sub: 'Tab을 누르세요. 은행, 구직, 지도 — 인생 전부가 폰 안에 있습니다.' },
+      { id: 'coffee', title: '커피 사기', sub: () => `문으로 나가서(E) GPS 경로를 따라 ${cafe()?.name || '카페'}(으)로 가세요. 카운터에서 주문하세요.`, enter: () => game.map.setWaypoint(cafe()) },
+      { id: 'job', title: '첫 일자리에 지원하세요', sub: '폰(Tab) → 구직 → 채용 공고 → 지원. 초급 직무는 경력 불필요.', enter: () => game.map.setWaypoint(null) },
+      { id: 'friend', title: '친구 사귀기', sub: '이름표가 뜬 사람들이 벤치에 앉거나 가게 근처에 있습니다. 다가가서 E를 누르세요.' },
     ];
     // doing a later step early still counts: jump ahead instead of making the player repeat it
     const on = (ev, id, test) =>
@@ -53,13 +53,13 @@ export class Tutorial {
     const el = dialog(game, {
       title: '☀️ Your first day',
       closable: false,
-      body: h('div', h('p', `You have ${fmtMoney(game.state.money.checking)}, a rented room and a whole city to figure out.`), h('p.muted', 'Want a two-minute guided start? It covers moving, your phone, buying a coffee, landing a job and meeting someone.')),
+      body: h('div', h('p', `지금 가진 것은 ${fmtMoney(game.state.money.checking)}, 월세 방 하나, 그리고 알아가야 할 도시 전부입니다.`), h('p.muted', '2분 안내를 시작할까요? 이동, 폰, 커피 사기, 일자리 구하기, 사람 만나기를 다룹니다.')),
       buttons: [
-        btn('Skip — I will figure it out', () => {
+        btn('건너뛰기 — 혼자 알아볼게요', () => {
           f.done = true;
           game.closeOverlay(el);
         }),
-        btn('Start "First Day"', () => {
+        btn('"첫날" 시작', () => {
           f.active = true;
           f.step = 0;
           game.closeOverlay(el);
@@ -76,8 +76,8 @@ export class Tutorial {
     if (f.step >= this.steps.length) {
       f.active = false;
       f.done = true;
-      game.sim.finance.earn(REWARD, 'gift', 'Welcome-to-the-city gift from home');
-      game.events.emit('toast', { icon: '🎓', title: 'First Day complete!', text: `Your family sent ${fmtMoney(REWARD)} to celebrate. Now build your life — check Goals on your phone.`, kind: 'good', long: true });
+      game.sim.finance.earn(REWARD, 'gift', '고향에서 보낸 도시 정착 선물');
+      game.events.emit('toast', { icon: '🎓', title: '첫날 완료!', text: `가족이 축하로 ${fmtMoney(REWARD)}을(를) 보냈습니다. 이제 인생을 일구세요. 폰에서 목표를 확인하세요.`, kind: 'good', long: true });
       game.events.emit('tutorialDone', {});
       return;
     }

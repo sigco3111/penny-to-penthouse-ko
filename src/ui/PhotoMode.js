@@ -36,7 +36,7 @@ export class PhotoMode {
       g.cam.minDist = 1.2;
       g.cam.maxDist = Math.max(g.cam.maxDist, g.inside ? 10 : 24);
       this.refresh();
-      g.hud.hint('photo', 'Photo mode: shots of landmarks, events, your dog, golden hour or snow get the most likes.', 8);
+      g.hud.hint('photo', '사진 모드: 랜드마크, 이벤트, 강아지, 황금 시간대, 눈 오는 풍경이 좋아요를 가장 많이 받습니다.', 8);
     } else if (this._cam) {
       g.cam.minDist = this._cam.min;
       g.cam.maxDist = this._cam.max;
@@ -87,12 +87,12 @@ export class PhotoMode {
     let light = null;
     if (!g.inside && ((hr >= 18.3 && hr < 20) || (hr >= 6 && hr < 7.5))) {
       mult += 0.3;
-      light = 'Golden hour';
+      light = '골든아워';
     } else if (!g.inside && (hr >= 20.5 || hr < 5)) {
       mult += 0.15;
-      light = 'City lights';
+      light = '도시 야경';
     }
-    if (light) tags.push(light === 'Golden hour' ? '🌅 Golden hour' : '🌃 City lights');
+    if (light) tags.push(light === '골든아워' ? '🌅 골든아워' : '🌃 도시 야경');
     const wx = g.weather.info;
     if (!g.inside && /snow/i.test(wx.label)) {
       mult += 0.25;
@@ -112,7 +112,7 @@ export class PhotoMode {
     this.tagsEl.textContent = s.tags.length ? ' · ' + s.tags.join(' · ') : '';
     const why = this.game.sim.social.postOptions({ photo: true }).photo;
     this.postBtn.disabled = !!why;
-    this.postBtn.title = why || 'Share this shot';
+    this.postBtn.title = why || '이 사진 공유';
   }
 
   /** Render a clean frame and download it. */
@@ -131,10 +131,10 @@ export class PhotoMode {
     const g = this.game;
     const s = this.subject();
     const why = g.sim.social.postOptions({ photo: true }).photo;
-    if (why) return g.events.emit('toast', { icon: '📷', title: 'Not now', text: why, kind: 'warn' });
+    if (why) return g.events.emit('toast', { icon: '📷', title: '지금은 안 됩니다', text: why, kind: 'warn' });
     this.shutter();
     const r = g.sim.social.post('photo', { mult: s.mult, caption: s.caption, landmark: null });
-    g.events.emit('toast', { icon: '📲', title: 'Posted: "' + s.caption + '"', text: `+${fmtNum(r.gain)} followers` + (s.mult > 1.2 ? ' · great shot!' : ''), kind: 'good' });
+    g.events.emit('toast', { icon: '📲', title: '게시됨: "' + s.caption + '"', text: `팔로워 +${fmtNum(r.gain)}` + (s.mult > 1.2 ? ' · 멋진 사진!' : ''), kind: 'good' });
     this.refresh();
   }
 

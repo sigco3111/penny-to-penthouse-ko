@@ -17,11 +17,11 @@ const fx = (needs) =>
     .join('  ');
 
 const GREETING = {
-  food: 'Something smells amazing. What can I get you?',
-  night: 'The music is loud and the lights are low.',
-  shop: 'Take your time and have a look around.',
-  service: 'Welcome in! Who is next?',
-  fun: 'Grab a ticket and enjoy.',
+  food: '맛있는 냄새가 나네요. 뭘로 드릴까요?',
+  night: '음악은 크고 조명은 어둡습니다.',
+  shop: '천천히 둘러보세요.',
+  service: '어서 오세요! 다음 손님?',
+  fun: '표를 뽑고 즐기세요.',
 };
 
 export function minorService(game, place, body, refresh) {
@@ -35,8 +35,8 @@ export function minorService(game, place, body, refresh) {
       h(
         'div.slot',
         h('div.lrow-icon', it.icon),
-        h('div.grow', h('div.slot-name', it.name), h('div.muted.small', [it.minutes ? `${it.minutes} min` : '', fx(it.needs)].filter(Boolean).join('  ·  '))),
-        btn(price ? fmtMoney(price) : 'Free', () => buy(game, place, it, price), 'small primary'),
+        h('div.grow', h('div.slot-name', it.name), h('div.muted.small', [it.minutes ? `${it.minutes}분` : '', fx(it.needs)].filter(Boolean).join('  ·  '))),
+        btn(price ? fmtMoney(price) : '무료', () => buy(game, place, it, price), 'small primary'),
       ),
     );
   }
@@ -66,8 +66,8 @@ function buy(game, place, it, price) {
   if (it.special === 'lottery') {
     const r = sim.rng();
     const win = r < 0.002 ? 1000 : r < 0.02 ? 100 : r < 0.12 ? 10 : r < 0.3 ? 2 : 0;
-    if (win) sim.finance.earn(win, 'gift', 'Lottery scratch-off');
-    line = win >= 100 ? `🎉 WINNER! ${fmtMoney(win)}! The cashier rings a bell.` : win ? `You win ${fmtMoney(win)}. Not retiring yet.` : 'Nothing. So close on the last square.';
+    if (win) sim.finance.earn(win, 'gift', '즉석 복권 당첨');
+    line = win >= 100 ? `🎉 당첨! ${fmtMoney(win)}! 직원이 종을 울립니다.` : win ? `${fmtMoney(win)} 당첨. 은퇴는 아직 멀었습니다.` : '꽝. 마지막 칸이 아쉬웠습니다.';
   }
   if (it.special === 'popularity') {
     st.social.followers += 250 + Math.round(sim.rng() * 500);
@@ -94,14 +94,14 @@ function chooseHair(game, place, it, price) {
   const render = () => {
     body.replaceChildren(
       h('div.muted', '"What are we doing today?"'),
-      h('div.sec-title', 'Style'),
+      h('div.sec-title', '스타일'),
       h('div.chips', HAIR_STYLES.map((s) => h('button.chip' + (look.hair === s ? '.active' : ''), { onclick: () => ((look.hair = s), render()) }, label(s)))),
-      h('div.sec-title', 'Colour'),
+      h('div.sec-title', '색상'),
       h('div.swatches', HAIR_COLORS.map((c) => h('button.swatch' + (look.hairColor === c ? '.active' : ''), { style: { background: c }, onclick: () => ((look.hairColor = c), render()) }))),
-      h('div.sec-title', 'Facial hair'),
+      h('div.sec-title', '수염'),
       h('div.chips', FACIAL_HAIR.map((s) => h('button.chip' + (look.facial === s ? '.active' : ''), { onclick: () => ((look.facial = s), render()) }, label(s)))),
       btn(`Get the cut · ${fmtMoney(price)}`, () => {
-        if (!sim.finance.spend(price, 'shopping', `Haircut · ${place.name}`)) return;
+        if (!sim.finance.spend(price, 'shopping', `헤어컷 · ${place.name}`)) return;
         game.closeOverlay(el);
         game.closeTop();
         game.fade(() => {
@@ -109,7 +109,7 @@ function chooseHair(game, place, it, price) {
           for (const k in it.needs) addNeed(sim, k, it.needs[k]);
           game.state.profile.appearance = look;
           game.setPlayerLook(look);
-          game.events.emit('toast', { icon: '💈', title: 'Fresh cut', text: it.line, kind: 'good' });
+          game.events.emit('toast', { icon: '💈', title: '새 머리', text: it.line, kind: 'good' });
         });
       }, 'primary'),
     );
@@ -133,18 +133,18 @@ export function schoolService(game, place, body) {
       game.events.emit('toast', { icon: '🏫', title: place.name, text: line, kind: 'good', long: true });
     });
   };
-  body.append(h('div.muted', 'The school office smells of coffee and crayons. A sign-up sheet for volunteers is pinned by the door.'));
+  body.append(h('div.muted', '학교 사무실은 커피와 크레용 냄새가 납니다. 문 옆에 자원봉사 신청서가 붙어 있습니다.'));
   body.append(
     btn(done('volunteerDay') ? '📚  Reading buddy (done today)' : '📚  Volunteer as a reading buddy  ·  2 h', () => {
       if (done('volunteerDay')) return;
-      act('volunteerDay', 120, { social: 14, fun: 8 }, 'A shy second-grader reads you a whole chapter about a dragon. You both grin the entire time.', () => (st.stats.volunteered = (st.stats.volunteered || 0) + 1));
+      act('volunteerDay', 120, { social: 14, fun: 8 }, '수줍은 2학년 아이가 용 이야기 한 챕터를 통째로 읽어줍니다. 둘 다 내내 웃었습니다.', () => (st.stats.volunteered = (st.stats.volunteered || 0) + 1));
     }),
   );
   if (st.job) {
     body.append(
       btn(done('careerDay') ? '🎤  Career day talk (done today)' : '🎤  Give a career day talk  ·  1 h', () => {
         if (done('careerDay')) return;
-        act('careerDay', 60, { social: 10, fun: 6 }, 'Twenty hands shoot up with questions. One kid says they want to do your job when they grow up.', () => {
+        act('careerDay', 60, { social: 10, fun: 6 }, '스무 개의 손이 질문하느라 번쩍 올라갑니다. 한 아이는 크면 당신 같은 일을 하고 싶답니다.', () => {
           st.social.followers += 40;
           st.stats.volunteered = (st.stats.volunteered || 0) + 1;
         });
@@ -153,10 +153,10 @@ export function schoolService(game, place, body) {
   }
   body.append(
     btn(`🍪  Buy cookies at the bake sale  ·  ${fmtMoney(Math.round(4 * (sim.city.priceIndex || 1)))}`, () => {
-      if (!sim.finance.spend(Math.round(4 * (sim.city.priceIndex || 1)), 'food', 'School bake sale')) return;
+      if (!sim.finance.spend(Math.round(4 * (sim.city.priceIndex || 1)), 'food', '학교 바자회')) return;
       addNeed(sim, 'hunger', 8);
       addNeed(sim, 'fun', 5);
-      game.events.emit('toast', { icon: '🍪', title: 'Bake sale', text: 'Chocolate chip, slightly burnt, absolutely perfect. The money goes to the school library.', kind: 'good' });
+      game.events.emit('toast', { icon: '🍪', title: '바자회', text: '초코칩 쿠키, 살짝 탔지만 완벽합니다. 수익금은 학교 도서관에 갑니다.', kind: 'good' });
     }),
   );
 }

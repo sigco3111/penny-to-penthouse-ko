@@ -4,13 +4,13 @@ import { h, btn } from './dom.js';
 import { dialog } from './Menus.js';
 
 export const EMOTES = [
-  { id: 'wave', icon: '👋', name: 'Wave', time: 2.2 },
-  { id: 'cheer', icon: '🙌', name: 'Cheer', time: 2.4 },
-  { id: 'dance', icon: '💃', name: 'Dance', hint: 'Dance until you move. Dance near people and someone might tip you.' },
-  { id: 'jacks', icon: '🤸', name: 'Jumping jacks', hint: 'Good for Health, costs Energy. Move to stop.' },
-  { id: 'sit', icon: '🧘', name: 'Sit on the ground', hint: 'Rest for a bit. Move to get up.' },
-  { id: 'phone', icon: '📞', name: 'Take a phone call', hint: 'Chat away. Move to hang up.' },
-  { id: 'selfie', icon: '🤳', name: 'Take a selfie', time: 2 },
+  { id: 'wave', icon: '👋', name: '손 흔들기', time: 2.2 },
+  { id: 'cheer', icon: '🙌', name: '환호', time: 2.4 },
+  { id: 'dance', icon: '💃', name: '춤추기', hint: '움직일 때까지 춤춥니다. 사람들 근처에서 추면 팁을 받을 수도.' },
+  { id: 'jacks', icon: '🤸', name: '팔벌려뛰기', hint: '건강에 좋지만 에너지 소모. 움직이면 멈춥니다.' },
+  { id: 'sit', icon: '🧘', name: '바닥에 앉기', hint: '잠시 휴식. 움직이면 일어납니다.' },
+  { id: 'phone', icon: '📞', name: '전화 통화', hint: '수다 떨기. 움직이면 끊습니다.' },
+  { id: 'selfie', icon: '🤳', name: '셀카 찍기', time: 2 },
 ];
 
 /** Activity rates while an emote is held (sim.advance). */
@@ -41,7 +41,7 @@ export function openEmotes(game) {
 
 export function startEmote(game, e) {
   const p = game.player;
-  if (game.vehicles.driving || p.riding) return game.events.emit('toast', { icon: '🎭', title: 'Not now', text: 'Get out of the car (or off the bike) first.', kind: 'info' });
+  if (game.vehicles.driving || p.riding) return game.events.emit('toast', { icon: '🎭', title: '지금은 안 됩니다', text: '먼저 차(또는 자전거)에서 내리세요.', kind: 'info' });
   if (p.sitting) game.standUp();
   p.emote = { id: e.id, t: e.time || 0, held: !e.time, tipT: 6 };
   if (e.hint) game.hud.hint('emote_' + e.id, e.hint, 6);
@@ -49,10 +49,10 @@ export function startEmote(game, e) {
     const sim = game.sim;
     const why = sim.social.postOptions(game.postContext()).selfie;
     game.audio?.play('shutter');
-    if (why) game.events.emit('toast', { icon: '🤳', title: 'Nice selfie', text: 'Saved to your camera roll. (' + why + ')', kind: 'info' });
+    if (why) game.events.emit('toast', { icon: '🤳', title: '멋진 셀카', text: '카메라 롤에 저장됐습니다. (' + why + ')', kind: 'info' });
     else {
       const r = sim.social.post('selfie', game.postContext());
-      game.events.emit('toast', { icon: '🤳', title: 'Selfie posted', text: `+${r.gain} followers`, kind: 'good' });
+      game.events.emit('toast', { icon: '🤳', title: '셀카 게시됨', text: `팔로워 +${r.gain}`, kind: 'good' });
     }
   }
 }
@@ -77,9 +77,9 @@ export function updateEmote(game, dt) {
       for (let i = 0; i < c.n; i++) if (c.alive[i] && (c.x[i] - p.x) ** 2 + (c.z[i] - p.z) ** 2 < 12 * 12) watchers++;
       if (watchers >= 2 && Math.random() < 0.55) {
         const tip = [1, 2, 5][Math.floor(Math.random() * 3)];
-        game.sim.finance.earn(tip, 'tips', 'Street dancing tip');
+        game.sim.finance.earn(tip, 'tips', '길거리 춤 팁');
         game.audio?.play('cash');
-        game.events.emit('toast', { icon: '💵', title: `A passer-by tips you $${tip}`, text: 'Nice moves!', kind: 'good' });
+        game.events.emit('toast', { icon: '💵', title: `행인이 $${tip}의 팁을 줬습니다`, text: '멋진 춤이네요!', kind: 'good' });
       }
     }
   }

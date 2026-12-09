@@ -17,18 +17,18 @@ export function openLifeStory(game) {
   const body = h(
     'div.life-story',
     h('div.ls-head', h('div.ls-name', s.name), h('div.muted', `Age ${s.age} · ${s.city} · ${s.years} year${s.years === 1 ? '' : 's'} (${s.days} days)`)),
-    h('div.ls-score', h('div.ls-score-icon', L.icon), h('div', h('div.ls-score-n', String(L.score)), h('div.ls-grade', `Legacy Score · ${L.grade}`))),
+    h('div.ls-score', h('div.ls-score-icon', L.icon), h('div', h('div.ls-score-n', String(L.score)), h('div.ls-grade', `레거시 점수 · ${L.grade}`))),
     h(
       'div.ls-parts',
       Object.entries(L.parts).map(([k, v]) => h('div.ls-part', h('span', PART_LABELS[k]), h('b', String(v)))),
     ),
-    h('div.ls-stats', stat('Net worth', fmtMoney(s.stats.netWorth, { compact: true })), stat('Peak', fmtMoney(s.stats.peak, { compact: true })), stat('Earned', fmtMoney(s.stats.earned, { compact: true })), stat('Friends', s.stats.friends), stat('Achievements', s.stats.achievements), stat('Cities', s.stats.cities)),
-    h('div.sec-title', 'Rankings'),
+    h('div.ls-stats', stat('순자산', fmtMoney(s.stats.netWorth, { compact: true })), stat('최고', fmtMoney(s.stats.peak, { compact: true })), stat('총 수입', fmtMoney(s.stats.earned, { compact: true })), stat('친구', s.stats.friends), stat('업적', s.stats.achievements), stat('도시', s.stats.cities)),
+    h('div.sec-title', '랭킹'),
     h(
       'div.ls-ranks',
       s.ranks.map((r) => h('div.ls-rank', h('span', `${r.icon} ${r.name}`), h('b', r.rank ? `#${r.rank} of ${r.of}` : '—'))),
     ),
-    h('div.sec-title', 'Timeline'),
+    h('div.sec-title', '타임라인'),
     h(
       'div.ls-timeline',
       s.timeline.map((e) => h('div.ls-event' + (e.minor ? '.minor' : ''), h('span.ls-day', fmtDay(e.day)), h('span.ls-icon', e.icon), h('span', e.text))),
@@ -41,12 +41,12 @@ export function openLifeStory(game) {
     cls: 'life-story-dlg',
     body,
     buttons: [
-      btn('Close', () => game.closeOverlay(el)),
+      btn('닫기', () => game.closeOverlay(el)),
       btn(
         '🏖️ Retire & start a New Life',
         async () => {
           if (!canRetire(sim).ok) return;
-          if (!(await confirmBox(game, { title: 'Retire?', text: `${s.name}'s story ends here with a Legacy Score of ${L.score}. Your save stays in its slot. Next, pick one thing your next life inherits.`, yes: 'Retire' }))) return;
+          if (!(await confirmBox(game, { title: '은퇴할까요?', text: `${s.name}의 이야기는 레거시 점수 ${L.score}로 여기서 끝납니다. 저장은 슬롯에 남습니다. 다음 인생이 물려받을 것 하나를 고르세요.`, yes: '은퇴' }))) return;
           game.closeOverlay(el);
           pickPerk(game);
         },

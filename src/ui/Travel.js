@@ -13,8 +13,8 @@ export function flightsService(game, place, body) {
   const here = game.city.cfg.id;
   const home = st.cityId;
   body.append(
-    h('div.muted', st.trip ? `You are visiting ${CITY_BY_ID[here].name} and staying at ${hotelName(here)}. Your home in ${CITY_BY_ID[home].name} is waiting.` : 'Departures every hour. Pick a city, grab a window seat.'),
-    h('div.sec-title', 'Departures'),
+    h('div.muted', st.trip ? `${CITY_BY_ID[here].name}을(를) 여행 중이며 ${hotelName(here)}에 묵고 있습니다. ${CITY_BY_ID[home].name}의 집이 기다리고 있습니다.` : '매시간 출발합니다. 도시를 고르고 창가 자리에 앉으세요.'),
+    h('div.sec-title', '출발'),
   );
   for (const c of CITIES) {
     if (c.id === here) continue;
@@ -25,9 +25,9 @@ export function flightsService(game, place, body) {
       h(
         'div.slot',
         h('div.lrow-icon', goingHome ? '🏠' : '✈️'),
-        h('div.grow', h('div.slot-name', goingHome ? `Home to ${c.name}` : c.name), h('div.muted.small', `${dur(f.minutes)} · ${f.km.toLocaleString()} km · ${goingHome ? 'back to your own bed' : `hotel ${fmtMoney(hotelRate(c.id))}/night`}`)),
+        h('div.grow', h('div.slot-name', goingHome ? `${c.name}의 집으로` : c.name), h('div.muted.small', `${dur(f.minutes)} · ${f.km.toLocaleString()} km · ${goingHome ? '내 침대로' : `호텔 1박 ${fmtMoney(hotelRate(c.id))}`}`)),
         btn(`Fly · ${fmtMoney(fare)}`, () => {
-          if (!sim.finance.spend(fare, 'transit', `Flight to ${c.name}`)) return;
+          if (!sim.finance.spend(fare, 'transit', `${c.name}행 비행기`)) return;
           game.travelTo(c.id, f.minutes);
         }, 'small primary'),
       ),
@@ -43,7 +43,7 @@ export function hotelService(game, place, body) {
   const rate = hotelRate(here);
   const staying = st.trip?.cityId === here || (st.flags.hotelUntil || 0) > st.time.total;
   const inRoom = game.inside?.place.type === 'hotel';
-  body.append(h('div.muted', inRoom ? '"Front desk, how may I help you?"' : 'Marble floors, a chandelier, and a concierge who knows every restaurant in town.'));
+  body.append(h('div.muted', inRoom ? '"프런트입니다. 무엇을 도와드릴까요?"' : '대리석 바닥, 샹들리에, 동네 모든 레스토랑을 아는 컨시어지.'));
   if (inRoom) {
     if (!st.trip && staying)
       body.append(
@@ -63,8 +63,8 @@ export function hotelService(game, place, body) {
     );
   } else {
     body.append(
-      btn(`🛎️  Book a night · ${fmtMoney(rate)}`, () => {
-        if (!sim.finance.spend(rate, 'housing', `Hotel night · ${place.name}`)) return;
+      btn(`🛎️  1박 예약 · ${fmtMoney(rate)}`, () => {
+        if (!sim.finance.spend(rate, 'housing', `호텔 숙박 · ${place.name}`)) return;
         const day = sim.day;
         st.flags.hotelUntil = (day + 1) * 1440 + 12 * 60;
         game.closeTop();
@@ -74,15 +74,15 @@ export function hotelService(game, place, body) {
   }
   const bfast = Math.round(28 * (sim.city.priceIndex || 1));
   body.append(
-    btn(`🍳  Room service breakfast · ${fmtMoney(bfast)}`, () => {
-      if (!sim.finance.spend(bfast, 'food', 'Room service')) return;
+    btn(`🍳  룸서비스 아침 · ${fmtMoney(bfast)}`, () => {
+      if (!sim.finance.spend(bfast, 'food', '룸서비스')) return;
       game.closeTop();
       game.fade(() => {
         sim.advance(30, { noCollapse: true });
         addNeed(sim, 'hunger', 45);
         addNeed(sim, 'fun', 8);
       });
-      game.events.emit('toast', { icon: '🍳', title: 'Room service', text: 'Eggs, pastries and fresh orange juice on a silver tray. Fancy.', kind: 'good' });
+      game.events.emit('toast', { icon: '🍳', title: '룸서비스', text: 'Eggs, pastries and fresh orange juice on a silver tray. Fancy.', kind: 'good' });
     }),
   );
 }

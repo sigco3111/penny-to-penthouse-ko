@@ -37,7 +37,7 @@ export class BusRides {
   start(stop) {
     this.wait = { stop, t: 0 };
     this.game.player.emote = { id: 'phone', held: true, t: 0 };
-    this.game.hud.hint('bus', 'A bus will pull in soon. Pick where to ride when it does.', 6);
+    this.game.hud.hint('bus', '곧 버스가 들어옵니다. 도착하면 갈 곳을 고르세요.', 6);
   }
 
   update(dt) {
@@ -133,9 +133,9 @@ export class BusRides {
       title: '🚌 The bus pulls in',
       body: h(
         'div.menu-col',
-        h('div.muted', `"Where to?" The doors hiss open. Pick a stop: buses take longer than the train but stop on every street.${pass ? ' Your pass covers the fare.' : ''}`),
+        h('div.muted', `"어디로 갈까요?" 문이 열립니다. 정류장을 고르세요. 버스는 전철보다 느리지만 모든 거리에 섭니다.${pass ? ' 승차권으로 요금이 무료입니다.' : ''}`),
         h('div.menu-col.bus-stops', { style: 'max-height: 52vh; overflow-y: auto' }, rows),
-        btn('Not this one', () => game.closeOverlay(el)),
+        btn('이 버스 말고', () => game.closeOverlay(el)),
       ),
     });
   }
@@ -144,13 +144,13 @@ export class BusRides {
   async ride(from, e, minutes, fare, el) {
     const game = this.game;
     const sim = game.sim;
-    if (fare && !sim.finance.spend(fare, 'transit', 'Bus fare')) return;
+    if (fare && !sim.finance.spend(fare, 'transit', '버스 요금')) return;
     game.closeOverlay(el);
     game.events.emit('toast', { icon: '🚌', title: `Bus to ${e.name}`, text: `${fare ? fmtMoney(fare) + ' fare. ' : ''}You grab a window seat and watch the city roll by.`, kind: 'info' });
     const c = game.city;
     const startK = nearestKerb(c, from);
     const endK = nearestKerb(c, e.stop);
-    if (startK) await taxiRide(game, { kind: 'bus', spot: startK, banner: { icon: '🚌', title: `Next stop: ${e.name}`, sub: `${minutes} min · ${e.district.name}` } });
+    if (startK) await taxiRide(game, { kind: 'bus', spot: startK, banner: { icon: '🚌', title: `다음 정류장: ${e.name}`, sub: `${minutes}분 · ${e.district.name}` } });
     await game.fade(() => {
       endTaxiRide(game);
       sim.advance(minutes, { rates: { energy: 1, fun: 1 } });

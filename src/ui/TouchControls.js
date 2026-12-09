@@ -80,7 +80,7 @@ export class TouchControls {
       return b;
     };
     this.base = h('div.tstick-base', (this.knob = h('div.tstick-knob')));
-    this.useBtn = key('t-use', h('span.tuse-label', 'Use'), () => (this.game.interactable?.key === 'F' ? 'KeyF' : 'KeyE'), 'Use / talk / enter');
+    this.useBtn = key('t-use', h('span.tuse-label', '사용'), () => (this.game.interactable?.key === 'F' ? 'KeyF' : 'KeyE'), '사용 / 대화 / 들어가기');
     this.runBtn = h('button.tbtn.t-run', { title: 'Run' }, '🏃');
     this.runBtn.addEventListener('pointerdown', (e) => {
       e.preventDefault();
@@ -89,14 +89,14 @@ export class TouchControls {
       this.runBtn.classList.toggle('down', this.run);
       if (!this.run) this.input.down.delete('ShiftLeft');
     });
-    this.closeBtn = key('t-close', '✕', 'Escape', 'Close');
+    this.closeBtn = key('t-close', '✕', 'Escape', '닫기');
     this.el = h(
       'div.touch',
       zone('tzone.left', (e) => this.startStick(e)),
       zone('tzone.right', (e) => this.looks.set(e.pointerId, { x: e.clientX, y: e.clientY })),
       this.base,
-      h('div.tbtns', this.useBtn, key('t-jump', '⤒', 'Space', 'Jump'), this.runBtn, key('t-act', '😀', 'KeyX', 'Actions'), key('t-bike', '🚲', 'KeyG', 'Bike')),
-      h('div.ttop', key('t-phone', '📱', 'Tab', 'Phone'), key('t-map', '🗺️', 'KeyM', 'Map'), key('t-menu', '☰', 'Escape', 'Menu')),
+      h('div.tbtns', this.useBtn, key('t-jump', '⤒', 'Space', '점프'), this.runBtn, key('t-act', '😀', 'KeyX', '행동'), key('t-bike', '🚲', 'KeyG', '자전거')),
+      h('div.ttop', key('t-phone', '📱', 'Tab', '폰'), key('t-map', '🗺️', 'KeyM', '지도'), key('t-menu', '☰', 'Escape', '메뉴')),
       this.closeBtn,
     );
     this.base.style.display = 'none';
