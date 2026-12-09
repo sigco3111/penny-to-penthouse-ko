@@ -17,13 +17,13 @@ export function installDebug(game) {
     el = h(
       'div.dbg',
       h('div.dbg-title', '🛠 Debug (F1)', btn('✕', close, 'small')),
-      row(btn('+$1,000', () => need() && game.sim.finance.earn(1000, 'other_in', 'Debug'), 'small'), btn('+$50,000', () => need() && game.sim.finance.earn(50000, 'other_in', 'Debug'), 'small'), btn('+$1M', () => need() && game.sim.finance.earn(1e6, 'other_in', 'Debug'), 'small')),
+      row(btn('+$1,000', () => need() && game.sim.finance.earn(1000, 'other_in', '디버그'), 'small'), btn('+$50,000', () => need() && game.sim.finance.earn(50000, 'other_in', '디버그'), 'small'), btn('+$1M', () => need() && game.sim.finance.earn(1e6, 'other_in', '디버그'), 'small')),
       row([6, 9, 12, 18, 22].map((hr) => btn(`${hr}:00`, () => need() && (game.state.time.total = Math.floor(game.state.time.total / 1440) * 1440 + hr * 60), 'small'))),
-      row(btn('+1 hour', () => need() && game.sim.advance(60, { noCollapse: true }), 'small'), btn('+1 day', () => need() && game.sim.advance(1440, { noDecay: true, noCollapse: true }), 'small'), btn('+28 days', () => need() && game.sim.advance(1440 * 28, { noDecay: true, noCollapse: true }), 'small')),
+      row(btn('+1시간', () => need() && game.sim.advance(60, { noCollapse: true }), 'small'), btn('+1일', () => need() && game.sim.advance(1440, { noDecay: true, noCollapse: true }), 'small'), btn('+28일', () => need() && game.sim.advance(1440 * 28, { noDecay: true, noCollapse: true }), 'small')),
       row(
-        btn('Max skills', () => need() && SKILLS.forEach((s) => (game.state.skills[s.id] = 10)), 'small'),
-        btn('Fill needs', () => need() && Object.keys(game.state.needs).forEach((k) => (game.state.needs[k] = 100)), 'small'),
-        btn('Followers +10k', () => need() && (game.state.social.followers += 10000), 'small'),
+        btn('스킬 최대', () => need() && SKILLS.forEach((s) => (game.state.skills[s.id] = 10)), 'small'),
+        btn('욕구 채우기', () => need() && Object.keys(game.state.needs).forEach((k) => (game.state.needs[k] = 100)), 'small'),
+        btn('팔로워 +10k', () => need() && (game.state.social.followers += 10000), 'small'),
       ),
       row((game.city?.districts || []).map((d) => btn(d.name, () => {
         if (!need()) return;
@@ -32,9 +32,9 @@ export function installDebug(game) {
         const st = game.city.places.find((p) => p.station && p.district === d);
         game.placePlayerAt(st);
       }, 'small'))),
-      row(['clear', 'cloudy', 'rain', 'snow', 'haze', null].map((w) => btn(w ? 'Weather: ' + w : 'Weather: auto', () => (game.weather.force = w), 'small'))),
-      row(events, btn('Trigger event', () => need() && game.sim.events.trigger(events.value), 'small')),
-      row(btn('All friends +30', () => need() && game.sim.rel.all.forEach((n) => game.sim.rel.add(n.id, 30)), 'small'), btn('Finish class', () => {
+      row(['clear', 'cloudy', 'rain', 'snow', 'haze', null].map((w) => btn(w ? '날씨: ' + w : '날씨: 자동', () => (game.weather.force = w), 'small'))),
+      row(events, btn('이벤트 발생', () => need() && game.sim.events.trigger(events.value), 'small')),
+      row(btn('모든 친구 +30', () => need() && game.sim.rel.all.forEach((n) => game.sim.rel.add(n.id, 30)), 'small'), btn('수업 완료', () => {
         const en = game.state?.education.enrolled;
         if (en) en.done = 999;
       }, 'small')),
