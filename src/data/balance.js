@@ -181,11 +181,11 @@ export const BALANCE = {
     dividendEveryDays: 28,
     tradeFee: 0,
     regimes: {
-      bull: { drift: 1.6, vol: 0.9, weight: 4, minDays: 20, maxDays: 60, label: 'Bull market' },
-      normal: { drift: 1.0, vol: 1.0, weight: 5, minDays: 20, maxDays: 50, label: 'Steady market' },
-      bear: { drift: -1.4, vol: 1.4, weight: 2, minDays: 12, maxDays: 30, label: 'Bear market' },
-      recession: { drift: -3.0, vol: 1.9, weight: 1, minDays: 8, maxDays: 22, label: 'Recession' },
-      boom: { drift: 3.2, vol: 1.3, weight: 1, minDays: 8, maxDays: 20, label: 'Boom' },
+      bull: { drift: 1.6, vol: 0.9, weight: 4, minDays: 20, maxDays: 60, label: '상승장' },
+      normal: { drift: 1.0, vol: 1.0, weight: 5, minDays: 20, maxDays: 50, label: '보합장' },
+      bear: { drift: -1.4, vol: 1.4, weight: 2, minDays: 12, maxDays: 30, label: '하락장' },
+      recession: { drift: -3.0, vol: 1.9, weight: 1, minDays: 8, maxDays: 22, label: '불황' },
+      boom: { drift: 3.2, vol: 1.3, weight: 1, minDays: 8, maxDays: 20, label: '호황' },
     },
   },
 
