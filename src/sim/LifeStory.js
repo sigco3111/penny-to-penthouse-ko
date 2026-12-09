@@ -138,17 +138,17 @@ export function applyLegacy(sim) {
   const st = sim.state;
   st.flags.legacy = lg;
   if (lg.perk === 'inheritance') {
-    sim.finance.earn(lg.cash, 'gift', `Inheritance from ${lg.from}`);
-    return `${fmtMoney(lg.cash)} from ${lg.from}'s estate is in your checking account.`;
+    sim.finance.earn(lg.cash, 'gift', `${lg.from}의 상속`);
+    return `${lg.from}의 유산 ${fmtMoney(lg.cash)}이(가) 입출금 계좌에 들어왔습니다.`;
   }
   if (lg.perk === 'mentor' && lg.skill) {
     st.skills[lg.skill] = (st.skills[lg.skill] || 0) + 1;
-    return `${lg.from}'s lessons stuck: ${SKILL_BY_ID[lg.skill]?.name || lg.skill} +1.`;
+    return `${lg.from}의 가르침이 남았습니다: ${SKILL_BY_ID[lg.skill]?.name || lg.skill} +1.`;
   }
   if (lg.perk === 'name') {
     st.social.popularity = Math.min(100, (st.social.popularity || 0) + 12);
     st.social.followers += 300;
-    return `${lg.from.split(' ').slice(-1)[0]} 가문의 이름이 문을 엽니다: 인기도 +12, 팔로워 +300.`;
+    return `${lg.from.split(' ').slice(-1)[0]} 가문의 이름이 문을 열어 줍니다: 인기도 +12, 팔로워 +300.`;
   }
   if (lg.perk === 'network') {
     const pool = [...sim.rel.all].sort(() => sim.rng() - 0.5).slice(0, 2);
