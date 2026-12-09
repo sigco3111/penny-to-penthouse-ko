@@ -1,141 +1,78 @@
-# PENNY TO PENTHOUSE
+# 페니 투 펜트하우스 (PENNY TO PENTHOUSE) — 비공식 한글화
 
-**Start with nothing. Build everything.**
+> **이 저장소는 비공식 한글화(팬 로컬라이제이션) 버전입니다.**
+> 원작: **[Penny to Penthouse](https://github.com/DQuanBui/penny-to-penthouse)** by **Quan Bui** (GitHub: [DQuanBui](https://github.com/DQuanBui), dbui10@fordham.edu)
+> 원작 저장소: https://github.com/DQuanBui/penny-to-penthouse · 원작 온라인 플레이: https://dquanbui.github.io/penny-to-penthouse/
+> 원작자께서 문제 삼으시면 즉시 비공개로 전환하거나 삭제하겠습니다.
 
-Penny to Penthouse is a 3D third-person life simulation that runs in your browser. Pick a person and a US city, start broke in a rented room, then learn, work, make friends, invest, buy and design homes, and climb the city rankings all the way to a penthouse. Every dollar follows real personal-finance rules — paychecks, taxes, rent, credit scores, loans, index funds and mortgages — so getting rich takes actual decisions.
+**아무것도 없이 시작해서, 모든 것을 이루어 내세요.**
 
-### ▶ Play online: https://dquanbui.github.io/penny-to-penthouse/
+페니 투 펜트하우스는 브라우저에서 실행되는 3D 3인칭 인생 시뮬레이션입니다. 캐릭터와 미국 도시를 고르고, 월세방의 빈털터리로 시작해 배우고, 일하고, 친구를 사귀고, 투자하고, 집을 사서 꾸미며, 도시 랭킹을 올라 펜트하우스까지 올라가세요. 모든 돈은 실제 개인 재무 규칙을 따릅니다 — 월급, 세금, 월세, 신용 점수, 대출, 인덱스 펀드, 모기지 — 그래서 부자가 되려면 진짜 판단이 필요합니다.
 
-![Title screen](docs/title.png)
-![In the city](docs/city.png)
+### ▶ 온라인 플레이 (한글판): https://sigco3111.github.io/penny-to-penthouse-ko/
 
-**Author:** Quan Bui — GitHub: [DQuanBui](https://github.com/DQuanBui) — dbui10@fordham.edu
+![타이틀 화면](docs/title.png)
+![도시 안](docs/city.png)
 
-## Features
+**원작자:** Quan Bui — GitHub: [DQuanBui](https://github.com/DQuanBui) — dbui10@fordham.edu
 
-- **Anime-style characters** — you and every person in the city are cel-shaded with an ink outline, big glossy eyes, anime hair with bangs (spiky, twin tails, long straight...) and accessories like hair bows, cat-ear headbands and clips. Animals at the zoo and on the street match.
-- **Five open cities** — New York, Los Angeles, Chicago, Miami and Austin, each generated procedurally (12 × 12 blocks, about 860 m across; New York is 15 × 15 with six districts: Harlem, the Bronx, Midtown, Queens, Lower Manhattan and Brooklyn) with its own districts, skyline, landmarks, economy, weather and residents. Day/night cycle, seasons, rain (umbrellas out!), snow and heat haze.
-- **Every city looks like itself** — each city repaints its districts in its own colours: pastel Art Deco with neon bands that glow after dark in Miami, sun-bleached stucco and clay-tile roofs in Los Angeles (with giant white letters on the hillside), red brick and dark steel in Chicago (sailboats tacking on the lake), limestone and painted storefronts in Austin (festoon lights over South Congress, and bats pouring out from under the bridge at dusk).
-- **Times Square** — glass towers wrapped in animated billboards for the game's fictional brands and Broadway shows, news tickers racing around them, a countdown ball, and red glass steps to sit on with the tourists.
-- **Beaches** — Brighton Sands off the Brooklyn boardwalk (plus beaches in Miami and LA): sand that slopes into the sea, umbrellas, towels, a lifeguard tower, sunbathers, swimmers, volleyball and frisbee. Swim, sunbathe or join the volleyball game.
-- **Street life that happens** — car crashes at the kerb (police and an ambulance respond; call 911, check on the driver) and purse snatchers you can chase down and catch for a reward. Food carts on corners all over the city: halal, hot dogs, pretzels, ice cream, coffee & bagels, fruit, churros & elote, dumplings. Ducks and swans on the harbor to feed.
-- **Sports and skating** — a fenced basketball court and five-a-side soccer pitch with pickup games you can join, Borough Field ballpark in the Bronx, and a skate park with quarter pipes you can actually ride up: rent a board or buy one, Space to ollie.
-- **A city that's alive day and night** — street performers (breakdancers, a gold living statue, a magician, a balloon seller), kids on the playground swings and slides, waiters and cooks in restaurants, nightclub lines with bouncers, doormen at the grand hotel, rooftop parties under string lights, speech bubbles when people stop to chat, food trucks at the kerb, garbage trucks and delivery vans, and fireworks over the harbor on Friday and Saturday nights.
-- **Named, varied buildings** — apartment entrances with canopies and name plaques, tower names lit near the top, fire escapes, rooftop billboards, warning lights, roof gardens, district banners on the lamp posts and cherry blossoms in spring.
-- **A living street** — busy sidewalks of animated pedestrians who wait for the walk signal, step around obstacles, and now and then stop to shake hands and chat; dog walkers, pigeons that scatter, gulls and ducks; traffic that signals and takes smooth curved turns, and city buses that stop at shelters; parked cars, hydrants, bus shelters, food carts, buskers and people down on their luck you can help; parks with playgrounds and picnic tables; benches you can sit on.
-- **People with jobs** — police officers, firefighters in turnout gear, paramedics, sanitation crews, construction workers in hi-vis, nurses, doctors, chefs, delivery riders, mail carriers, street vendors, business people, the wealthy, students, teachers, tourists, joggers, skaters, musicians, parents with strollers, older people with canes and people who are struggling, each dressed for the part. Actions menu (X): wave, cheer, dance for tips, jumping jacks, sit, phone calls and selfies.
-- **Every street is open** — around 280 named neighbourhood businesses per city you can walk into, including Vietnamese pho, Korean BBQ, ramen, sushi, dumplings, tacos, Thai, Indian, halal, bubble tea, ice cream and wine bars, plus bars, nightclubs with dance floors, pizzerias, delis, diners, bakeries, pharmacies, barbers (change your hairstyle), nail spas, bookstores, laundromats, florists, cinemas and arcades, each with opening hours, staff, customers and a menu. Map filters for food, nightlife, shops, services and fun.
-- **Zoo, museums, campus and school** — a big walled zoo beyond the city edge with fifteen habitats (giraffes and zebras, elephants, lions, tigers, brown bears, hippos, rhinos, monkeys, kangaroos, penguins, a flamingo lagoon, giant pandas, gorillas, crocodiles and a tropical aviary), a ticket officer at the gate and keepers who feed the animals; art museums, natural history museums with a dinosaur skeleton, public libraries where you can study skills, and car showrooms; a university campus with a clock tower and a lecture hall; a public school with recess, where you can volunteer.
-- **A map you can search** — type a name (pizza, museum, Brooklyn…) to find any place and see the matches light up, or switch on the Transit layer to see every station and bus stop; hover or click anywhere on the map to see what is there, then set your GPS or take a cab.
-- **Hiking hills** — a wooded ridge beyond the city edge with a switchback trail, yellow trail markers, benches on the way up and a rocky summit with a cairn, a flag and a coin telescope. Hikers and joggers walk the trail; reaching the top lifts your mood. Higher hills roll on into the distance.
-- **A city that gets messy and gets cleaned** — litter on the pavements and in the gutters, bags piled at the kerb in the evening and bins overflowing by night (pick litter up yourself). Every morning a garbage truck works the street with a crew hopping off to toss the bags in, a street washer sprays the gutters (the road stays wet for a while behind it) and porters sweep the pavements.
-- **Fly between cities** — every city has an airport with planes landing and taking off. Fly to another city for a trip (stay at its grand hotel) and fly home whenever you like.
-- **Move to another city for good** — the Homes app quotes the whole move (movers, flight, first month and deposit, breaking your lease) for any neighbourhood and home in the other four cities. Your job can transfer with you; your savings, investments, properties (let out to tenants), businesses, cars and dog come along, and old friends stay in your phone for texts and long calls.
-- **Every way to get around** — ten car body styles on the road (compacts, sedans, sport sedans, coupés, supercars, SUVs, pickups, box trucks, yellow cabs, police cruisers with flashing light bars) with drivers behind see-through glass; buy a supercar at the dealer; ride a CityCycle from a bike-share dock or your own bike (G); take the subway (walk down the stairwells from the sidewalk in New York; the elevated L in Chicago), buy a 7-day unlimited pass at the ticket machines, and ride the train between stations; wait at a shelter for the city bus or hail a cab from the kerb and ride in the back seat as it pulls away, then climb out when it pulls up at the kerb at the other end (see-through windows: you can see the drivers and passengers inside every car); buy a scooter or a sport motorbike; or walk out onto the great suspension bridge and sit by the water.
-- **Ride the bus or a cab, door to door** — wait at a shelter, pick any stop in the city (named after what's nearby), pay the fare and watch the bus pull out; at your stop it pulls in and you step off by the front door. Cabs drive off with you in the back seat and pull up at the kerb right by your destination.
-- **Real-looking places (fictional brands)** — every café, bank, gym, dealer, mall and pet rescue has its own storefront: awnings, logo signs, glass lobbies, patios, mannequins and showroom cars. Interiors have city views that light up at night, curtains, wall clocks that keep game time and set tables.
-- **Workplaces with their own look** — an open-plan tech floor with server racks, a sprint board, ping-pong and bean bags; a trading floor under a wall of live prices with triple-screen desks and a bronze bull; a real estate agency with listings boards and an architectural model; a marble bank hall with teller windows, a rope queue and a vault door.
-- **Weekly city events** — farmers' markets, night markets, park concerts, art fairs, fun runs and street festivals on the Map and Calendar.
-- **Weather and seasons** — rain, snow, heat haze and summer thunderstorms with lightning and rolling thunder (Settings → Reduce flashing tones it down); umbrellas go up and the streets empty. Your phone shows the forecast for the rest of the day, and all winter the street trees are wrapped in holiday lights.
-- **Adopt a dog** — choose a dog at the pet rescue; it heels beside you, waits outside shops, rides in your car, comes home with you and plays fetch. Walk it every day.
-- **Photo mode** — hide the HUD, frame a shot and save it or post it: landmarks, events, your dog and golden hour earn more followers.
-- **Character creator** — 10 backgrounds (Small-Town Dreamer to Rich Heir), 12 traits, body, face, 14 hairstyles, outfits and accessories with a live studio preview, plus a Random button.
-- **Needs and mood** — Energy, Hunger, Hygiene, Fun, Social and Health shape how well you work and earn.
-- **Careers** — 7 ladders (Tech, Finance, Healthcare, Creative, Trades, Hospitality, Real Estate) with interviews, shifts, promotions, raises and 7 mini-games. Side hustles any time.
-- **Entrepreneurship** — start a food truck, café, app startup, clothing brand or property-management firm; hire, market, expand, sell — or go bust.
-- **Deep personal finance** — checking and savings, budget and net-worth chart, progressive income tax with a yearly return (file it yourself, pay a preparer, or let a finance-savvy friend find your deductions — miss the deadline and pay a penalty), credit score and credit card, amortised loans, an investing app (index fund, 10 fictional stocks, bonds, crypto, market regimes and news), and real estate with mortgages, property tax, tenants and repairs.
-- **Homes and build mode** — rent or buy from a room to a penthouse (two-storey homes have a spiral staircase; malls, offices, restaurants, libraries and museums have a real staircase to an upper floor); place furniture on a grid, add walls, floors, paint and windows; style score lifts mood, popularity and parties.
-- **People** — 160+ named residents with jobs, schedules and personalities. Chat, joke, hang out, find a roommate; friends bring referrals, discounts and party invites. Friends you leave behind when you move drift apart unless you call — and invite you to visit (they cover the hotel) or fly in to see you.
-- **Romance** — date, become partners, move in together (rent or mortgage and utilities split 50/50), propose with a ring and plan a courthouse, backyard or ballroom wedding with your friends.
-- **Life Story and retirement** — a timeline of your life, city rankings and a Legacy Score; retire at 62 (or early at $1M) and pass one perk — an inheritance, a mentor's skill, the family name or old connections — to your next life.
-- **Popularity** — post from landmarks, go viral, land brand deals, throw house parties, unlock VIP tables.
-- **Getting around** — walk, run, transit, taxis, or buy a car and drive it through traffic.
-- **Goals, rankings and achievements** — three daily challenges with a streak, life goals, a gallery of 44 achievements, and city and national leaderboards against 100 AI rivals whose fortunes grow over time.
-- **Life events** — 30 of them: job offers, market crashes, inheritances, jury duty, weddings, scams, heat waves, a stray dog and more, each with choices that matter.
-- **The phone** — Bank (with Taxes), Invest, Analytics (net worth trend, savings rate, where your money sits, a 12-month forecast), Homes, Jobs, Learn, Gigs, Ventures, Contacts, Pulse, News, Goals, Rankings, Calendar, Map and Settings.
-- **Saves** — 3 slots, autosave, export/import as a JSON file, and a Hall of Fame across lives.
-- **Controllers and accessibility** — rebind every action key, or play with a gamepad (left stick walks, right stick looks); colour-blind palettes, high-contrast HUD, reduced motion, longer notifications, a run toggle, and notifications announced to screen readers.
-- **Plays on phones and tablets** — touch controls with a floating joystick, drag to look, pinch to zoom and big buttons for Use, Jump, Run, Phone and Map; the HUD and phone resize for small screens (Settings → Touch controls, or add ?touch=1 to the URL).
-- **Everything is procedural** — no downloaded art or audio (the anime characters are built in code too; the optional GLB loader still accepts your own models): the city, characters, furniture, textures, sound effects and music are generated at runtime.
+## 특징
 
-## Controls
+- **애니메이션풍 캐릭터** — 당신과 도시의 모든 사람이 셀 셰이딩에 잉크 아웃라인, 크고 반짝이는 눈, 애니메이션 헤어(스파이키, 트윈테일, 긴 생머리...)와 헤어 리본, 고양이 귀, 핀 같은 액세서리로 표현됩니다. 동물원과 거리의 동물들도 같은 스타일입니다.
+- **5개의 오픈 도시** — 뉴욕, 로스앤젤레스, 시카고, 마이애미, 오스틴. 각 도시는 절차적으로 생성되며(12 × 12 블록, 약 860m 폭; 뉴욕은 15 × 15에 할렘, 브롱크스, 미드타운, 퀸스, 로어 맨해튼, 브루클린 6개 구역) 고유한 구역, 스카이라인, 랜드마크, 경제, 날씨와 주민을 가집니다. 낮/밤 사이클, 계절, 비(우산 등장!), 눈, 열기 아지랑이.
+- **도시마다 도시답게** — 각 도시는 구역을 고유한 색으로 칠합니다: 마이애미의 파스텔 아르데코와 어두워지면 빛나는 네온 띠, LA의 햇볕에 바랜 스투코와 점토 기와 지붕(언덕 위 거대한 흰 글자), 시카고의 붉은 벽돌과 검은 철골(호수를 가로지르는 요트), 오스틴의 석회암과 페인팅 상점(사우스 콩그레스 위 줄전구, 황혼에 다리 아래에서 쏟아져 나오는 박쥐 떼).
+- **타임스퀘어** — 게임 속 가상 브랜드와 브로드웨이 쇼의 움직이는 광고판으로 둘러싸인 유리 타워, 그 주위를 도는 뉴스 티커, 카운트다운 볼, 관광객과 함께 앉을 수 있는 빨간 유리 계단.
+- **해변** — 브루클린 산책로 앞 브라이턴 샌즈(마이애미와 LA에도 해변): 바다로 완만해지는 모래, 파라솔, 타월, 구조대 탑, 일광욕하는 사람들, 수영, 배구, 프리스비. 수영하고, 일광욕하고, 배구 게임에 끼어 보세요.
+- **일어나는 거리의 삶** — 길가 교통사고(경찰과 구급차 출동; 911 신고, 운전자 확인), 쫓아가서 잡으면 보상을 받는 지갑 도둑. 도시 곳곳 모퉁이의 푸드 카트: 할랄, 핫도그, 프레첼, 아이스크림, 커피 & 베이글, 과일, 츄러스 & 엘로테, 만두. 먹이를 줄 수 있는 항구의 오리와 백조.
+- **스포츠와 스케이트** — 픽업 게임에 참여할 수 있는 펜스 둘린 농구 코트와 5인제 축구장, 브롱크스의 버로 필드 야구장, 실제로 올라탈 수 있는 쿼터 파이프가 있는 스케이트 파크: 보드를 빌리거나 사서 Space로 올리.
+- **밤낮으로 살아 있는 도시** — 거리 공연자(브레이크댄서, 황금 리빙 스태추, 마술사, 풍선 장수), 놀이터 그네와 미끄럼틀의 아이들, 레스토랑의 웨이터와 요리사, 바운서가 있는 나이트클럽 줄, 그랜드 호텔의 도어맨, 줄전구 아래 루프탑 파티, 사람들이 멈춰 대화할 때의 말풍선, 길가의 푸드 트럭, 쓰레기 수거차와 배달 밴, 금·토요일 밤 항구 위 불꽃놀이.
+- **이름 있는 다양한 건물** — 캐노피와 명패가 있는 아파트 입구, 꼭대기 근처에 빛나는 타워 이름, 비상계단, 옥상 광고판, 경고등, 옥상 정원, 가로등의 구역 배너, 봄의 벚꽃.
+- **살아 있는 거리** — 신호를 기다리고 장애물을 피해 가며 가끔 멈춰 악수하고 수다 떠는 애니메이션 보행자들로 붐비는 인도; 개 산책시키는 사람, 흩어지는 비둘기, 갈매기와 오리; 신호를 지키며 부드러운 곡선으로 회전하는 교통과 쉘터에 정차하는 시내버스; 주차된 차, 소화전, 버스 쉘터, 푸드 카트, 버스커와 도울 수 있는 어려운 사람들; 놀이터와 피크닉 테이블이 있는 공원; 앉을 수 있는 벤치.
+- **직업을 가진 사람들** — 경찰관, 방화복의 소방관, 구급대원, 환경미화원, 형광 조끼의 건설 노동자, 간호사, 의사, 셰프, 배달 라이더, 우편 집배원, 노점상, 비즈니스맨, 부유층, 학생, 교사, 관광객, 조깅하는 사람, 스케이터, 뮤지션, 유모차 부모, 지팡이를 짚은 노인, 어려운 처지의 사람들까지 각자 역할에 맞는 차림. 행동 메뉴(X): 손 흔들기, 환호, 팁 받기 댄스, 점핑 잭, 앉기, 전화, 셀카.
+- **모든 거리가 열려 있습니다** — 도시당 약 280개의 이름 있는 동네 가게에 직접 들어갈 수 있습니다. 베트남 쌀국수, 한국 BBQ, 라멘, 초밥, 만두, 타코, 태국, 인도, 할랄, 버블티, 아이스크림, 와인 바는 물론 바, 댄스 플로어가 있는 나이트클럽, 피자 가게, 델리, 다이너, 베이커리, 약국, 이발소(헤어스타일 변경), 네일 스파, 서점, 세탁소, 꽃집, 영화관, 오락실까지. 각각 영업시간, 직원, 손님, 메뉴가 있습니다. 음식, 나이트라이프, 쇼핑, 서비스, 여가 지도 필터.
+- **동물원, 박물관, 캠퍼스, 학교** — 도시 가장자리 너머 15개 서식지(기린과 얼룩말, 코끼리, 사자, 호랑이, 불곰, 하마, 코뿔소, 원숭이, 캥거루, 펭귄, 플라밍고 호수, 자이언트 판다, 고릴라, 악어, 열대 조류원)의 커다란 동물원, 입구의 매표원과 먹이를 주는 사육사; 미술관, 공룡 골격이 있는 자연사 박물관, 스킬을 공부할 수 있는 공공 도서관, 자동차 전시장; 시계탑과 강의실이 있는 대학 캠퍼스; 쉬는 시간이 있고 봉사활동을 할 수 있는 공립학교.
+- **검색되는 지도** — 이름(피자, 박물관, 브루클린…)을 입력해 아무 장소나 찾고 매치가 빛나는 걸 보거나, 대중교통 레이어를 켜서 모든 역과 버스 정류장을 보세요. 지도 아무 곳이나 호버/클릭하면 무엇이 있는지 보이고, GPS를 설정하거나 택시를 탈 수 있습니다.
+- **하이킹 언덕** — 도시 가장자리 너머의 숲 덮인 능선, 지그재그 트레일, 노란 이정표, 올라가는 길의 벤치, 돌무더기와 깃발, 코인 망원경이 있는 바위 정상. 하이커와 조깅하는 사람들이 트레일을 걷고, 정상에 오르면 기분이 좋아집니다. 더 높은 언덕이 멀리 이어집니다.
+- **더러워지고 치워지는 도시** — 보도와 배수로의 쓰레기, 저녁이면 길가에 쌓이는 봉투, 밤이면 넘치는 쓰레기통(직접 주울 수 있습니다). 매일 아침 쓰레기 수거차가 거리를 돌며 직원이 뛰어내려 봉투를 던져 넣고, 청소차가 배수로에 물을 뿌리고(뒤로 한동안 도로가 젖어 있습니다), 환경미화원이 보도를 씁니다.
+- **도시 간 비행** — 모든 도시에는 비행기가 뜨고 내리는 공항이 있습니다. 여행으로 다른 도시에 가서(그랜드 호텔 투숙) 원할 때 언제든 집으로 돌아오세요.
+- **아예 다른 도시로 이주** — 주택 앱이 다른 4개 도시의 어떤 동네, 어떤 집이든 이사 전체 비용(이삿짐, 항공권, 첫 달 월세와 보증금, 계약 해지)을 견적합니다. 직장은 전근될 수 있고, 저축, 투자, 부동산(세입자에게 임대), 사업, 차, 개가 함께 갑니다. 옛 친구는 휴대폰에 남아 문자와 통화가 가능합니다.
+- **모든 이동 수단** — 도로 위 10가지 차체 스타일(컴팩트, 세단, 스포츠 세단, 쿠페, 슈퍼카, SUV, 픽업, 박스 트럭, 노란 택시, 섬광등의 경찰차)에 속이 보이는 유리 뒤의 운전자; 딜러에서 슈퍼카 구매; 공유 자전거 거치대의 시티사이클이나 내 자전거(G); 지하철(뉴욕은 보도의 계단으로 내려가고, 시카고는 고가 L선), 발매기에서 7일 무제한권 구매 후 역 간 이동; 쉘터에서 시내버스를 기다리거나 길가에서 택시를 잡아 뒷좌석에 타고 출발하고, 도착지 길가에 서면 내립니다(속이 보이는 창: 모든 차 안의 운전자와 승객이 보입니다); 스쿠터나 스포츠 모터바이크 구매; 혹은 웅장한 현수교 위를 걸어 물가에 앉으세요.
+- **버스나 택시로 문에서 문까지** — 쉘터에서 기다리고, 도시의 아무 정류장(주변 시설 이름)을 고르고, 요금을 내고, 버스가 출발하는 걸 지켜보세요. 내릴 정류장에서 버스가 서면 현관 앞에서 내립니다. 택시는 뒷좌석에 당신을 태우고 출발해 목적지 바로 옆 길가에 섭니다.
+- **실제 같은 장소 (가상 브랜드)** — 모든 카페, 은행, 헬스장, 딜러, 쇼핑몰, 유기견 보호소는 고유한 상점 전면을 가집니다: 어닝, 로고 간판, 유리 로비, 파티오, 마네킹, 전시 차량. 실내에는 밤에 불이 켜지는 도시 전망, 커튼, 게임 시간을 따라가는 벽시계, 차려진 테이블이 있습니다.
+- **고유한 분위기의 직장** — 서버 랙, 스프린트 보드, 탁구, 빈백이 있는 오픈 플랜 테크 층; 실시간 시세 벽 아래 트리플 스크린 책상과 청동 황소가 있는 트레이딩 플로어; 매물 게시판과 건축 모형이 있는 부동산 중개소; 대리석 은행 홀, 창구, 로프 줄, 금고 문.
+- **주간 도시 이벤트** — 파머스 마켓, 야시장, 공원 콘서트, 아트 페어, 마라톤, 거리 축제가 지도와 캘린더에 표시됩니다.
+- **날씨와 계절** — 비, 눈, 열기 아지랑이, 번개와 천둥이 울리는 여름 뇌우(설정 → 번쩍임 줄이기로 완화); 우산이 펴지고 거리가 한산해집니다. 휴대폰에 오늘 남은 시간의 예보가 표시되고, 겨울 내내 가로수에는 홀리데이 조명이 감깁니다.
+- **개 입양** — 유기견 보호소에서 개를 고르세요. 옆에 붙어 걷고, 가게 밖에서 기다리고, 차에 함께 타고, 집에 같이 오고, 물어오기 놀이를 합니다. 매일 산책시키세요.
+- **사진 모드** — HUD를 숨기고 구도를 잡아 저장하거나 게시하세요. 랜드마크, 이벤트, 개, 골든 아워는 더 많은 팔로워를 줍니다.
+- **캐릭터 생성** — 10가지 배경(시골 출신 몽상가부터 부유한 상속자까지), 12가지 특성, 체형, 얼굴, 14가지 헤어스타일, 의상과 액세서리를 라이브 스튜디오 미리보기로, 랜덤 버튼 포함.
+- **욕구와 기분** — 에너지, 배고픔, 위생, 재미, 사교, 건강이 일하고 버는 데 영향을 줍니다.
+- **커리어** — 7개 사다리(IT, 금융, 의료, 크리에이티브, 기술직, 서비스, 부동산)에 면접, 근무, 승진, 연봉 인상, 7개 미니게임. 언제든 부업 가능.
+- **창업** — 푸드 트럭, 카페, 앱 스타트업, 의류 브랜드, 부동산 관리 회사를 시작하세요. 고용, 마케팅, 확장, 매각 — 혹은 파산.
+- **깊이 있는 개인 재무** — 입출금과 저축, 예산과 순자산 차트, 연간 신고가 있는 누진 소득세(직접 신고하거나, 세무사를 쓰거나, 재무에 능한 친구에게 공제를 찾게 하세요 — 기한을 넘기면 가산금), 신용 점수와 신용카드, 원리금 상환 대출, 투자 앱(인덱스 펀드, 가상 주식 10종, 채권, 암호화폐, 시장 국면과 뉴스), 모기지, 재산세, 세입자와 수리가 있는 부동산.
+- **집과 빌드 모드** — 방 한 칸부터 펜트하우스까지 임대하거나 구매(2층 집에는 나선 계단; 쇼핑몰, 사무실, 레스토랑, 도서관, 박물관에는 위층으로 가는 진짜 계단); 그리드에 가구를 배치하고 벽, 바닥, 페인트, 창문을 추가; 스타일 점수는 기분, 인기도, 파티를 올립니다.
+- **사람들** — 직업, 일정, 성격을 가진 160명 이상의 이름 있는 주민. 수다, 농담, 어울리기, 룸메이트 찾기; 친구는 추천, 할인, 파티 초대를 줍니다. 이사로 떠나온 친구는 전화하지 않으면 멀어집니다 — 그리고 놀러 오라고 초대하거나(호텔은 친구 부담) 당신을 보러 날아옵니다.
+- **연애** — 데이트하고, 연인이 되고, 동거하고(월세나 모기지와 공과금 50/50 분담), 반지로 청혼하고, 친구들과 법원, 뒷마당, 연회장 결혼식을 계획하세요.
+- **인생 이야기와 은퇴** — 인생의 타임라인, 도시 랭킹, 레거시 점수; 62세에(또는 $1M으로 조기에) 은퇴하고 다음 인생에 특전 하나 — 상속, 멘토의 스킬, 가문의 이름, 옛 인맥 — 를 물려주세요.
+- **인기도** — 랜드마크에서 게시하고, 바이럴을 타고, 브랜드 딜을 따고, 홈 파티를 열고, VIP 테이블을 여세요.
+- **이동** — 걷기, 달리기, 대중교통, 택시, 또는 차를 사서 교통 속을 직접 운전.
+- **목표, 랭킹, 업적** — 연속 기록이 있는 일일 도전 3개, 인생 목표, 44개의 업적 갤러리, 시간이 지나며 자산이 불어나는 100명의 AI 라이벌과 겨루는 도시·전국 리더보드.
+- **인생 이벤트** — 30가지: 입사 제안, 시장 폭락, 상속, 배심원 의무, 결혼식, 사기, 폭염, 떠돌이 개 등, 각각 의미 있는 선택지.
+- **휴대폰** — 은행(세금 포함), 투자, 분석(순자산 추이, 저축률, 자산 분포, 12개월 예측), 주택, 구직, 학습, 부업, 벤처, 연락처, 펄스, 뉴스, 목표, 랭킹, 캘린더, 지도, 설정.
+- **세이브** — 3개 슬롯, 자동 저장, JSON 파일로보내기/가져오기, 인생을 넘나드는 명예의 전당.
+- **컨트롤러와 접근성** — 모든 동작 키를 재배정하거나 게임패드로 플레이(왼쪽 스틱 이동, 오른쪽 스틱 시점); 색맹 팔레트, 고대비 HUD, 모션 줄이기, 긴 알림, 달리기 토글, 스크린 리더에 알림 읽어 주기.
+- **휴대폰과 태블릿에서 플레이** — 플로팅 조이스틱 터치 컨트롤, 드래그 시점, 핀치 줌, 사용/점프/달리기/휴대폰/지도 큰 버튼; 작은 화면에 맞게 HUD와 휴대폰 크기 조정(설정 → 터치 컨트롤, 또는 URL에 ?touch=1 추가).
+- **모든 것이 절차적** — 다운로드한 아트나 오디오가 없습니다(애니메이션 캐릭터도 코드로 만들어집니다; 선택적 GLB 로더로 직접 만든 모델도 사용 가능): 도시, 캐릭터, 가구, 텍스처, 효과음, 음악이 실행 시점에 생성됩니다.
 
-| Key | Action |
-| --- | --- |
-| W A S D | Move |
-| Shift | Run |
-| Space | Jump |
-| Mouse drag (or pointer lock — see Settings) | Orbit the camera |
-| Mouse wheel | Zoom |
-| E | Interact: doors, people, shops, beds, computers, work stations |
-| Tab or P | Phone |
-| M | Map (set a GPS waypoint, call a taxi) |
-| B | Build mode (inside your home) |
-| T | Wait / skip time |
-| H | Photo mode |
-| G | Get on / off your bike |
-| X | Actions: wave, cheer, dance, jumping jacks, sit, phone, selfie |
-| W / S, A / D (on a bike) | Pedal / brake, steer |
-| F | Get in / out of your car |
-| W / S, A / D (in a car) | Throttle / brake, steer |
-| Esc | Pause, or close the current screen |
-
-Every key can be changed in **Pause → Controls** (click a key, press the new one). With a **gamepad**: left stick walk/drive, right stick look, A jump, X interact, Y vehicle, RB phone, LB map, RT run, D-pad ↑/↓ zoom, Start pause, B back.
-
-The optional "First Day" tutorial walks you through the first few minutes.
-
-## Run it locally
-
-1. Install [Node.js LTS](https://nodejs.org/).
-2. In this folder:
+## 실행 방법
 
 ```bash
 npm install
-npm run dev
+npm run dev      # 개발 서버
+npm run build    # 프로덕션 빌드 (dist/)
 ```
 
-3. Open the address Vite prints (usually http://localhost:5173).
+## 한글화에 대해
 
-Other commands:
-
-| Command | What it does |
-| --- | --- |
-| `npm run build` | Production build into `dist/` |
-| `npm run preview` | Serve the production build locally |
-| `npm run sim` | Headless balance check: plays 7 strategies for 5 in-game years and prints net worth (`npm run sim 8 newyork` for 8 years in New York) |
-| `npm run smoke <scenario>` | Automated browser test with screenshots (needs `npm run dev` running and Edge or Chrome installed) |
-| `npm run smoke:all` | Every smoke scenario with a pass/fail summary (`JOBS=1` is fastest on most machines: software WebGL is CPU-bound; `ONLY=a,b`, `SKIP=perf`) |
-
-In development builds, **F1** opens a debug panel (money, time, skills, teleport, events).
-
-## Adding free character models
-
-The game looks complete without any downloads, but you can drop in free CC0 character, vehicle and furniture models or your own audio. See **[ASSETS.md](ASSETS.md)** for exactly which packs to get and where to put the files.
-
-## Project layout
-
-```
-src/core        game loop, input, saves, settings, post-processing
-src/world       city generator, buildings, roads, sky, weather, interiors, vehicles, traffic
-src/characters  procedural humanoids, animation, player controller, NPCs, crowd
-src/sim         the headless simulation: needs, jobs, finance, market, real estate, social...
-src/build       build mode and furniture meshes
-src/minigames   one file per career mini-game
-src/ui          HUD, phone apps, menus, creator, map
-src/audio       procedural sound effects, ambience and music
-src/data        ALL content: cities, careers, courses, items, furniture, NPCs, events, balance
-```
-
-All game content is data-driven: add a city, career, course, item or event by editing `src/data/` — no engine changes. Every tuning number lives in `src/data/balance.js`.
-
-## Deployment
-
-Pushing to `main` builds and publishes to GitHub Pages through `.github/workflows/deploy.yml` (repository **Settings → Pages → Source** must be **GitHub Actions**).
-
-## Credits
-
-- Design and development: **Quan Bui**
-- Engine: [Three.js](https://threejs.org/) and [Vite](https://vitejs.dev/)
-- All cities and neighbourhoods are real places; every business, brand and person in the game is fictional.
-
-Built with Claude (Fable 5.2) in VS Code.
+- 게임 내 모든 사용자 대면 문자열(메뉴, 대화, 토스트, 지도, 휴대폰 앱, 간판, 광고판, 미니게임, 업적 등)을 한국어로 번역했습니다.
+- 고유명사(도시, 브랜드, 캐릭터 이름)는 음역을 원칙으로 했습니다.
+- 이 저장소의 코드는 원작(https://github.com/DQuanBui/penny-to-penthouse)을 포크해 번역만 적용한 것으로, 원 저작권은 원작자 Quan Bui에게 있습니다.
