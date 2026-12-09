@@ -90,7 +90,7 @@ export class Pets {
     p.happy = clamp(p.happy + 6, 0, 100);
     addNeed(sim, 'fun', 5);
     addNeed(sim, 'social', 4);
-    return `${p.name} rolls over for belly rubs. You both feel better.`;
+    return `${p.name}이(가) 배를 뒤집어 문지르게 해 줍니다. 둘 다 기분이 좋아집니다.`;
   }
 
   /** A round of fetch (the game animates the throw first). */

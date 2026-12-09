@@ -56,7 +56,7 @@ export function openPet(game) {
         if (!sim.pets.care('treat')) return;
         game.closeOverlay(el);
         game.audio?.play('bark');
-        say(`${pet.name} crunches the treat in one second flat.`);
+        say(`${pet.name}이(가) 간식을 1초 만에 와그작.`);
       }),
       h('div.tip', `💡 매일 ${pet.name}(을)를 밖에서 ${PET.walkMinutes}분 산책시키세요. 행복한 강아지는 매일 아침 재미와 사교를 올려줍니다.`),
     ),

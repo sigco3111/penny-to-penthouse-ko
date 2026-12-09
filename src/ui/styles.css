@@ -14,7 +14,7 @@
   --bad: #ff6b6b;
   --info: #5ab0ff;
   --radius: 16px;
-  --font: 'Outfit', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font: 'Outfit', 'Noto Sans KR', 'Segoe UI', system-ui, -apple-system, sans-serif;
   --ui-scale: 1;
 }
 * {
