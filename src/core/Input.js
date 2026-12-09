@@ -6,21 +6,21 @@
 
 /** Rebindable actions and their default keys. */
 export const ACTIONS = [
-  { id: 'forward', label: 'Move forward', key: 'KeyW' },
-  { id: 'back', label: 'Move back', key: 'KeyS' },
-  { id: 'left', label: 'Move left', key: 'KeyA' },
-  { id: 'right', label: 'Move right', key: 'KeyD' },
-  { id: 'run', label: 'Run', key: 'ShiftLeft' },
-  { id: 'jump', label: 'Jump', key: 'Space' },
-  { id: 'interact', label: 'Interact', key: 'KeyE' },
+  { id: 'forward', label: '앞으로', key: 'KeyW' },
+  { id: 'back', label: '뒤로', key: 'KeyS' },
+  { id: 'left', label: '왼쪽으로', key: 'KeyA' },
+  { id: 'right', label: '오른쪽으로', key: 'KeyD' },
+  { id: 'run', label: '달리기', key: 'ShiftLeft' },
+  { id: 'jump', label: '점프', key: 'Space' },
+  { id: 'interact', label: '상호작용', key: 'KeyE' },
   { id: 'vehicle', label: 'Enter / exit vehicle', key: 'KeyF' },
-  { id: 'phone', label: 'Phone', key: 'Tab' },
-  { id: 'map', label: 'Map', key: 'KeyM' },
+  { id: 'phone', label: '휴대폰', key: 'Tab' },
+  { id: 'map', label: '지도', key: 'KeyM' },
   { id: 'wait', label: 'Wait / skip time', key: 'KeyT' },
-  { id: 'bike', label: 'Bike', key: 'KeyG' },
-  { id: 'emotes', label: 'Actions & emotes', key: 'KeyX' },
-  { id: 'photo', label: 'Photo mode', key: 'KeyH' },
-  { id: 'build', label: 'Build mode', key: 'KeyB' },
+  { id: 'bike', label: '자전거', key: 'KeyG' },
+  { id: 'emotes', label: '행동 & 이모트', key: 'KeyX' },
+  { id: 'photo', label: '사진 모드', key: 'KeyH' },
+  { id: 'build', label: '빌드 모드', key: 'KeyB' },
 ];
 
 const NAMES = { Space: 'Space', Tab: 'Tab', Escape: 'Esc', Enter: 'Enter', Backspace: 'Bksp', ShiftLeft: 'Shift', ShiftRight: 'R-Shift', ControlLeft: 'Ctrl', ControlRight: 'R-Ctrl', AltLeft: 'Alt', AltRight: 'R-Alt', ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→', CapsLock: 'Caps', Semicolon: ';', Quote: '"', Comma: ',', Period: '.', Slash: '/', Backslash: '\\', BracketLeft: '[', BracketRight: ']', Minus: '-', Equal: '=', Backquote: '`' };
@@ -36,18 +36,18 @@ export function keyName(code) {
 
 // Standard-mapping gamepad buttons -> the key code they press (held while down).
 export const PAD_BUTTONS = [
-  [0, 'Space', 'A / Cross', 'Jump'],
-  [1, 'Escape', 'B / Circle', 'Close / back'],
-  [2, 'KeyE', 'X / Square', 'Interact'],
-  [3, 'KeyF', 'Y / Triangle', 'Vehicle'],
-  [4, 'KeyM', 'LB / L1', 'Map'],
-  [5, 'Tab', 'RB / R1', 'Phone'],
-  [7, 'ShiftLeft', 'RT / R2', 'Run (hold)'],
-  [8, 'KeyT', 'Back / Share', 'Wait'],
-  [9, 'Escape', 'Start / Options', 'Pause'],
-  [11, 'KeyH', 'R3', 'Photo mode'],
-  [14, 'KeyX', 'D-pad left', 'Actions & emotes'],
-  [15, 'KeyG', 'D-pad right', 'Bike'],
+  [0, 'Space', 'A / Cross', '점프'],
+  [1, 'Escape', 'B / Circle', '닫기 / 뒤로'],
+  [2, 'KeyE', 'X / Square', '상호작용'],
+  [3, 'KeyF', 'Y / Triangle', '탈것'],
+  [4, 'KeyM', 'LB / L1', '지도'],
+  [5, 'Tab', 'RB / R1', '휴대폰'],
+  [7, 'ShiftLeft', 'RT / R2', '달리기 (홀드)'],
+  [8, 'KeyT', 'Back / Share', '기다리기'],
+  [9, 'Escape', 'Start / Options', '일시정지'],
+  [11, 'KeyH', 'R3', '사진 모드'],
+  [14, 'KeyX', 'D-pad left', '행동 & 이모트'],
+  [15, 'KeyG', 'D-pad right', '자전거'],
 ];
 const PAD_DEAD = 0.18;
 

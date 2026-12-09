@@ -61,9 +61,9 @@ export function snapToWall(layout, def, x, z) {
 export function canPlace(layout, level, def, it, ignoreUid) {
   const lv = levelOf(layout, level);
   const r = rectOf(def, it);
-  if (r.x0 < -0.01 || r.z0 < -0.01 || r.x1 > layout.w + 0.01 || r.z1 > layout.d + 0.01) return { ok: false, reason: 'Outside the room' };
-  for (const k of keepClear(layout, level)) if (def.h > 0 && overlap(r, k)) return { ok: false, reason: 'Keep the doorway clear' };
-  for (const s of lv.walls) if (wallHitsRect(s, r)) return { ok: false, reason: 'A wall is in the way' };
+  if (r.x0 < -0.01 || r.z0 < -0.01 || r.x1 > layout.w + 0.01 || r.z1 > layout.d + 0.01) return { ok: false, reason: '방 밖입니다' };
+  for (const k of keepClear(layout, level)) if (def.h > 0 && overlap(r, k)) return { ok: false, reason: '출입구를 비워 두세요' };
+  for (const s of lv.walls) if (wallHitsRect(s, r)) return { ok: false, reason: '벽이 가로막고 있습니다' };
   const flat = def.h === 0; // rugs, wall art
   for (const o of lv.items) {
     if (o.uid === ignoreUid) continue;
@@ -73,7 +73,7 @@ export function canPlace(layout, level, def, it, ignoreUid) {
     // rugs go under anything; wall items only clash with other wall items or tall furniture
     if (flat !== oflat && !(def.wall && od.h > 1.2) && !(od.wall && def.h > 1.2)) continue;
     if (flat && oflat && !!def.wall !== !!od.wall) continue;
-    if (overlap(r, rectOf(od, o))) return { ok: false, reason: 'Something is already there' };
+    if (overlap(r, rectOf(od, o))) return { ok: false, reason: '이미 무언가 있습니다' };
   }
   return { ok: true };
 }

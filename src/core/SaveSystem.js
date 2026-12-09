@@ -92,14 +92,14 @@ export function importSave() {
     inp.accept = '.json,application/json';
     inp.onchange = async () => {
       const f = inp.files?.[0];
-      if (!f) return reject(new Error('No file chosen'));
+      if (!f) return reject(new Error('선택된 파일이 없습니다'));
       try {
         const data = JSON.parse(await f.text());
         const state = data.state || data;
         if (!state || !state.profile || !state.money || !state.time) throw new Error('bad');
         resolve(state);
       } catch {
-        reject(new Error('That file is not a Penny to Penthouse save.'));
+        reject(new Error('그 파일은 페니 투 펜트하우스 세이브 파일이 아닙니다.'));
       }
     };
     inp.click();

@@ -19,10 +19,18 @@ export const SHOES = ['sneakers', 'boots', 'dress', 'sandals'];
 export const ACCESSORIES = ['none', 'glasses', 'sunglasses', 'cap', 'beanie', 'headphones', 'watch', 'necklace', 'backpack', 'bow', 'catears', 'hairclip'];
 
 export const LABELS = {
-  bald: 'Bald', buzz: 'Buzz Cut', short: 'Short', sidepart: 'Side Part', quiff: 'Quiff', curly: 'Curly', afro: 'Afro', long: 'Long',
-  wavy: 'Wavy', bob: 'Bob', ponytail: 'Ponytail', bun: 'Top Bun', mohawk: 'Mohawk', braids: 'Braids', spiky: 'Spiky', twintails: 'Twin Tails', hime: 'Long Straight',
-  bow: 'Hair Bow', catears: 'Cat Ears', hairclip: 'Hair Clip',
-  tee: 'T-Shirt', tank: 'Tank Top', shirt: 'Button-Up', hoodie: 'Hoodie', sweater: 'Sweater', blazer: 'Blazer', jacket: 'Jacket', dress: 'Dress',
+  bald: '대머리', buzz: '버즈컷', short: '짧은 머리', sidepart: '가르마', quiff: '퀴프', curly: '곱슬', afro: '아프로', long: '긴 머리',
+  wavy: '웨이브', bob: '보브', ponytail: '포니테일', bun: '올림머리', mohawk: '모히칸', braids: '브레이드', spiky: '스파이키', twintails: '트윈테일', hime: '긴 생머리',
+  bow: '헤어 리본', catears: '고양이 귀', hairclip: '머리핀',
+  tee: '티셔츠', tank: '탱크톱', shirt: '셔츠', hoodie: '후드티', sweater: '스웨터', blazer: '블레이저', jacket: '재킷', dress: '드레스',
+  slim: '마른 체형', average: '보통 체형', athletic: '운동한 체형', curvy: '글래머 체형', heavy: '통통한 체형',
+  oval: '계란형', round: '둥근형', square: '각진형', heart: '하트형',
+  almond: '아몬드형', wide: '큰 눈', narrow: '가는 눈',
+  soft: '부드러운 눈썹', thick: '진한 눈썹', arched: '아치형 눈썹', straight: '일자 눈썹',
+  none: '없음', stubble: '덧수염', mustache: '콧수염', goatee: '염소수염', beard: '턱수염',
+  jeans: '청바지', slacks: '슬랙스', joggers: '조거 팬츠', shorts: '반바지', skirt: '치마',
+  sneakers: '운동화', boots: '부츠', dress_shoes: '구두', sandals: '샌들',
+  glasses: '안경', sunglasses: '선글라스', cap: '모자', beanie: '비니', headphones: '헤드폰', watch: '시계', necklace: '목걸이', backpack: '백팩',
 };
 export const label = (id) => LABELS[id] || id.charAt(0).toUpperCase() + id.slice(1);
 
@@ -116,6 +124,6 @@ export function roleAppearance(role, rng = Math.random) {
   return { ...base, hat: 'none', carry: 'none', ...extra, role };
 }
 
-const FIRST = ['Alex', 'Jordan', 'Taylor', 'Morgan', 'Riley', 'Casey', 'Avery', 'Quinn', 'Jamie', 'Sam', 'Maya', 'Leo', 'Nina', 'Omar', 'Zoe', 'Kai', 'Priya', 'Mateo', 'Aisha', 'Devin', 'Lena', 'Marcus', 'Sofia', 'Ethan', 'Noor', 'Diego', 'Hana', 'Tyler', 'Imani', 'Lucas'];
-const LAST = ['Rivera', 'Chen', 'Brooks', 'Patel', 'Nguyen', 'Carter', 'Kim', 'Morales', 'Bennett', 'Okafor', 'Rossi', 'Hayes', 'Ali', 'Sullivan', 'Park', 'Reyes', 'Foster', 'Singh', 'Cruz', 'Walker'];
-export const randomName = (rng = Math.random) => `${pick(rng, FIRST)} ${pick(rng, LAST)}`;
+const FIRST = ['민준', '서준', '지호', '준혁', '현우', '도윤', '건우', '지훈', '성민', '재훈', '민수', '영훈', '태양', '정훈', '우진', '승민', '서연', '지우', '하늘', '수빈', '지민', '유진', '예은', '민서', '채원', '다은', '소연', '현지', '나연', '지영'];
+const LAST = ['김', '이', '박', '최', '정', '강', '조', '윤', '장', '임', '한', '오', '서', '신', '권', '황', '안', '송', '류', '홍'];
+export const randomName = (rng = Math.random) => `${pick(rng, LAST)}${pick(rng, FIRST)}`;

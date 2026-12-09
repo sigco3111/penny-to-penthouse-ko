@@ -115,10 +115,10 @@ export class NPCManager {
   whereText(npc) {
     const w = this.where(npc);
     const name = (type) => this.city.places.find((p) => p.type === type)?.name || type;
-    if (w.kind === 'home') return 'At home';
-    if (w.kind === 'work') return `At work · ${name(w.type)}`;
-    if (w.kind === 'in') return `At ${name(w.type)}`;
-    return `Out in ${this.city.districts.find((d) => d.id === npc.district)?.name || 'the city'}`;
+    if (w.kind === 'home') return '집에 있음';
+    if (w.kind === 'work') return `일하는 중 · ${name(w.type)}`;
+    if (w.kind === 'in') return `${name(w.type)}에 있음`;
+    return `${this.city.districts.find((d) => d.id === npc.district)?.name || '시내'}에서 외출 중`;
   }
 
   /** Deterministic outdoor spot for an NPC during a schedule slot. */
