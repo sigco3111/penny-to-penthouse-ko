@@ -1,20 +1,31 @@
 # 페니 투 펜트하우스 (PENNY TO PENTHOUSE) — 비공식 한글화
 
 > **이 저장소는 비공식 한글화(팬 로컬라이제이션) 버전입니다.**
-> 원작: **[Penny to Penthouse](https://github.com/DQuanBui/penny-to-penthouse)** by **Quan Bui** (GitHub: [DQuanBui](https://github.com/DQuanBui), dbui10@fordham.edu)
+> 원작: **[Penny to Penthouse](https://github.com/DQuanBui/penny-to-penthouse)** by **Quan Bui** (GitHub: [DQuanBui](https://github.com/DQuanBui))
 > 원작 저장소: https://github.com/DQuanBui/penny-to-penthouse · 원작 온라인 플레이: https://dquanbui.github.io/penny-to-penthouse/
 > 원작자께서 문제 삼으시면 즉시 비공개로 전환하거나 삭제하겠습니다.
 
 **아무것도 없이 시작해서, 모든 것을 이루어 내세요.**
 
-페니 투 펜트하우스는 브라우저에서 실행되는 3D 3인칭 인생 시뮬레이션입니다. 캐릭터와 미국 도시를 고르고, 월세방의 빈털터리로 시작해 배우고, 일하고, 친구를 사귀고, 투자하고, 집을 사서 꾸미며, 도시 랭킹을 올라 펜트하우스까지 올라가세요. 모든 돈은 실제 개인 재무 규칙을 따릅니다 — 월급, 세금, 월세, 신용 점수, 대출, 인덱스 펀드, 모기지 — 그래서 부자가 되려면 진짜 판단이 필요합니다.
+페니 투 펜트하우스는 브라우저에서 실행되는 3D 3인칭 인생 시뮬레이션입니다. 캐릭터와 미국 도시를 고르고, 월세방의 빈털터리로 시작해 배우고, 일하고, 친구를 사귀고, 투자하고, 집을 사서 꾸미며, 도시 랭킹을 올라 펜트하우스까지 올라가세요. 월급, 세금, 월세, 신용 점수, 대출, 인덱스 펀드와 모기지를 게임 규칙으로 다룹니다.
 
-### ▶ 온라인 플레이 (한글판): https://sigco3111.github.io/penny-to-penthouse-ko/
+### 목차
+
+- [스크린샷](#스크린샷)
+- [특징](#특징)
+- [실행 방법](#실행-방법)
+- [월세와 매입가 계산](#월세와-매입가-계산)
+- [검증 범위와 한계](#검증-범위와-한계)
+- [한글화에 대해](#한글화에-대해)
+
+## ▶ 온라인 플레이 (한글판): https://sigco3111.github.io/penny-to-penthouse-ko/
+
+## 스크린샷
 
 ![타이틀 화면](docs/title.png)
 ![도시 안](docs/city.png)
 
-**원작자:** Quan Bui — GitHub: [DQuanBui](https://github.com/DQuanBui) — dbui10@fordham.edu
+**원작자:** Quan Bui — GitHub: [DQuanBui](https://github.com/DQuanBui)
 
 ## 특징
 
@@ -71,8 +82,19 @@ npm run dev      # 개발 서버
 npm run build    # 프로덕션 빌드 (dist/)
 ```
 
+## 월세와 매입가 계산
+
+[`src/data/homes.js`](src/data/homes.js)는 같은 주거 유형에도 도시와 구역에 따라 다른 가격을 적용합니다. 월세는 `기본 월세 × 도시 월세 지수 × 구역 배율`을 10달러 단위로 반올림합니다. 기본 1,180달러인 스튜디오에 도시 지수 1.2, 구역 배율 1.1을 적용하면 게임 내 월세는 1,560달러입니다. 매입가는 구역을 `0.6 + 0.4 × 구역 배율`로 덜 반영하고 1,000달러 단위로 반올림합니다. 이는 게임 규칙이며 실제 시세나 금융 조언이 아닙니다.
+
+## 검증 범위와 한계
+
+- README 보강 시 게임의 월세·매입가 함수를 직접 호출해 예시를 확인했습니다. 화면은 기존 한글판 캡처입니다.
+- 모든 도시의 생애 진행, 미니게임, 기기 호환성은 다시 검증하지 않았습니다.
+
 ## 한글화에 대해
 
 - 게임 내 모든 사용자 대면 문자열(메뉴, 대화, 토스트, 지도, 휴대폰 앱, 간판, 광고판, 미니게임, 업적 등)을 한국어로 번역했습니다.
 - 고유명사(도시, 브랜드, 캐릭터 이름)는 음역을 원칙으로 했습니다.
 - 이 저장소의 코드는 원작(https://github.com/DQuanBui/penny-to-penthouse)을 포크해 번역만 적용한 것으로, 원 저작권은 원작자 Quan Bui에게 있습니다.
+
+원작의 별도 라이선스 파일은 이 포크에 포함되어 있지 않습니다. 이 README는 재배포나 재사용 허가를 뜻하지 않습니다.
